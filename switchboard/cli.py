@@ -91,8 +91,39 @@ def cmd_doctor(args) -> None:
     stats = json.loads((config.CATALOG / "stats.json").read_text())
     console.print(f"Catalog: {stats['total_tools']} tools ({stats['paypal_operations']} PayPal), built {stats['built']}")
     console.print(f"PayPal mode: {config.paypal_mode()}")
+    if os.getenv("PAYPAL_CLIENT_ID") and os.getenv("PAYPAL_CLIENT_SECRET"):
+        _check_sandbox()
     for role, r in config.models()["roles"].items():
         console.print(f"  {role:20s} {r['model']}")
+
+
+SANDBOX_FEATURES = {   # scope in the sandbox token -> what it unlocks for the demo
+    "https://uri.paypal.com/services/invoicing": "Invoicing (create and send invoices)",
+    "https://uri.paypal.com/services/reporting/search/read": "Transaction search (sales volume)",
+    "https://uri.paypal.com/services/disputes/read-seller": "Disputes, read",
+}
+
+
+def _check_sandbox() -> None:
+    """Log in to the PayPal sandbox with the .env credentials and say which demo features the app has."""
+    import os
+
+    import httpx
+    from .executor.gateway import SANDBOX
+    try:
+        r = httpx.post(f"{SANDBOX}/v1/oauth2/token", auth=(os.environ["PAYPAL_CLIENT_ID"], os.environ["PAYPAL_CLIENT_SECRET"]),
+                       data={"grant_type": "client_credentials"}, timeout=30)
+    except httpx.HTTPError as exc:
+        console.print(f"PayPal sandbox: cannot reach {SANDBOX} ({exc.__class__.__name__})")
+        return
+    if r.status_code != 200:
+        console.print(f"PayPal sandbox login FAILED (HTTP {r.status_code}). Check that you copied the Sandbox, not Live, "
+                      "Client ID and Secret from Apps & Credentials.")
+        return
+    scopes = set(r.json().get("scope", "").split())
+    console.print("PayPal sandbox login OK")
+    for scope, label in SANDBOX_FEATURES.items():
+        console.print(f"  {'yes' if scope in scopes else 'NO '}  {label}")
 
 
 def cmd_compile(args) -> None:
