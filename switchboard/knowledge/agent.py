@@ -258,6 +258,9 @@ class KnowledgeAgent:
         for rnd in range(max_rounds):
             retriever = order[rnd % len(order)]
             passages = getattr(self, retriever)(query)
+            if rnd == 0 and retriever != "keyword":   # first round is hybrid: exact terms (31-day, error codes) that embeddings blur
+                passages += self.keyword(query)
+                retriever += "+keyword"
             graded = self.grade(question, passages)
             trail.append({"round": rnd + 1, "retriever": retriever, "query": query, "retrieved": len(passages), "relevant": len(graded)})
             if graded:
@@ -274,12 +277,20 @@ class KnowledgeAgent:
                 return {"answer": answer, "citations": citations, "trail": trail}
             except Exception as exc:
                 trail.append({"answer_model_error": type(exc).__name__})
-        # extractive answer: the most relevant sentences of the best passage, cited
-        best = re.sub(r"^\[.*?\]\n", "", top[0][1])
-        sents = [s for s in re.split(r"(?<=[.!?])\s+|\n", best) if len(s.split()) > 3]
-        qwords = set(tokenize(question)) | {"maximum", "max", "limit", "longest", "range"} & set(tokenize(question + " limit"))
-        ranked = sorted(sents, key=lambda s: -len(set(tokenize(s)) & qwords))[:3]
-        return {"answer": " ".join(ranked) + f" [1]", "citations": citations, "trail": trail}
+        # extractive answer (no model): the sentences that best match the question across the top
+        # passages, each cited. The re-ranker's first passage is not always the one with the fact.
+        qwords = set(tokenize(question))
+        wants_number = bool(re.search(r"\b(how (many|much|long)|max(imum)?|limit|longest|most)\b", question.lower()))
+        cands = []
+        for n, p in enumerate(top):
+            body = re.sub(r"^\[.*?\]\n", "", p[1])
+            cands += [(s.strip(), n) for s in re.split(r"(?<=[.!?])\s+|\n", body)
+                      if len(s.split()) > 3 and not s.lstrip().startswith("#")]
+        def fit(c):
+            words = set(tokenize(c[0]))
+            return (len(words & qwords) + (1 if wants_number and re.search(r"\d", c[0]) else 0), -c[1])
+        ranked = sorted(cands, key=fit, reverse=True)[:3]
+        return {"answer": " ".join(f"{s} [{n + 1}]" for s, n in ranked), "citations": citations, "trail": trail}
 
     def _rewrite(self, question: str, rnd: int) -> str:
         if self.llm is not None:

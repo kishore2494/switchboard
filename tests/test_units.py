@@ -164,6 +164,9 @@ def test_knowledge_routes_and_cites(ka):
     assert "31" in out["answer"] and out["citations"]
     out = ka.ask("What does INVOICE_ALREADY_SENT mean?")
     assert "reminder" in out["answer"].lower() or "sent" in out["answer"].lower()
+    # found by the MCP check: vector search alone only reached the "3 hours" note; the first round is now hybrid
+    out = ka.ask("How many days can one transaction search cover?")
+    assert "31" in out["answer"].split("[")[0] and out["trail"][0]["retriever"] == "vector+keyword"
 
 
 def test_knowledge_says_not_in_docs(ka):

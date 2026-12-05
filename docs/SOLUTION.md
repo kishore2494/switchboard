@@ -229,7 +229,7 @@ What it produces, and where each lands:
 
 | Status | What |
 |---|---|
-| Built and tested (32 tests, no network) | compiler and the 1,947-tool catalog · Tool Finder · LangGraph Orchestrator with checkpoints and interrupts · Executor · Guard and ledger · mock PayPal and sandbox gateway · Knowledge Agent with three retrievers · System Search · DuckDB workspace · MCP server · search-only proof and chart |
+| Built and tested (34 tests, plus a 14-check MCP client run over stdio; no network) | compiler and the 1,947-tool catalog · Tool Finder · LangGraph Orchestrator with checkpoints and interrupts · Executor · Guard and ledger · mock PayPal and sandbox gateway · Knowledge Agent with three retrievers · System Search · DuckDB workspace · MCP server · search-only proof and chart |
 | Run once with free models | tool choice at 1,947 tools, whole requests through the graph (`evals/run_e2e.py`) |
 | Prepared, needs a key or a GPU | LangSmith tracing · QLoRA router notebook |
 | Designed only | DSPy run · plan cache · long-term memory · per-tenant permissions · Postgres and a vector database · A2A · automatic promotion in the learning loop |

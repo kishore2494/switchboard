@@ -79,7 +79,8 @@ Needs Python 3.11+. The first run downloads two small local models (~200 MB, CPU
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m switchboard.catalog.build        # specs -> catalog (decoys only if downloaded: scripts/fetch_decoys.sh)
-pytest -q                                  # 32 tests, no network, no API key
+pytest -q                                  # 34 tests incl. the terminal chat, no network, no API key
+python -m tests.mcp_client_check           # the MCP server over stdio, as Claude Code uses it (14 checks)
 python -m evals.run_retrieval              # the proof above, no model calls
 python -m evals.chart                      # redraw the chart
 ```
