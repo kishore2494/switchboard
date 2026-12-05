@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.checkout.orders.create\", \"why\": \"Create a new PayPal checkout order for the $25 amount\", \"for_each\": null}], \"missing\": [], \"workflow\": null, \"confidence\": 0.95}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 2036,
+  "output_tokens": 269
+ }
+}

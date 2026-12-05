@@ -80,6 +80,11 @@ class OrchestratorGraph:
             for i, s in enumerate(plan):
                 parts.append(f"  {i}. {s['tool']} [{s['risk']}] {s.get('status', 'todo')}"
                              f"{' -> ' + s['result'] if s.get('result') else ''}{' for each item' if s.get('for_each') else ''}")
+        skills = [self.finder.cat.skill_by_id[s] for s in (state.get("plan_meta") or {}).get("skills", [])
+                  if s in self.finder.cat.skill_by_id]
+        if skills:   # progressive disclosure: domain rules arrive only with a plan that needs them
+            parts.append("Skill notes for this request (follow them):")
+            parts += [f"  {s['body'][:600]}" for s in skills]
         if ws.meta:
             parts.append("Result tables (query them with query_results):")
             parts += [f"  {ws.handle(n)}" for n in ws.meta]

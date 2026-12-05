@@ -1,0 +1,9 @@
+{
+ "content": "```json\n{\"steps\": [{\"tool\": \"paypal.disputes.disputes.list\", \"why\": \"List all disputes to find potential matches since we cannot filter by buyer directly.\", \"for_each\": null}, {\"tool\": \"paypal.disputes.disputes.get\", \"why\": \"Fetch details for each dispute to check if the buyer matches user_123.\", \"for_each\": \"disputes from list\"}, {\"tool\": \"sql\", \"why\": \"Filter the retrieved dispute details to find if any match the buyer user_123.\", \"for_each\": null}], \"missing\": [], \"workflow\": \"workflow.disputes_for_buyer\", \"confidence\": 1.0}\n```",
+ "tool_calls": [],
+ "model": "google/gemma-4-26b-a4b-it:free",
+ "usage": {
+  "input_tokens": 1944,
+  "output_tokens": 154
+ }
+}

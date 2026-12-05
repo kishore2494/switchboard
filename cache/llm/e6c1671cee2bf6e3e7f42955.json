@@ -1,0 +1,17 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "query_results",
+   "args": {
+    "sql": "SELECT \n    transaction_amount_currency_code,\n    SUM(transaction_amount_value) as total_amount,\n    COUNT(*) as transaction_count\nFROM r1\nWHERE transaction_status = 'S'\nGROUP BY transaction_amount_currency_code"
+   },
+   "id": "call-4065767d-7b43-4b32-8d25-0c85337baf0b"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 2113,
+  "output_tokens": 226
+ }
+}

@@ -102,7 +102,8 @@ def run_choice(args, llm, full, full_idx, tasks):
                 ok += any(c in t["gold"] for c in chosen)
             usage = {r: dict(u) for r, u in USAGE.items()}
             rows.append({"size": size, "setup": setup, "n": n, "right_tool": round(ok / n, 3) if n else None,
-                         "input_tokens": sum(u["input_tokens"] for u in usage.values()), "calls": sum(u["calls"] for u in usage.values()),
+                         "input_tokens": sum(u["input_tokens"] + u.get("cached_input_tokens", 0) for u in usage.values()),
+                         "calls": sum(u["calls"] for u in usage.values()),
                          "cached": sum(u["cached"] for u in usage.values()), "seconds": round(time.time() - t0, 1)})
             print(rows[-1])
     return rows
@@ -125,6 +126,12 @@ def run_agent(llm):
         except LLMUnavailable as exc:
             print(f"  stopped: {exc}")
             break
+        if r["type"] == "answer" and (r.get("text") or "").startswith("The model is unavailable"):
+            # the graph turns a model outage into an honest answer; for scoring it is "not run", not a pass
+            out.append({"q": q, "expect": expect, "outcome": "not run", "correct": None, "text": r["text"][:300], "plan": [],
+                        "model_calls": sum(u["calls"] + u["cached"] for u in USAGE.values())})
+            print(out[-1])
+            continue
         asked = r["type"] == "question"
         out.append({"q": q, "expect": expect, "outcome": r["type"], "correct": asked == (expect == "ask"),
                     "text": (r.get("text") or r.get("card") or "")[:300],
@@ -150,6 +157,10 @@ def main() -> None:
               "choice": run_choice(args, llm, full, HybridIndex(full.entries()), tasks)}
     if not args.no_agent:
         result["agent"] = run_agent(llm)
+    write_report(result)
+
+
+def write_report(result: dict) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "e2e.json").write_text(json.dumps(result, indent=1))
     lines = ["# Proof, part 2: with free models", "", f"Models: {json.dumps(result['models'])}", "",
@@ -157,13 +168,20 @@ def main() -> None:
     for r in result["choice"]:
         if r.get("skipped"):
             lines.append(f"| {r['size']} | {r['setup']} | - | not run: {r['skipped']} | - | - |")
+        elif not r["n"]:
+            lines.append(f"| {r['size']} | {r['setup']} | 0 | no answers (models unavailable) | - | - |")
         else:
             lines.append(f"| {r['size']} | {r['setup']} | {r['n']} | {r['right_tool']:.0%} | {r['calls'] + r['cached']} | {r['input_tokens']:,} |")
     if result.get("agent"):
-        good = sum(a["correct"] for a in result["agent"])
-        lines += ["", f"Agent runs: asked when it should, and only then: {good} of {len(result['agent'])}.", "",
+        ran = [a for a in result["agent"] if a["correct"] is not None]
+        good = sum(a["correct"] for a in ran)
+        skipped = len(result["agent"]) - len(ran)
+        lines += ["", f"Agent runs: asked when it should, and only then: {good} of {len(ran)}"
+                      f"{f' ({skipped} not run: the free daily limit was reached)' if skipped else ''}.", "",
                   "| Request | Expected | Outcome | Plan |", "|---|---|---|---|"]
         lines += [f"| {a['q']} | {a['expect']} | {a['outcome']} | {', '.join(p.split('.', 2)[-1] for p in a['plan'])} |" for a in result["agent"]]
+    if result.get("notes"):
+        lines += ["", "Notes:"] + [f"- {n}" for n in result["notes"]]
     (OUT / "e2e.md").write_text("\n".join(lines) + "\n")
 
 

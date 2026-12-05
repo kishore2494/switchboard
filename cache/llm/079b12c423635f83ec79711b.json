@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.invoicing.invoices.search-invoices\", \"why\": \"Search invoices by recipient email and unpaid status\", \"for_each\": null}], \"missing\": [], \"workflow\": null, \"confidence\": 0.9}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 2139,
+  "output_tokens": 345
+ }
+}

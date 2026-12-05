@@ -21,7 +21,8 @@ from pathlib import Path
 from . import config
 
 CACHE_DIR = config.ROOT / "cache" / "llm"
-USAGE: dict[str, dict[str, int]] = defaultdict(lambda: {"calls": 0, "cached": 0, "input_tokens": 0, "output_tokens": 0})
+USAGE: dict[str, dict[str, int]] = defaultdict(lambda: {"calls": 0, "cached": 0, "input_tokens": 0, "output_tokens": 0,
+                                                        "cached_input_tokens": 0})
 
 
 class LLMUnavailable(RuntimeError):
@@ -117,7 +118,9 @@ class LLM:
         path = self.cache_dir / f"{key}.json"
         if path.exists():
             USAGE[role]["cached"] += 1
-            return json.loads(path.read_text())
+            hit = json.loads(path.read_text())
+            USAGE[role]["cached_input_tokens"] += (hit.get("usage") or {}).get("input_tokens", 0)   # so a replay reports the same tokens
+            return hit
         if self.replay:
             raise ReplayMiss(f"no cached answer for this {role} request (replay mode)")
         from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage

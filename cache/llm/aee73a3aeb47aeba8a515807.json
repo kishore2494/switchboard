@@ -1,0 +1,17 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "ask_user",
+   "args": {
+    "question": "Which subscription would you like to cancel? Please provide the subscription ID or the email/name associated with it."
+   },
+   "id": "call-494d048f-e7cd-4d4b-bc7c-1f240d676866"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 1536,
+  "output_tokens": 88
+ }
+}

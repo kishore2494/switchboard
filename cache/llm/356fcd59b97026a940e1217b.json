@@ -1,0 +1,17 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "query_results",
+   "args": {
+    "sql": "SELECT dispute_id, dispute_state, status, reason, dispute_amount_value, dispute_amount_currency_code, create_time\nFROM r1\nORDER BY create_time DESC"
+   },
+   "id": "call-32768e98-89e2-4d2b-b27d-53b59be29cdf"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 2201,
+  "output_tokens": 233
+ }
+}

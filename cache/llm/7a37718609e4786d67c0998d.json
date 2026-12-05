@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.disputes.disputes.make-offer\", \"why\": \"Offer $10 partial refund to settle dispute PP-D-27803\", \"for_each\": null}], \"missing\": [], \"workflow\": null, \"confidence\": 0.95}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 2100,
+  "output_tokens": 621
+ }
+}

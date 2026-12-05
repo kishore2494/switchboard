@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.disputes.disputes.list\", \"why\": \"list open disputes\", \"for_each\": null}, {\"tool\": \"paypal.disputes.disputes.get\", \"why\": \"inspect buyer on each dispute\", \"for_each\": \"each dispute from list\"}], \"missing\": [], \"workflow\": \"workflow.disputes_for_buyer\", \"confidence\": 0.95}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 1952,
+  "output_tokens": 1423
+ }
+}

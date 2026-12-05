@@ -1,0 +1,123 @@
+{
+ "models": {
+  "orchestrator": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "finder": "nvidia/nemotron-3.5-super-vl:free",
+  "executor": "nvidia/nemotron-3.5-super-vl:free",
+  "knowledge": "nvidia/nemotron-3.5-super-vl:free",
+  "baseline_all_tools": "nvidia/nemotron-3.5-super-vl:free",
+  "weak": "liquid/lfm-3-1.7b:free"
+ },
+ "tasks": 12,
+ "choice": [
+  {
+   "size": 1947,
+   "setup": "B",
+   "n": 12,
+   "right_tool": 0.75,
+   "input_tokens": 3462,
+   "calls": 0,
+   "cached": 12,
+   "seconds": 0.7
+  },
+  {
+   "size": 1947,
+   "setup": "D",
+   "n": 12,
+   "right_tool": 1.0,
+   "input_tokens": 23973,
+   "calls": 0,
+   "cached": 12,
+   "seconds": 0.1
+  }
+ ],
+ "agent": [
+  {
+   "q": "Send an invoice for $50 to",
+   "expect": "ask",
+   "outcome": "question",
+   "correct": true,
+   "text": "What is the recipient's email address for the $50 USD invoice?",
+   "plan": [
+    "paypal.invoicing.invoices.create",
+    "paypal.invoicing.invoices.send"
+   ],
+   "model_calls": 2
+  },
+  {
+   "q": "Refund the customer",
+   "expect": "ask",
+   "outcome": "question",
+   "correct": true,
+   "text": "To process a refund, I need more details. Which transaction or customer should be refunded? Please provide the transaction ID, invoice ID, or customer email, and the refund amount (or \"full\" for a full refund).",
+   "plan": [],
+   "model_calls": 1
+  },
+  {
+   "q": "Pay my affiliates",
+   "expect": "ask",
+   "outcome": "question",
+   "correct": true,
+   "text": "Please provide the list of affiliates to pay, including each recipient's email or phone number and the amount to send them (e.g., \"alice@example.com $50, bob@example.com $75\").",
+   "plan": [
+    "paypal.payouts.payouts.post"
+   ],
+   "model_calls": 3
+  },
+  {
+   "q": "Cancel the subscription",
+   "expect": "ask",
+   "outcome": "question",
+   "correct": true,
+   "text": "Which subscription would you like to cancel? Please provide the subscription ID or the email/name associated with it.",
+   "plan": [],
+   "model_calls": 1
+  },
+  {
+   "q": "Send the invoice",
+   "expect": "ask",
+   "outcome": "question",
+   "correct": true,
+   "text": "Which invoice would you like to send? Here are your invoices:\n\n1. **INV2-7KQZ-9RT4-AX2D-UQ8P** (#1144) - $120.00 USD to priya.raman@example.com - **SENT**\n2. **INV2-AB12-CD34-EF56-GH78** (#1069) - $45.00 USD to bob@example.com - **DRAFT**\n3. **INV2-PAID-0001-QW12-ER34** (#1113) - $89.90 USD to sara.",
+   "plan": [
+    "paypal.invoicing.invoices.list",
+    "paypal.invoicing.invoices.send"
+   ],
+   "model_calls": 5
+  },
+  {
+   "q": "What was my total sales volume last month?",
+   "expect": "no_ask",
+   "outcome": "answer",
+   "correct": true,
+   "text": "Your total sales volume for **November 2026** (2026-11-01 to 2026-11-30) was:\n\n- **USD**: $1,322.07 across 23 successful transactions\n- **EUR**: \u20ac200.00 across 6 successful transactions\n\n**Total**: 29 successful transactions (out of 34 total transactions in the period). Only transactions with status",
+   "plan": [
+    "paypal.reporting.search.get"
+   ],
+   "model_calls": 3
+  },
+  {
+   "q": "Is there a dispute open from user_123?",
+   "expect": "no_ask",
+   "outcome": "not run",
+   "correct": null,
+   "text": "The model is unavailable (free-tier daily request limit reached (50/day, or 1,000/day with $10 of credit)). Progress: disputes.list: todo; disputes.get: done.",
+   "plan": [],
+   "model_calls": 6
+  },
+  {
+   "q": "show me all my invoices",
+   "expect": "no_ask",
+   "outcome": "not run",
+   "correct": null,
+   "text": "The model is unavailable (free-tier daily request limit reached (50/day, or 1,000/day with $10 of credit)). Nothing was executed.",
+   "plan": [],
+   "model_calls": 0
+  }
+ ],
+ "run": "5 Dec 2026, OpenRouter free tier; agent runs used the code before skill notes reached the Orchestrator (fixed after this run)",
+ "notes": [
+  "Run on 5 Dec 2026 on OpenRouter's free tier. Google's and Baidu's free pools returned HTTP 429 that evening, so Nvidia's free models were used.",
+  "Sales volume: the model answered 1,322.07 USD from 23 transactions and 200.00 EUR from 6. That is sales net of refunds (21 sales of 1,531.97 USD minus 2 refunds of 209.90; 5 sales of 350.00 EUR minus 1 refund of 150.00), and it called the refunds 'successful transactions'. The reporting skill says to report refunds separately, but the graph was not passing skill notes to the Orchestrator. That is fixed (tests/test_graph.py checks it); the re-run waits for the free tier's daily reset.",
+  "The last two requests did not run: the free tier's 50 requests a day ran out. They are scored as not run, not as passes."
+ ]
+}

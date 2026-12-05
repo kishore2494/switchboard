@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.payments.captures.refund\", \"why\": \"Refund the provided capture id directly\", \"for_each\": null}], \"missing\": [], \"workflow\": null, \"confidence\": 0.95}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 2064,
+  "output_tokens": 536
+ }
+}

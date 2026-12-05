@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [], \"missing\": [\"recipient\", \"amount\", \"invoice details\"], \"workflow\": \"workflow.create_and_send_invoice\", \"confidence\": 0.9}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 2030,
+  "output_tokens": 2068
+ }
+}

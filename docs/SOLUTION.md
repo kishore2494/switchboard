@@ -104,7 +104,16 @@ Two things I tried did not work, and I kept them in the record:
 - **A local cross-encoder re-ranker** (MS MARCO MiniLM) on the shortlist *lowered* top-5 accuracy by 4–5 points. It was trained on web passages, not API descriptions. It is off by default; the log is in `evals/results/`.
 - **Generic synonym expansion** gave `subscriptions.transactions` the same "sales, revenue, volume" keywords as the account-wide transaction search, which then lost "total sales last month". The fix was general, not a patch for that one test: nested resources take their parent as the main object, and each API family gets a one-line scope. Top-1 at 115 tools rose from 65% to 74%.
 
-The model-based comparison is scripted in [evals/run_e2e.py](../evals/run_e2e.py): set-up A (every tool as a native tool definition), B (vector top-5, then the model picks) and D (full Finder), plus whole requests through the graph. Every model answer is cached, so a run can be replayed without a key. Set-up A cannot even be expressed at 1,947 tools: the schemas fill the context window, and OpenAI's API caps a request at 128 tools.
+The model-based comparison is in [evals/run_e2e.py](../evals/run_e2e.py): set-up A (every tool as a native tool definition), B (vector top-5, then the model picks) and D (the full Finder), plus whole requests through the graph. I ran it once with free models on 5 December, at 1,947 tools, on 12 requests (two of the brief's examples plus ten spread across the other API families), with the same model in both set-ups (`nvidia/nemotron-3.5-super-vl:free`):
+
+| Set-up at 1,947 tools | Right tool chosen | Model calls | Input tokens |
+|---|---:|---:|---:|
+| B: vector top-5, then the model picks | 9 of 12 (75%) | 12 | 3,462 |
+| D: Switchboard's Finder | 12 of 12 (100%) | 12 | 23,973 |
+
+D reads more tokens because it shows the model about 30 compact cards instead of 5, and that is the point: the right tool is in the 30 far more often than in the 5, and a model can choose well among 30 short cards. Twelve requests is a small sample, set by the free tier's 50 requests a day, so this shows a direction rather than a precise rate. Every model answer is cached in `cache/llm/`, so the run replays without a key (`SWITCHBOARD_REPLAY=1`).
+
+Whole requests through the graph, same night: the agent asked instead of guessing on all five requests that were missing something ("Send an invoice for $50 to", "Refund the customer", "Pay my affiliates", "Cancel the subscription", "Send the invoice", where it listed the invoices to choose from). It answered "total sales volume last month" without asking, with the dates resolved by code and the sum done by SQL, but it netted refunds into the total: 1,322.07 USD instead of 1,531.97 with the two refunds (209.90) listed separately. The reporting skill already says "never net them silently"; the graph was not passing skill notes to the Orchestrator. That bug was found by this run, fixed, and covered by a test. Two requests were cut off by the free tier's daily limit and are reported as not run, not as passes. Set-up A cannot even be expressed at 1,947 tools: the schemas fill the context window, and OpenAI's API caps a request at 128 tools.
 
 ## 5. State management
 
@@ -221,7 +230,8 @@ What it produces, and where each lands:
 | Status | What |
 |---|---|
 | Built and tested (32 tests, no network) | compiler and the 1,947-tool catalog · Tool Finder · LangGraph Orchestrator with checkpoints and interrupts · Executor · Guard and ledger · mock PayPal and sandbox gateway · Knowledge Agent with three retrievers · System Search · DuckDB workspace · MCP server · search-only proof and chart |
-| Prepared, needs a key or a GPU | model-based proof (`evals/run_e2e.py`) · LangSmith tracing · QLoRA router notebook |
+| Run once with free models | tool choice at 1,947 tools, whole requests through the graph (`evals/run_e2e.py`) |
+| Prepared, needs a key or a GPU | LangSmith tracing · QLoRA router notebook |
 | Designed only | DSPy run · plan cache · long-term memory · per-tenant permissions · Postgres and a vector database · A2A · automatic promotion in the learning loop |
 
 The mock PayPal enforces the real API's rules (31-day search window, paging, draft before send, business errors, idempotent retries). Switching `PAYPAL_MODE=sandbox` with sandbox credentials sends the same calls to PayPal's sandbox.

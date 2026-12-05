@@ -1,0 +1,19 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "find",
+   "args": {
+    "goal": "Send an invoice to a customer",
+    "reasoning": "User wants to send an invoice but hasn't specified which invoice. Need to find the send invoice tool and understand what information is required.",
+    "known": {}
+   },
+   "id": "call-57288daf-0fc3-4bd9-8bda-0e08c9c4a4e4"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 1536,
+  "output_tokens": 143
+ }
+}

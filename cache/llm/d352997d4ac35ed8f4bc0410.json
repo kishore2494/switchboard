@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.notifications.webhooks.post\", \"why\": \"Create webhook to notify the server when a payment completes\", \"for_each\": null}], \"missing\": [], \"workflow\": null, \"confidence\": 0.85}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 1969,
+  "output_tokens": 1359
+ }
+}

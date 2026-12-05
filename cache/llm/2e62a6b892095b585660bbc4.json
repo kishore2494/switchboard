@@ -1,0 +1,17 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "query_results",
+   "args": {
+    "sql": "SELECT id, number, amount_value, amount_currency_code, primary_recipients_0_billing_info_email_address, status FROM r1"
+   },
+   "id": "call-1804c4d2-7648-4a96-8ea4-096b9df3e0de"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 2163,
+  "output_tokens": 154
+ }
+}

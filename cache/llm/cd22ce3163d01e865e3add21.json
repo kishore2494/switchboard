@@ -1,0 +1,9 @@
+{
+ "content": "{\"tools\": [\"paypal.tracking.trackers-batch.post\"]}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 321,
+  "output_tokens": 407
+ }
+}

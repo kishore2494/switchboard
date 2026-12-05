@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.reporting.search.get\", \"why\": \"Retrieve transactions for last month to compute total sales volume\", \"for_each\": null}], \"missing\": [], \"workflow\": \"workflow.sales_volume\", \"confidence\": 0.95}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 1733,
+  "output_tokens": 814
+ }
+}

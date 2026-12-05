@@ -1,0 +1,17 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "ask_user",
+   "args": {
+    "question": "What is the recipient's email address for the $50 USD invoice?"
+   },
+   "id": "call-be405445-d982-4010-aa8a-e9a692a11923"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 1663,
+  "output_tokens": 91
+ }
+}

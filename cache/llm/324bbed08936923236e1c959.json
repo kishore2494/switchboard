@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.payouts.payouts.post\", \"why\": \"Create batch payout to pay affiliates\", \"for_each\": null}], \"missing\": [\"affiliate recipients and payout amounts\"], \"workflow\": null, \"confidence\": 0.9}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 1940,
+  "output_tokens": 420
+ }
+}

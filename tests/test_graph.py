@@ -19,6 +19,9 @@ def test_sales_volume_last_month(make_app):
     assert "1531.97" in sql_obs["observation"]                                                 # the engine did the sum
     # only three orchestrator calls: find, SQL, answer (no plan review, no finder model: workflow shortcut)
     assert [c[0] for c in app.llm.calls].count("orchestrator") == 3
+    # the reporting skill arrives with the plan, so the model is told not to net refunds into sales
+    after_find = [m for role, m in app.llm.calls if role == "orchestrator"][1][1]["content"]
+    assert "Skill notes" in after_find and "never net them silently" in after_find
 
 
 def test_cut_off_invoice_asks_then_needs_approval(make_app):

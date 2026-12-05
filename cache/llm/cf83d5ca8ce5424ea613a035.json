@@ -1,0 +1,17 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "search_system",
+   "args": {
+    "query": "What tools exist for getting dispute details including buyer/customer information?"
+   },
+   "id": "call-2c513344-5caa-463f-8913-d878bc95bfbd"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 2488,
+  "output_tokens": 524
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "content": "{\"tools\": [\"paypal.payouts.payouts-item.cancel\"]}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 332,
+  "output_tokens": 256
+ }
+}

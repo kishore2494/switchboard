@@ -1,0 +1,22 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "find",
+   "args": {
+    "goal": "Send an invoice for $50 USD to a customer",
+    "reasoning": "User wants to create and send an invoice for $50 USD. Need to know recipient details (email, name) and any line items. The known values include amount and currency.",
+    "known": {
+     "amount": "50",
+     "currency": "USD"
+    }
+   },
+   "id": "call-e8deb5f9-2d0d-4dac-a60f-3e03220b3e09"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 1553,
+  "output_tokens": 190
+ }
+}

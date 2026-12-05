@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.invoicing.templates.list\", \"why\": \"List all saved invoice templates\", \"for_each\": null}], \"missing\": [], \"workflow\": null, \"confidence\": 1.0}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 1853,
+  "output_tokens": 193
+ }
+}

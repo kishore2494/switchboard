@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.invoicing.invoices.create\", \"why\": \"Create a draft invoice without sending it\", \"for_each\": null}], \"missing\": [], \"workflow\": null, \"confidence\": 1.0}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 1939,
+  "output_tokens": 501
+ }
+}

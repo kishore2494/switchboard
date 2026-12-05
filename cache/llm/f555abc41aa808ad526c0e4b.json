@@ -1,0 +1,19 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "find",
+   "args": {
+    "goal": "Pay affiliates via mass payout or batch payment",
+    "reasoning": "User wants to pay affiliates. This likely involves creating a payout batch, adding recipients, and sending payments. Need to know what tools exist for PayPal Payouts / MassPay.",
+    "known": {}
+   },
+   "id": "call-7b837287-3246-4604-8f86-c42fdb5cdab0"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 1536,
+  "output_tokens": 197
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "ask_user",
+   "args": {
+    "question": "Please provide the list of affiliates to pay, including each recipient's email or phone number and the amount to send them (e.g., \"alice@example.com $50, bob@example.com $75\")."
+   },
+   "id": "call-96598cc9-8e45-445e-a1c9-ae07dbdf6c50"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 1623,
+  "output_tokens": 138
+ }
+}

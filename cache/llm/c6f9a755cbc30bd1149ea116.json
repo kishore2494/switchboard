@@ -1,0 +1,9 @@
+{
+ "content": "```json\n{\"steps\": [{\"tool\": \"paypal.invoicing.templates.list\", \"why\": \"To list all saved invoice templates as requested by the user.\", \"for_each\": null}], \"missing\": [], \"workflow\": null, \"confidence\": 1.0}\n```",
+ "tool_calls": [],
+ "model": "google/gemma-4-26b-a4b-it:free",
+ "usage": {
+  "input_tokens": 1892,
+  "output_tokens": 61
+ }
+}

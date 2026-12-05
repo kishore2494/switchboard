@@ -1,0 +1,21 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "find",
+   "args": {
+    "goal": "Check if there is an open dispute for customer user_123",
+    "reasoning": "User wants to know if there's an open dispute from a specific customer reference",
+    "known": {
+     "customer_ref": "user_123"
+    }
+   },
+   "id": "call-13fcf6b1-a260-4da9-9e6e-803152f295c9"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 1554,
+  "output_tokens": 128
+ }
+}

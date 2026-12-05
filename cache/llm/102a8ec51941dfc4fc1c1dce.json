@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.payouts.payouts-item.cancel\", \"why\": \"Cancel unclaimed payout item 8AELMXH8UB2P8\", \"for_each\": null}], \"missing\": [], \"workflow\": null, \"confidence\": 1.0}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 2362,
+  "output_tokens": 346
+ }
+}

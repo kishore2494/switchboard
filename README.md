@@ -20,6 +20,8 @@ Most agents put every tool's schema into the prompt. PayPal's 115 operations alo
 
 72 single-tool requests written the way merchants type them, against all 115 PayPal operations plus real public specs used as decoys: Stripe, Square and Xero (which have their own invoices, refunds and disputes) and Plaid, Polygon, Finnhub and Alpaca (capital-markets APIs). Measured without any model calls, so it is free and repeatable: `python -m evals.run_retrieval`. Full tables, including the cold run without account context (79% at 1,947), are in [evals/results/retrieval.md](evals/results/retrieval.md).
 
+**With free models.** At 1,947 tools, on a 12-request subset (two of the brief's examples, sales volume and the user_123 dispute, plus ten spread across the other API families), the model picked the right tool for **12 of 12** with Switchboard's Finder, against **9 of 12** when it chose from vector search's top 5. Both used the same free model (`nvidia/nemotron-3.5-super-vl:free`), one call per request. Every answer is cached in `cache/llm/`, so `SWITCHBOARD_REPLAY=1 python -m evals.run_e2e --tasks 12 --setups B,D --sizes 1947` re-scores it without a key. Through the whole graph, the agent asked a question when a request was missing something (5 of 5: "Send an invoice for $50 to", "Refund the customer", "Pay my affiliates" and two more) and answered the sales question without asking. That run exposed a real bug: the model netted refunds into sales (1,322.07 USD instead of 1,531.97 with refunds listed separately), because the graph was not passing the reporting skill's rules to the Orchestrator. That is now fixed and tested. Two runs were cut off by the free tier's daily limit and are reported as not run. Details: [evals/results/e2e.md](evals/results/e2e.md).
+
 **Read next:** the [solution document](docs/SOLUTION.md) (design, trade-offs, results) and the [architecture sheets](docs/architecture.html) (open in a browser).
 
 ## The three example requests
@@ -87,7 +89,7 @@ To talk to the agent, put a free OpenRouter key in `.env` (copy `.env.example`),
 ```bash
 python -m switchboard.cli doctor           # key, free-tier quota left today, models per role
 python -m switchboard.cli chat --trace     # questions and approvals happen inline
-python -m evals.run_e2e                    # tool choice with free models, set-ups B and D (~45 calls)
+python -m evals.run_e2e --tasks 12 --setups B,D --sizes 1947   # free models, ~24 calls + agent runs
 ```
 
 As an MCP server for Claude Code: `claude mcp add switchboard -- $(pwd)/.venv/bin/python -m switchboard.mcp_server`. Over MCP, reads and drafts run directly; anything that reaches a person or moves money returns an approval card that a person approves out of band (`python -m switchboard.cli approve <id>`), never the client model.
@@ -101,12 +103,13 @@ As an MCP server for Claude Code: `claude mcp add switchboard -- $(pwd)/.venv/bi
 | Status | What |
 |---|---|
 | **Built and tested** | compiler · catalog of 1,947 tools · Tool Finder · Orchestrator on LangGraph with checkpoints and approval interrupts · Executor · Guard and ledger · mock PayPal and sandbox gateway · Knowledge Agent with three retrievers · System Search · DuckDB workspace · MCP server · search-only proof and chart |
-| **Prepared, needs a key or a GPU to run** | model-based proof ([evals/run_e2e.py](evals/run_e2e.py)) · LangSmith tracing (set `LANGSMITH_TRACING=true`) · QLoRA router for the Finder's choice step ([training/](training/)) |
+| **Run once with free models** | tool choice at 1,947 tools and whole requests through the graph ([evals/run_e2e.py](evals/run_e2e.py)) |
+| **Prepared, needs a key or a GPU to run** | LangSmith tracing (set `LANGSMITH_TRACING=true`) · QLoRA router for the Finder's choice step ([training/](training/)) |
 | **Designed, not built** | DSPy optimisation of the Finder prompt · plan cache · per-tenant permissions and catalogs · Postgres and a vector database · A2A between separately deployed agents · automatic promotion in the learning loop |
 
 ## Honest limits
 
-- The proof above measures search, not the full agent. The model-based run (set-ups A, B, D and whole requests) is scripted in `evals/run_e2e.py`; its numbers depend on which free models are up that day.
+- The large table measures search alone. The free-model run is small (12 requests at one catalog size, limited by the free tier's 50 requests a day), so read 12 of 12 against 9 of 12 as a direction, not a precise rate. Which free models answer also changes day to day: on 5 Dec, Google's and Baidu's free pools were rate-limited upstream, so Nvidia's free models lead the role list.
 - A tool the search misses is invisible downstream. At 1,947 tools, 6% of requests still miss the 30-card shortlist. That number is the one to watch, and the fine-tuned router and model-written card phrasings are the planned levers.
 - I tried a local cross-encoder re-ranker on the shortlist. It lowered top-5 accuracy by 4–5 points (log in [evals/results/](evals/results/retrieval_with_reranker.log)), so it is off. Off-the-shelf MS MARCO re-rankers are trained on web passages, not API descriptions.
 - Under about 20 tools, one agent with all tools in its prompt is the simpler and better design. This architecture pays off as the catalog grows.

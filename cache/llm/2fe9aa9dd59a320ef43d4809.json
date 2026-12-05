@@ -1,0 +1,20 @@
+{
+ "content": "",
+ "tool_calls": [
+  {
+   "name": "execute",
+   "args": {
+    "step": 0,
+    "inputs": {
+     "customer_ref": "user_123"
+    }
+   },
+   "id": "call-e0ee4782-0d62-4c8b-b06a-7d2cfed96742"
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "usage": {
+  "input_tokens": 1652,
+  "output_tokens": 186
+ }
+}

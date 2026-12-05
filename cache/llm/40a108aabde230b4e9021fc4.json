@@ -1,0 +1,9 @@
+{
+ "content": "{\"steps\": [{\"tool\": \"paypal.subscriptions.plans.update-pricing-schemes\", \"why\": \"Update pricing for the given plan\", \"for_each\": null}], \"missing\": [], \"workflow\": null, \"confidence\": 0.95}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 1847,
+  "output_tokens": 199
+ }
+}

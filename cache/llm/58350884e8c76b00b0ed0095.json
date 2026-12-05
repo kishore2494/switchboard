@@ -1,0 +1,9 @@
+{
+ "content": "```json\n{\n  \"steps\": [\n    {\n      \"tool\": \"paypal.tracking.trackers-batch.post\",\n      \"why\": \"The user wants to upload tracking numbers for five shipments, and this tool is specifically designed to add tracking information for multiple PayPal transactions.\",\n      \"for_each\": null\n    }\n  ],\n  \"missing\": [\n    \"tracking numbers\",\n    \"transaction IDs\"\n  ],\n  \"workflow\": null,\n  \"confidence\": 1.0\n}\n```",
+ "tool_calls": [],
+ "model": "google/gemma-4-31b-it:free",
+ "usage": {
+  "input_tokens": 2019,
+  "output_tokens": 117
+ }
+}

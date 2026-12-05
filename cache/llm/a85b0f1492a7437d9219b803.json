@@ -1,0 +1,9 @@
+{
+ "content": "```json\n{\"steps\": [{\"tool\": \"paypal.invoicing.invoices.create\", \"why\": \"Create a draft invoice as requested without sending it.\", \"for_each\": null}], \"missing\": [\"recipient\", \"amount\", \"items/description\"], \"workflow\": null, \"confidence\": 1.0}\n```",
+ "tool_calls": [],
+ "model": "google/gemma-4-26b-a4b-it:free",
+ "usage": {
+  "input_tokens": 1926,
+  "output_tokens": 70
+ }
+}

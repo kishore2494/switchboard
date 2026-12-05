@@ -1,0 +1,9 @@
+{
+ "content": "{\"tools\": [\"stripe.GetInvoiceRenderingTemplates\", \"paypal.invoicing.templates.list\"]}",
+ "tool_calls": [],
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "usage": {
+  "input_tokens": 285,
+  "output_tokens": 1010
+ }
+}
