@@ -43,5 +43,5 @@
  "total_tools": 1947,
  "total_schema_tokens": 987518,
  "tokenizer": "cl100k_base (tiktoken); other models' tokenizers differ by roughly +-15%",
- "seconds": 2.9
+ "seconds": 2.0
 }

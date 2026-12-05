@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Switchboard: architecture draft</title>
+<title>Switchboard: architecture</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -101,6 +101,8 @@ pre .c{color:#8fa3c7} pre .s{color:var(--llm)} pre .n{color:var(--code)}
 .redline .rl{font:500 11px var(--mono);letter-spacing:.12em;color:var(--red);display:block;margin-bottom:4px}
 .redline p{margin:0;font-size:15px}
 .redline p+p{margin-top:6px}
+.redline.done{border:1px solid var(--rule);border-left:5px solid var(--blue);background:rgba(13,58,114,.04)}
+.redline.done .rl{color:var(--blue)}
 
 /* plates */
 .plate{margin:18px 0 20px;background:var(--blue);background-image:radial-gradient(var(--line-3) 1px,transparent 1.2px);background-size:18px 18px;color:var(--line);padding:26px 26px 0;position:relative;box-shadow:0 14px 34px -18px rgba(8,42,85,.7)}
@@ -220,7 +222,7 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
     <li><a href="#s17"><span>A-17</span>Why this, not that</a></li>
     <li><a href="#s18"><span>A-18</span>Proof plan</a></li>
     <li><a href="#s19"><span>A-19</span>Build plan</a></li>
-    <li><a href="#s20"><span>A-20</span>Redlines: your calls</a></li>
+    <li><a href="#s20"><span>A-20</span>Decisions taken</a></li>
   </ol>
 </nav>
 
@@ -230,7 +232,7 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
 <div id="s00">
   <div class="cover">
     <div>
-      <p class="kicker">Datazoic · AI Engineer task · architecture draft</p>
+      <p class="kicker">Datazoic · AI Engineer task · architecture</p>
       <h1>Switch&shy;board</h1>
       <p class="sub">A chat agent that works the same with 50 tools or 5,000.</p>
       <p class="lede">The agent never holds the tool list. It has six fixed abilities, and every API lives in a catalog it searches. Each specialist agent sees only what its job needs. Anything that has to be right every time (permissions, money, IDs, dates, sums) is decided by code, not by a prompt.</p>
@@ -238,10 +240,10 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
     <dl class="tb">
       <div><dt>PROJECT</dt><dd>Scalable agentic system</dd></div>
       <div><dt>DRAWN BY</dt><dd>Kishore Kumar A</dd></div>
-      <div><dt>DATE</dt><dd>5 Dec 2026</dd></div>
-      <div><dt>REV</dt><dd>0.1</dd></div>
-      <div><dt>STATUS</dt><dd><b>Draft for your review</b></dd></div>
-      <div><dt>NAME</dt><dd>Working title (redline 1)</dd></div>
+      <div><dt>DATE</dt><dd>6 Dec 2026</dd></div>
+      <div><dt>REV</dt><dd>1.0</dd></div>
+      <div><dt>STATUS</dt><dd><b>Submitted with the code</b></dd></div>
+      <div><dt>NAME</dt><dd>Switchboard</dd></div>
     </dl>
   </div>
   <div class="glance">
@@ -317,7 +319,7 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
       <div>
         <p class="band">Clients</p>
         <div class="row r3">
-          <div class="bx"><span class="k human">Human</span><h5>Chat UI</h5><p>Streamlit. Shows approval cards.</p></div>
+          <div class="bx"><span class="k human">Human</span><h5>Chat UI</h5><p>Terminal chat (<code>cli chat</code>). Questions and approval cards inline.</p></div>
           <div class="bx"><span class="k store">Client</span><h5>Any MCP harness</h5><p>Claude Code, Cursor, OpenClaw…</p></div>
           <div class="bx"><span class="k code">Code</span><h5>Test harness</h5><p>Replays hundreds of requests.</p></div>
         </div>
@@ -373,8 +375,8 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
 <!-- ============ 04 ============ -->
 <section id="s04">
   <div class="sh"><span class="sn">A-04</span><h2>The agents</h2>
-  <p class="q">Your split, written down precisely: who does what, what each one sees, and what each one is never shown.</p></div>
-  <p>This is the structure you described: one main agent that talks and reasons, and specialists that each do one job in their own small context. I kept it and made two things explicit: which parts are a model and which are plain code, and the exact boundary of what each part can see.</p>
+  <p class="q">The split, precisely: who does what, what each one sees, and what each one is never shown.</p></div>
+  <p>One main agent talks and reasons; specialists each do one job in their own small context. Two things are made explicit: which parts are a model and which are plain code, and the exact boundary of what each part can see.</p>
   <div class="scroll"><table class="t">
     <tr><th>Agent</th><th>Job</th><th>Sees</th><th>Never sees</th><th>Runs on</th></tr>
     <tr><td>Orchestrator</td><td>Talks to the user. Sets the goal, reviews the Finder's plan, picks the next step, writes the answer.</td><td>Summary of the conversation, the last few turns, the plan, short result summaries.</td><td>Tool schemas, raw API payloads, credentials.</td><td><span class="k llm">LLM</span> strongest model</td></tr>
@@ -430,7 +432,7 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
 <!-- ============ 06 ============ -->
 <section id="s06">
   <div class="sh"><span class="sn">A-06</span><h2>Tool Finder</h2>
-  <p class="q">Your question: is finding tools programmatic, or an agent? Both, in that order. Search narrows the field; a small model makes the choice.</p></div>
+  <p class="q">Is finding tools programmatic, or an agent? Both, in that order. Search narrows the field; a small model makes the choice.</p></div>
   <p>Search is fast and cheap and cannot make things up, but it cannot judge. A model can judge, but only over a short list. So code cuts thousands of tools to a few dozen, and the model picks from those.</p>
 
   <figure class="plate">
@@ -683,7 +685,7 @@ policies/    risk_tiers.yaml · limits.yaml      <span class="c"># what needs ap
 <!-- ============ 13 ============ -->
 <section id="s13">
   <div class="sh"><span class="sn">A-13</span><h2>Borrowed from Claude Code</h2>
-  <p class="q">Your point from the call: Claude Code already handles huge tool sets well. These are the patterns it uses, and where each one lives in this design.</p></div>
+  <p class="q">Claude Code already handles huge tool sets well. These are the patterns it uses, and where each one lives in this design.</p></div>
   <div class="scroll"><table class="t soft">
     <tr><th>In Claude Code</th><th>In Switchboard</th><th>Sheet</th></tr>
     <tr><td>Tool search: only tool names are listed up front; a schema loads when the tool is needed</td><td>The catalog and Tool Finder; full schemas load only inside the Executor</td><td>A-06</td></tr>
@@ -812,7 +814,7 @@ policies/    risk_tiers.yaml · limits.yaml      <span class="c"># what needs ap
     <tr><td>Tracing</td><td>LangSmith</td><td>Langfuse · custom logs</td><td>Works with LangGraph out of the box: traces, datasets, experiments, prompt versions.</td><td>Hosted service. A bank would self-host it or use Langfuse; the code path is the same.</td></tr>
     <tr><td>Maths and data</td><td>SQL over results (DuckDB)</td><td>Model does the sums · free-form code sandbox</td><td>Totals must be computed. Read-only SQL is easy to check and safe; arbitrary code is neither.</td><td>Less flexible than code for unusual transforms.</td></tr>
     <tr><td>Protocols</td><td>MCP at the edges</td><td>MCP or A2A between in-process agents</td><td>A standard where systems meet; function calls where they don't (A-14).</td><td>A2A has to be added later if agents are split out.</td></tr>
-    <tr><td>Models</td><td>OpenRouter, a model per role</td><td>One provider's SDK</td><td>One key, any model. The same tests can compare models, including a free one.</td><td>One more hop; some provider features vary.</td></tr>
+    <tr><td>Models</td><td>Free OpenRouter models, one per role</td><td>A paid frontier model in every seat</td><td>Costs nothing, and the free tier's 50 requests a day forced the code-first design: dates, sums, inputs, safety and most routing never touch a model. One file swaps any role.</td><td>Rate limits; free models vary in quality and uptime. Fallbacks per role and a disk cache cover outages and make runs replayable.</td></tr>
   </table></div>
   <h3>The honest weak points of this design</h3>
   <ul>
@@ -854,17 +856,17 @@ policies/    risk_tiers.yaml · limits.yaml      <span class="c"># what needs ap
       <p>Right tool in the shortlist · right tool chosen · right inputs · task completed · asked when it should · tokens · cost · time. Per set-up, per catalog size.</p>
     </div>
   </div>
-  <p class="note">No results exist yet. This sheet says how they will be produced; the chart goes on page one of the README when the harness has run.</p>
+  <p class="note">Measured (search only, no model calls, 72 requests): the right tool is in the top 5 for 90% of requests at 115 tools and still 90% at 1,947, while vector search alone falls from 92% to 72%. Tool tokens per request stay at 4,328 against 100,562 → 987,518 with every tool in the prompt. Full tables: <code>evals/results/retrieval.md</code>. The model-based run (set-ups A, B, D and whole requests) is scripted in <code>evals/run_e2e.py</code>.</p>
 </section>
 
 <!-- ============ 19 ============ -->
 <section id="s19">
   <div class="sh"><span class="sn">A-19</span><h2>Build plan</h2>
-  <p class="q">It is due tomorrow. Everything on these sheets goes in the document; this is what gets built, in what order, and what is described but not built.</p></div>
+  <p class="q">Everything on these sheets is in the solution document. This is what was built, what is ready to run, and what is described but not built.</p></div>
   <div class="cols3">
-    <div class="card"><span class="no">TIER 1 · BUILD</span><h4>Must work in the repo</h4><p>Compiler for the PayPal collection · catalog search · Tool Finder · Orchestrator and Executor on LangGraph with checkpoints and approval pauses · Guard · a mock PayPal plus a sandbox switch · Knowledge Agent with all three retrievers · System Search · LangSmith traces · test harness and chart · Streamlit chat · README and solution document.</p></div>
-    <div class="card"><span class="no">TIER 2 · IF TIME</span><h4>Adds proof</h4><p>Switchboard as an MCP server with Claude Code as a client · plan cache and example bank · one DSPy optimisation run · model comparison including a free model · QLoRA router on Kaggle.</p></div>
-    <div class="card"><span class="no">TIER 3 · DESIGN ONLY</span><h4>Written up, not built</h4><p>A2A between separate services · per-tenant permissions · Postgres and a vector database · self-hosted tracing · automatic promotion in the learning loop.</p></div>
+    <div class="card"><span class="no">BUILT AND TESTED</span><h4>Works in the repo</h4><p>Compiler (OpenAPI, Swagger, Postman, MCP lists) · catalog of 1,947 tools · Tool Finder · Orchestrator and Executor on LangGraph with checkpoints and approval pauses · Guard and ledger · mock PayPal plus a sandbox switch · Knowledge Agent with all three retrievers · System Search · DuckDB workspace · MCP server for Claude Code · terminal chat · search-only proof and chart · 32 tests.</p></div>
+    <div class="card"><span class="no">PREPARED · NEEDS A KEY OR GPU</span><h4>Ready to run</h4><p>Model-based proof with free models (<code>evals/run_e2e.py</code>) · LangSmith traces (one env var) · QLoRA router for the Finder's choice step, with its dataset and Kaggle notebook (<code>training/</code>).</p></div>
+    <div class="card"><span class="no">DESIGN ONLY</span><h4>Written up, not built</h4><p>DSPy optimisation of the Finder prompt · plan cache · A2A between separate services · per-tenant permissions · Postgres and a vector database · self-hosted tracing · automatic promotion in the learning loop.</p></div>
   </div>
   <h3>Order of work</h3>
   <ul>
@@ -872,7 +874,7 @@ policies/    risk_tiers.yaml · limits.yaml      <span class="c"># what needs ap
     <li><b>2. Test harness, on search alone.</b> The first chart exists before any agent does. If search is weak, we learn it in hour two, not hour twenty.</li>
     <li><b>3. Agents and Guard.</b> The three example requests run end to end on the mock.</li>
     <li><b>4. Knowledge Agent and System Search.</b></li>
-    <li><b>5. Chat UI, traces, sandbox run.</b></li>
+    <li><b>5. Terminal chat, MCP server, traces, sandbox switch.</b></li>
     <li><b>6. Final numbers, README, solution document.</b></li>
   </ul>
   <p>Saying clearly what was built and what was only designed reads as judgment. A repo that claims everything and runs half of it reads the other way.</p>
@@ -880,18 +882,18 @@ policies/    risk_tiers.yaml · limits.yaml      <span class="c"># what needs ap
 
 <!-- ============ 20 ============ -->
 <section id="s20">
-  <div class="sh"><span class="sn">A-20</span><h2>Redlines: your calls</h2>
-  <p class="q">Nine decisions that are yours. Each has my recommendation; change any of them and I will redraw the sheets it touches.</p></div>
+  <div class="sh"><span class="sn">A-20</span><h2>Decisions taken</h2>
+  <p class="q">The open questions from the design review, and how each was settled.</p></div>
 
-  <div class="redline"><span class="rl">REDLINE 1 · NAME</span><p>"Switchboard" is a working title: an operator who doesn't know every number, looks it up, and connects the call. Keep it, or give me yours.</p></div>
-  <div class="redline"><span class="rl">REDLINE 2 · MODELS (OPENROUTER)</span><p>Recommended: <code>anthropic/claude-opus-5.5</code> for the Orchestrator ($4 in / $20 out per million tokens), <code>anthropic/claude-sonnet-5.5</code> for the Executor ($2 / $10), and <code>anthropic/claude-haiku-5.5</code> for the Finder, graders and the bulk test runs ($0.10 / $0.50). Then run the same tests on one free model, <code>google/gemma-4-31b-it:free</code>, to show the design holds on a weak model. Rough cost: $10–15 of credit. Cheaper option: Sonnet in the Orchestrator seat too. Free models alone will not get through the test runs because of their daily request caps.</p></div>
-  <div class="redline"><span class="rl">REDLINE 3 · SHOW VERSUS FINISH</span><p>You asked to show everything you can do. Everything is in the design; the build is tiered (A-19). Move any item between tiers. My advice: nothing moves into Tier 1 unless something else moves out.</p></div>
-  <div class="redline"><span class="rl">REDLINE 4 · QLORA ROUTER</span><p>It is in Tier 2. It needs you to run a Kaggle notebook for an hour or two while I build the rest. In, or design only?</p></div>
-  <div class="redline"><span class="rl">REDLINE 5 · DECOY SERVICES</span><p>Stripe plus market-data APIs for the 500 and 2,000 tool tests. Stripe because it is the hardest decoy, market data because it is Datazoic's domain. Agree?</p></div>
-  <div class="redline"><span class="rl">REDLINE 6 · LIVE SANDBOX</span><p>The tests run on a mock. For a live demo I need a PayPal sandbox Client ID and Secret in a <code>.env</code> file. The sandbox is free. Create the developer account yourself rather than giving me your Gmail password: sign-up needs your phone, and a password should not pass through chat.</p></div>
-  <div class="redline"><span class="rl">REDLINE 7 · CREWAI LEFT OUT</span><p>The task lists it; I argue against it on purpose (A-17). A reasoned "no" is a stronger answer than using everything. Agree, or do you want a small CrewAI comparison built?</p></div>
-  <div class="redline"><span class="rl">REDLINE 8 · HARNESS DEMO</span><p>Claude Code as an MCP client is the one I can demo with confidence. Others get a line in the document unless you can confirm they accept MCP servers.</p></div>
-  <div class="redline"><span class="rl">REDLINE 9 · YOUR DAY JOB</span><p>You said the Command Center need not be the source. Nothing here depends on it. Should the document mention that you run skill-based agents in production, in general terms, or leave your current employer out?</p></div>
+  <div class="redline done"><span class="rl">1 · NAME</span><p>Switchboard: an operator who doesn't know every number, looks it up, and connects the call.</p></div>
+  <div class="redline done"><span class="rl">2 · MODELS</span><p>Free OpenRouter models only, one per role, set in <code>config/models.yaml</code>: Nemotron 3 Ultra for the Orchestrator, Gemma 4 for the Finder, Executor and Knowledge Agent, each with fallbacks. The free tier allows 20 requests a minute and 50 a day, so the design spends model calls only where code cannot do the job, and every answer is cached for replay.</p></div>
+  <div class="redline done"><span class="rl">3 · SHOW VERSUS FINISH</span><p>The build is tiered (A-19). Everything in the first column works and is tested; nothing was moved up at the cost of finishing it.</p></div>
+  <div class="redline done"><span class="rl">4 · QLORA ROUTER</span><p>Prepared, not run: the dataset (263 train, 30 validation, the 72 test requests held out) and a Kaggle notebook for Qwen2.5-1.5B in 4-bit are in <code>training/</code>.</p></div>
+  <div class="redline done"><span class="rl">5 · DECOY SERVICES</span><p>Stripe, Square and Xero (their own invoices, refunds and disputes: the hardest lookalikes), plus Plaid and the capital-markets APIs Polygon, Finnhub and Alpaca. 1,947 tools in all.</p></div>
+  <div class="redline done"><span class="rl">6 · LIVE SANDBOX</span><p>Tests and demos run on a mock merchant account that enforces PayPal's real rules. <code>PAYPAL_MODE=sandbox</code> plus sandbox credentials in <code>.env</code> switches to the real sandbox.</p></div>
+  <div class="redline done"><span class="rl">7 · CREWAI LEFT OUT</span><p>Argued against on purpose (A-17): in role-play crews the models decide the order of work, and for payments the order must be guaranteed. LangGraph makes it an explicit graph.</p></div>
+  <div class="redline done"><span class="rl">8 · HARNESS</span><p>Claude Code as the MCP client: <code>claude mcp add switchboard -- .venv/bin/python -m switchboard.mcp_server</code>. Any MCP client works the same way; approvals stay out of band.</p></div>
+  <div class="redline done"><span class="rl">9 · SCOPE</span><p>The design stands on its own and depends on no outside system.</p></div>
 
   <h3>Sources</h3>
   <ul class="src">
@@ -906,7 +908,7 @@ policies/    risk_tiers.yaml · limits.yaml      <span class="c"># what needs ap
   </ul>
 </section>
 
-<footer><span>SWITCHBOARD · ARCHITECTURE · REV 0.1</span><span>DRAFT FOR REVIEW · 5 DEC 2026</span></footer>
+<footer><span>SWITCHBOARD · ARCHITECTURE · REV 1.0</span><span>SUBMITTED WITH THE CODE · 6 DEC 2026</span></footer>
 </main>
 </div>
 

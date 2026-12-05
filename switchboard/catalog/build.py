@@ -96,10 +96,19 @@ def main(argv=None) -> None:
     n_paypal = len(cards)
 
     decoy_counts = {}
+    previous = {}
+    if (out / "cards.jsonl").exists():   # keep committed decoy cards when their spec was not downloaded
+        for line in (out / "cards.jsonl").read_text().splitlines():
+            c = json.loads(line)
+            if c["service"] != "paypal":
+                previous.setdefault(c["service"], []).append(c)
     if not args.no_decoys:
         for fname, service in DECOYS.items():
             path = config.SOURCES / "decoys" / fname
             if not path.exists():
+                if previous.get(service):
+                    decoy_counts[service] = len(previous[service])
+                    cards += previous[service]
                 continue
             ops = from_openapi(path, service)
             decoy_counts[service] = len(ops)
