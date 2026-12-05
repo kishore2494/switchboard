@@ -113,6 +113,7 @@ As an MCP server for Claude Code: `claude mcp add switchboard -- $(pwd)/.venv/bi
 - The large table measures search alone. The free-model run is small (12 requests at one catalog size, limited by the free tier's 50 requests a day), so read 12 of 12 against 9 of 12 as a direction, not a precise rate. Which free models answer also changes day to day: on 5 Dec, Google's and Baidu's free pools were rate-limited upstream, so Nvidia's free models lead the role list.
 - A tool the search misses is invisible downstream. At 1,947 tools, 6% of requests still miss the 30-card shortlist. That number is the one to watch, and the fine-tuned router and model-written card phrasings are the planned levers.
 - I tried a local cross-encoder re-ranker on the shortlist. It lowered top-5 accuracy by 4–5 points (log in [evals/results/](evals/results/retrieval_with_reranker.log)), so it is off. Off-the-shelf MS MARCO re-rankers are trained on web passages, not API descriptions.
+- The PayPal sandbox switch is written and `doctor` checks the sandbox login, but the demo flows have only run against the mock, which enforces PayPal's rules. A new sandbox account also has no sales or disputes to report on.
 - Under about 20 tools, one agent with all tools in its prompt is the simpler and better design. This architecture pays off as the catalog grows.
 
 Specs: PayPal's public [REST API specifications](https://github.com/paypal/paypal-rest-api-specifications). Decoy specs are fetched from their publishers' public repositories and not redistributed here.
