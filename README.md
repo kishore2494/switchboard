@@ -34,28 +34,13 @@ Most agents put every tool's schema into the prompt. PayPal's 115 operations alo
 
 All three run end to end in [tests/test_graph.py](tests/test_graph.py) against the mock PayPal.
 
-## Architecture
+## Core architecture
 
-```
-            user / Claude Code / any MCP client
-                           │
-                ┌──────────▼───────────┐   six abilities, always six:
-                │     Orchestrator     │   find · execute · query_results
-                │  LangGraph, LLM      │   ask_user · search_docs · search_system
-                └─┬──────┬──────┬──────┘
-         find     │      │      │ search_docs           search_system
-    ┌─────────────▼┐ ┌───▼────┐ ┌▼───────────────┐   ┌────────────────┐
-    │ Tool Finder  │ │Executor│ │ Knowledge Agent│   │ System Search  │
-    │ search, then │ │ 1–5    │ │ keyword+vector │   │ catalog+ledger │
-    │ small model  │ │ tools  │ │ +tree, graded  │   │ code only      │
-    └──────┬───────┘ └───┬────┘ └────────────────┘   └────────────────┘
-           │         ┌───▼────┐
-     catalog of      │ Guard  │  code only: schema · value sources · tier · limits · idempotency · ledger
-     tool cards      └───┬────┘
-    (compiled from   ┌───▼─────────┐
-     OpenAPI/Postman │  Gateway    │  retries, circuit breaker, OAuth; mock or PayPal sandbox
-     /MCP lists)     └─────────────┘
-```
+[![Switchboard core architecture in seven layers: interface, orchestration (LangGraph), capabilities (Tool Finder, Executor, Knowledge Agent, System Search), safety (the Guard), execution (gateway, PayPal, DuckDB workspace), data and state, and models; plus observability, learning and the offline compiler.](docs/core-architecture.svg)](docs/core-architecture.svg)
+
+Seven layers, from the chat and MCP clients down to the models, with the internals of every component. The red numbers follow one request through the layers; the steps are listed in the [solution document](docs/SOLUTION.md#31-core-architecture-layer-by-layer). Click the image for full size.
+
+Where each part lives in the code:
 
 | Part | Model or code | Where |
 |---|---|---|

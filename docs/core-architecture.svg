@@ -1,0 +1,483 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 2168" width="1040" height="2168" role="img" aria-label="Switchboard core architecture in seven layers: interface, orchestration, capabilities, safety, execution, data and state, models; plus observability, learning and the offline compiler.">
+<style>.title{font:700 24px 'Barlow Condensed','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;fill:#ffffff}.head{font:700 13px 'Barlow Condensed','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;fill:#ffffff}.chev{font:700 12.5px 'Barlow Condensed','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;fill:#ffffff}.body{font:400 11.5px 'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;fill:#d9e8ff}.small{font:400 10.5px 'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;fill:#d9e8ff}.mono{font:400 10.5px 'DM Mono','SF Mono',Menlo,Consolas,monospace;fill:#d9e8ff}.pill{font:500 11px 'DM Mono','SF Mono',Menlo,Consolas,monospace}.tag{font:700 9px 'DM Mono','SF Mono',Menlo,Consolas,monospace;letter-spacing:.06em}.tagline{font:500 9px 'DM Mono','SF Mono',Menlo,Consolas,monospace;letter-spacing:.12em}.step{font:700 11px 'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif}.lnum{font:700 26px 'Barlow Condensed','Helvetica Neue',Helvetica,Arial,sans-serif;fill:#ffffff}.lname{font:700 11px 'Barlow Condensed','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.01em;fill:#ffffff}</style>
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d9e8ff" fill-opacity=".14"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9e8ff"/></marker></defs>
+<rect width="1040" height="2168" fill="#0d3a72"/>
+<rect width="1040" height="2168" fill="url(#dots)"/>
+<text x="22" y="40" class="title" text-anchor="start">SWITCHBOARD · CORE ARCHITECTURE, LAYER BY LAYER</text>
+<text x="22" y="62" class="small" text-anchor="start" fill="#9fb6d6">Seven layers, top to bottom. Solid boxes are built and tested; dashed boxes are designed only. Red numbers follow one request,</text>
+<text x="22" y="78" class="small" text-anchor="start" fill="#9fb6d6">“Send an invoice for $50 to …” (the recipient is missing), through every layer: the steps are listed under the plate.</text>
+<rect x="10" y="96" width="1020" height="152" fill="#ffffff" fill-opacity=".035"/>
+<line x1="10" y1="96" x2="1030" y2="96" stroke="#9fb6d6" stroke-width="1.4"/>
+<text x="22" y="126" class="lnum" text-anchor="start">L1</text>
+<text x="22" y="146" class="lname" text-anchor="start">INTERFACE</text>
+<text x="22" y="164" class="small" text-anchor="start" fill="#9fb6d6">who calls in</text>
+<rect x="128" y="110" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="140" y="120" width="43" height="15" rx="2" fill="#ff9478"/>
+<text x="162" y="131" class="tag" text-anchor="middle" fill="#082a55">HUMAN</text>
+<text x="140" y="154" class="head" text-anchor="start">TERMINAL CHAT</text>
+<text x="140" y="176" class="mono" text-anchor="start" xml:space="preserve">cli chat  ·  Rich panels</text>
+<text x="140" y="191" class="body" text-anchor="start">Questions and approval cards</text>
+<text x="140" y="206" class="body" text-anchor="start">appear inline; --trace prints</text>
+<text x="140" y="220" class="body" text-anchor="start">every node as it runs.</text>
+<circle cx="335" cy="112" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="335" y="116" class="step" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="355" y="110" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="367" y="120" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="385" y="131" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<text x="367" y="154" class="head" text-anchor="start">MCP SERVER</text>
+<text x="367" y="176" class="body" text-anchor="start">stdio · exactly six tools for any</text>
+<text x="367" y="191" class="body" text-anchor="start">harness: Claude Code, Cursor…</text>
+<text x="367" y="206" class="body" text-anchor="start">R2 and above come back as an</text>
+<text x="367" y="220" class="body" text-anchor="start">approval card, never auto-run.</text>
+<rect x="582" y="110" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="594" y="120" width="43" height="15" rx="2" fill="#ff9478"/>
+<text x="616" y="131" class="tag" text-anchor="middle" fill="#082a55">HUMAN</text>
+<text x="594" y="154" class="head" text-anchor="start">OUT-OF-BAND APPROVAL</text>
+<text x="594" y="176" class="mono" text-anchor="start">cli approve &lt;id&gt;</text>
+<text x="594" y="191" class="body" text-anchor="start">A person approves the card.</text>
+<text x="594" y="206" class="body" text-anchor="start">Single use. The client model</text>
+<text x="594" y="220" class="body" text-anchor="start">can never approve for itself.</text>
+<rect x="809" y="110" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="821" y="120" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="839" y="131" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<text x="821" y="154" class="head" text-anchor="start">EVAL HARNESS</text>
+<text x="821" y="176" class="mono" text-anchor="start">run_retrieval · run_e2e</text>
+<text x="821" y="191" class="body" text-anchor="start">72 requests + 8 chains; whole</text>
+<text x="821" y="206" class="body" text-anchor="start">requests through the graph.</text>
+<text x="821" y="220" class="body" text-anchor="start">Replays from cache, no key.</text>
+<line x1="168" y1="248" x2="168" y2="270" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="180" y="264" class="small" text-anchor="start" fill="#9fb6d6">Switchboard app · one Python process · a thread_id and user_id per conversation</text>
+<rect x="10" y="274" width="1020" height="328" fill="#ffffff" fill-opacity=".035"/>
+<line x1="10" y1="274" x2="1030" y2="274" stroke="#9fb6d6" stroke-width="1.4"/>
+<text x="22" y="304" class="lnum" text-anchor="start">L2</text>
+<text x="22" y="324" class="lname" text-anchor="start">ORCHESTRATION</text>
+<text x="22" y="342" class="small" text-anchor="start" fill="#9fb6d6">LangGraph</text>
+<text x="22" y="355" class="small" text-anchor="start" fill="#9fb6d6">StateGraph:</text>
+<text x="22" y="368" class="small" text-anchor="start" fill="#9fb6d6">plans, asks,</text>
+<text x="22" y="381" class="small" text-anchor="start" fill="#9fb6d6">decides</text>
+<rect x="128" y="288.0" width="478" height="300" rx="3" fill="#082a55" fill-opacity=".55" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="140" y="298" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="158" y="309" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<rect x="182" y="298" width="31" height="15" rx="2" fill="#ffc857"/>
+<text x="197" y="309" class="tag" text-anchor="middle" fill="#082a55">LLM</text>
+<text x="140" y="332" class="head" text-anchor="start">THE GRAPH</text>
+<text x="594" y="332" class="small" text-anchor="end" fill="#9fb6d6">every node is checkpointed</text>
+<rect x="142" y="350" width="76" height="24" rx="12" fill="#082a55" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="180" y="366" class="pill" text-anchor="middle" fill="#ffffff">intake</text>
+<circle cx="142" cy="352" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="142" y="356" class="step" text-anchor="middle" fill="#ffffff">2</text>
+<line x1="220" y1="362" x2="296" y2="362" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="298" y="350" width="120" height="24" rx="12" fill="#d9e8ff" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="358" y="366" class="pill" text-anchor="middle" fill="#082a55">orchestrate</text>
+<circle cx="418" cy="352" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="418" y="356" class="step" text-anchor="middle" fill="#ffffff">3</text>
+<line x1="420" y1="362" x2="484" y2="362" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="486" y="350" width="70" height="24" rx="12" fill="#082a55" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="521" y="366" class="pill" text-anchor="middle" fill="#ffffff">answer</text>
+<circle cx="556" cy="352" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="556" y="356" class="step" text-anchor="middle" fill="#ffffff">10</text>
+<line x1="558" y1="362" x2="578" y2="362" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="581" y="366" class="small" text-anchor="start" fill="#9fb6d6">end</text>
+<line x1="358" y1="374" x2="358" y2="400" stroke="#d9e8ff" stroke-width="1.4"/>
+<line x1="162" y1="400" x2="574" y2="400" stroke="#d9e8ff" stroke-width="1.4"/>
+<line x1="165" y1="400" x2="165" y2="413" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="142" y="414" width="46" height="24" rx="12" fill="#082a55" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="165" y="430" class="pill" text-anchor="middle" fill="#ffffff">find</text>
+<line x1="261" y1="400" x2="261" y2="413" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="228" y="414" width="66" height="24" rx="12" fill="#082a55" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="261" y="430" class="pill" text-anchor="middle" fill="#ffffff">execute</text>
+<line x1="368" y1="400" x2="368" y2="413" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="334" y="414" width="68" height="24" rx="12" fill="#082a55" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="368" y="430" class="pill" text-anchor="middle" fill="#ffffff">approve</text>
+<line x1="477" y1="400" x2="477" y2="413" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="442" y="414" width="70" height="24" rx="12" fill="#082a55" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="477" y="430" class="pill" text-anchor="middle" fill="#ffffff">ask_user</text>
+<circle cx="512" cy="416" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="512" y="420" class="step" text-anchor="middle" fill="#ffffff">5</text>
+<line x1="574" y1="400" x2="574" y2="448" stroke="#d9e8ff" stroke-width="1.4"/>
+<line x1="193" y1="448" x2="574" y2="448" stroke="#d9e8ff" stroke-width="1.4"/>
+<line x1="193" y1="448" x2="193" y2="459" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="142" y="460" width="102" height="24" rx="12" fill="#082a55" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="193" y="476" class="pill" text-anchor="middle" fill="#ffffff">query_results</text>
+<line x1="304" y1="448" x2="304" y2="459" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="258" y="460" width="92" height="24" rx="12" fill="#082a55" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="304" y="476" class="pill" text-anchor="middle" fill="#ffffff">search_docs</text>
+<line x1="416" y1="448" x2="416" y2="459" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="364" y="460" width="104" height="24" rx="12" fill="#082a55" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="416" y="476" class="pill" text-anchor="middle" fill="#ffffff">search_system</text>
+<text x="142" y="512" class="small" text-anchor="start" fill="#9fb6d6">Every ability returns to orchestrate. find → execute directly when a saved</text>
+<text x="142" y="526" class="small" text-anchor="start" fill="#9fb6d6">workflow fits; execute → approve when the Guard says ASK. approve and</text>
+<text x="142" y="540" class="small" text-anchor="start" fill="#9fb6d6">ask_user pause the graph with interrupt() until a person answers.</text>
+<text x="142" y="554" class="small" text-anchor="start" fill="#9fb6d6"></text>
+<text x="142" y="568" class="small" text-anchor="start" fill="#9fb6d6">intake is code: amounts, emails and ids are pulled from the text, and dates</text>
+<text x="142" y="582" class="small" text-anchor="start" fill="#9fb6d6">are resolved (“last month” → 2026-11-01 to 11-30) before any model runs.</text>
+<rect x="618" y="288" width="406" height="138" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="630" y="298" width="31" height="15" rx="2" fill="#ffc857"/>
+<text x="645" y="309" class="tag" text-anchor="middle" fill="#082a55">LLM</text>
+<text x="630" y="332" class="head" text-anchor="start">ORCHESTRATOR MODEL</text>
+<text x="630" y="354" class="body" text-anchor="start">The only agent that talks to the user. It sees the goal, known</text>
+<text x="630" y="369" class="body" text-anchor="start">values, the plan, result handles (columns, row count, 3 rows)</text>
+<text x="630" y="384" class="body" text-anchor="start">and skill notes only for the skills the plan needs.</text>
+<text x="630" y="398" class="body" text-anchor="start">It never sees a tool schema: it calls one of six abilities, or</text>
+<text x="630" y="412" class="body" text-anchor="start">answers. A step budget stops loops.</text>
+<rect x="618" y="436" width="406" height="152" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="630" y="446" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="652" y="458" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<text x="630" y="480" class="head" text-anchor="start">THREAD STATE</text>
+<text x="630" y="503" class="mono" text-anchor="start">messages goal known period plan results pending</text>
+<text x="630" y="518" class="body" text-anchor="start">Saved to SQLite after every node. interrupt() pauses for a</text>
+<text x="630" y="532" class="body" text-anchor="start">question or an approval; the same thread_id resumes it,</text>
+<text x="630" y="546" class="body" text-anchor="start">even after a restart. Only the last few actions stay in the</text>
+<text x="630" y="561" class="body" text-anchor="start">prompt; results stay in the workspace as handles.</text>
+<line x1="168" y1="602" x2="168" y2="624" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="180" y="618" class="small" text-anchor="start" fill="#9fb6d6">plain function calls with typed results: no protocol inside one process</text>
+<rect x="10" y="628" width="1020" height="384" fill="#ffffff" fill-opacity=".035"/>
+<line x1="10" y1="628" x2="1030" y2="628" stroke="#9fb6d6" stroke-width="1.4"/>
+<text x="22" y="658" class="lnum" text-anchor="start">L3</text>
+<text x="22" y="678" class="lname" text-anchor="start">CAPABILITIES</text>
+<text x="22" y="696" class="small" text-anchor="start" fill="#9fb6d6">the agents behind</text>
+<text x="22" y="709" class="small" text-anchor="start" fill="#9fb6d6">the six abilities</text>
+<rect x="128" y="642" width="442" height="180" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="140" y="652" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="158" y="663" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<rect x="182" y="652" width="31" height="15" rx="2" fill="#ffc857"/>
+<text x="197" y="663" class="tag" text-anchor="middle" fill="#082a55">LLM</text>
+<text x="140" y="686" class="head" text-anchor="start">TOOL FINDER</text>
+<text x="140" y="702" class="small" text-anchor="start" fill="#9fb6d6">goal in, an ordered plan of 1–5 tools out</text>
+<text x="140" y="724" class="mono" text-anchor="start" xml:space="preserve">0 scope   code  drop tools this user may not use</text>
+<text x="140" y="738" class="mono" text-anchor="start" xml:space="preserve">1 recall  code  BM25 + vectors, RRF, account vote  2,000→30</text>
+<text x="140" y="752" class="mono" text-anchor="start" xml:space="preserve">2 expand  code  add producers of the ids needed      30→36</text>
+<text x="140" y="766" class="mono" text-anchor="start" xml:space="preserve">3 choose  LLM   pick 1–5 tools, in order, from cards  36→1–5</text>
+<text x="140" y="780" class="mono" text-anchor="start" xml:space="preserve">4 cover   code  does every required input have a source?</text>
+<text x="140" y="794" class="body" text-anchor="start">Invented ids are dropped; without a model a rule chooser takes over.</text>
+<text x="140" y="808" class="body" text-anchor="start">Out: plan · missing inputs · skills (domain rules for the Orchestrator).</text>
+<circle cx="562" cy="644" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="562" y="648" class="step" text-anchor="middle" fill="#ffffff">4</text>
+<rect x="582" y="642" width="442" height="180" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="594" y="652" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="612" y="663" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<rect x="636" y="652" width="31" height="15" rx="2" fill="#ffc857"/>
+<text x="651" y="663" class="tag" text-anchor="middle" fill="#082a55">LLM</text>
+<text x="594" y="686" class="head" text-anchor="start">EXECUTOR</text>
+<text x="594" y="702" class="small" text-anchor="start" fill="#9fb6d6">runs one step, bound to that step's 1–5 tools only</text>
+<text x="594" y="724" class="body" text-anchor="start">1 bind inputs by code: ref(r1).id, the user's words, dates</text>
+<text x="594" y="738" class="body" text-anchor="start">2 model only if required inputs are still missing (trimmed schema)</text>
+<text x="594" y="752" class="body" text-anchor="start">3 the Guard decides: run, ask or block (L4)</text>
+<text x="594" y="766" class="body" text-anchor="start">4 call the gateway; follow pages; fan out for_each in code</text>
+<text x="594" y="780" class="body" text-anchor="start">5 400/422: look the error up in the docs, fix once, retry once</text>
+<text x="594" y="794" class="body" text-anchor="start">6 store the response as table rN; return a handle, not the payload</text>
+<circle cx="994" cy="644" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="994" y="648" class="step" text-anchor="middle" fill="#ffffff">6</text>
+<circle cx="1016" cy="644" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="1016" y="648" class="step" text-anchor="middle" fill="#ffffff">8</text>
+<rect x="128" y="832" width="442" height="166" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="140" y="842" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="158" y="853" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<rect x="182" y="842" width="31" height="15" rx="2" fill="#ffc857"/>
+<text x="197" y="853" class="tag" text-anchor="middle" fill="#082a55">LLM</text>
+<text x="140" y="876" class="head" text-anchor="start">KNOWLEDGE AGENT · THE RAG TOOL</text>
+<text x="140" y="892" class="small" text-anchor="start" fill="#9fb6d6">search_docs: answers from PayPal's docs, with citations</text>
+<text x="140" y="914" class="mono" text-anchor="start" xml:space="preserve">route     keyword (error codes) · vector · tree (how-tos)</text>
+<text x="140" y="928" class="mono" text-anchor="start" xml:space="preserve">retrieve  round 1 = vector + keyword; small chunk → parent</text>
+<text x="140" y="942" class="mono" text-anchor="start" xml:space="preserve">grade     local cross-encoder; keep passages over a bar</text>
+<text x="140" y="956" class="mono" text-anchor="start" xml:space="preserve">retry     rewrite the query, at most twice more</text>
+<text x="140" y="970" class="mono" text-anchor="start" xml:space="preserve">answer    cited [1][2], or “not in the docs”</text>
+<text x="140" y="984" class="body" text-anchor="start">Chunks follow headings; a table never loses its header row.</text>
+<rect x="582" y="832" width="442" height="166" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="594" y="842" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="612" y="853" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<text x="594" y="876" class="head" text-anchor="start">SYSTEM SEARCH · THE SYSTEM SEARCH TOOL</text>
+<text x="594" y="892" class="small" text-anchor="start" fill="#9fb6d6">search_system: what the system can do, and what it did</text>
+<text x="594" y="914" class="body" text-anchor="start">Catalog questions: “what can you do with invoices?”</text>
+<text x="594" y="928" class="body" text-anchor="start">→ 22 tools, each with its risk tier and what it needs.</text>
+<text x="594" y="942" class="body" text-anchor="start">Run questions: “what happened to my last request?”</text>
+<text x="594" y="956" class="body" text-anchor="start">→ ledger + checkpoints: waiting for approval, failed, done.</text>
+<text x="594" y="970" class="body" text-anchor="start">Pure code: no model call, so it answers even in an outage.</text>
+<line x1="168" y1="1012" x2="168" y2="1034" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="180" y="1028" class="small" text-anchor="start" fill="#9fb6d6">every call, no exceptions</text>
+<rect x="10" y="1038" width="1020" height="178" fill="#ffffff" fill-opacity=".035"/>
+<line x1="10" y1="1038" x2="1030" y2="1038" stroke="#9fb6d6" stroke-width="1.4"/>
+<text x="22" y="1068" class="lnum" text-anchor="start">L4</text>
+<text x="22" y="1088" class="lname" text-anchor="start">SAFETY</text>
+<text x="22" y="1106" class="small" text-anchor="start" fill="#9fb6d6">the Guard:</text>
+<text x="22" y="1119" class="small" text-anchor="start" fill="#9fb6d6">code only, so no</text>
+<text x="22" y="1132" class="small" text-anchor="start" fill="#9fb6d6">model can talk</text>
+<text x="22" y="1145" class="small" text-anchor="start" fill="#9fb6d6">past it</text>
+<polygon points="128,1052 273,1052 283,1082 273,1112 128,1112" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="138" y="1071" class="chev" text-anchor="start">1 SCHEMA</text>
+<text x="138" y="1087" class="small" text-anchor="start">required inputs there,</text>
+<text x="138" y="1100" class="small" text-anchor="start">enums respected</text>
+<polygon points="277,1052 423,1052 433,1082 423,1112 277,1112 287,1082" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="295" y="1071" class="chev" text-anchor="start">2 PROVENANCE</text>
+<text x="295" y="1087" class="small" text-anchor="start">every id, amount, email</text>
+<text x="295" y="1100" class="small" text-anchor="start">traced to a source</text>
+<polygon points="427,1052 572,1052 582,1082 572,1112 427,1112 437,1082" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="445" y="1071" class="chev" text-anchor="start">3 PERMISSION</text>
+<text x="445" y="1087" class="small" text-anchor="start">may this user use</text>
+<text x="445" y="1100" class="small" text-anchor="start">this tool?</text>
+<polygon points="576,1052 721,1052 731,1082 721,1112 576,1112 586,1082" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="594" y="1071" class="chev" text-anchor="start">4 RISK TIER</text>
+<text x="594" y="1087" class="small" text-anchor="start">R0–R4 from the</text>
+<text x="594" y="1100" class="small" text-anchor="start">policy file</text>
+<polygon points="725,1052 871,1052 881,1082 871,1112 725,1112 735,1082" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="743" y="1071" class="chev" text-anchor="start">5 LIMITS</text>
+<text x="743" y="1087" class="small" text-anchor="start">$500 a call for R3,</text>
+<text x="743" y="1100" class="small" text-anchor="start">fan-out 25 items</text>
+<polygon points="875,1052 1020,1052 1020,1112 875,1112 885,1082" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="893" y="1071" class="chev" text-anchor="start">6 IDEMPOTENCY</text>
+<text x="893" y="1087" class="small" text-anchor="start">key = hash(thread,</text>
+<text x="893" y="1100" class="small" text-anchor="start">tool, args)</text>
+<circle cx="134" cy="1052" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="134" y="1056" class="step" text-anchor="middle" fill="#ffffff">7</text>
+<rect x="128" y="1124.0" width="206" height="40" rx="3" fill="#082a55" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="138" y="1149" class="chev" text-anchor="start">DECIDE</text>
+<rect x="192" y="1132" width="40" height="24" rx="12" fill="#1d6b5c" stroke="#5fe0c4" stroke-width="1.4"/>
+<text x="212" y="1148" class="pill" text-anchor="middle" fill="#ffffff">RUN</text>
+<rect x="236" y="1132" width="40" height="24" rx="12" fill="#6b5216" stroke="#ffc857" stroke-width="1.4"/>
+<text x="256" y="1148" class="pill" text-anchor="middle" fill="#ffffff">ASK</text>
+<rect x="280" y="1132" width="48" height="24" rx="12" fill="#6b2a1d" stroke="#ff9478" stroke-width="1.4"/>
+<text x="304" y="1148" class="pill" text-anchor="middle" fill="#ffffff">BLOCK</text>
+<circle cx="256" cy="1126" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="256" y="1130" class="step" text-anchor="middle" fill="#ffffff">8</text>
+<rect x="344" y="1124.0" width="130" height="40" rx="2" fill="none" stroke="#9fb6d6" stroke-width="1"/>
+<text x="353" y="1149" class="chev" text-anchor="start">R0</text>
+<text x="378" y="1141" class="small" text-anchor="start">read</text>
+<text x="378" y="1155" class="small" text-anchor="start" fill="#5fe0c4">→ run</text>
+<rect x="480" y="1124.0" width="130" height="40" rx="2" fill="none" stroke="#9fb6d6" stroke-width="1"/>
+<text x="489" y="1149" class="chev" text-anchor="start">R1</text>
+<text x="514" y="1141" class="small" text-anchor="start">draft, undoable</text>
+<text x="514" y="1155" class="small" text-anchor="start" fill="#5fe0c4">→ run</text>
+<rect x="616" y="1124.0" width="130" height="40" rx="2" fill="none" stroke="#9fb6d6" stroke-width="1"/>
+<text x="625" y="1149" class="chev" text-anchor="start">R2</text>
+<text x="650" y="1141" class="small" text-anchor="start">reaches a person</text>
+<text x="650" y="1155" class="small" text-anchor="start" fill="#ffc857">→ ask</text>
+<rect x="752" y="1124.0" width="130" height="40" rx="2" fill="none" stroke="#9fb6d6" stroke-width="1"/>
+<text x="761" y="1149" class="chev" text-anchor="start">R3</text>
+<text x="786" y="1141" class="small" text-anchor="start">moves money</text>
+<text x="786" y="1155" class="small" text-anchor="start" fill="#ffc857">→ ask + limit</text>
+<rect x="888" y="1124.0" width="130" height="40" rx="2" fill="none" stroke="#9fb6d6" stroke-width="1"/>
+<text x="897" y="1149" class="chev" text-anchor="start">R4</text>
+<text x="922" y="1141" class="small" text-anchor="start">cannot be undone</text>
+<text x="922" y="1155" class="small" text-anchor="start" fill="#ffc857">→ ask; can be off</text>
+<text x="128" y="1184" class="small" text-anchor="start" fill="#9fb6d6">Free-text fields (notes, memos) never count as a source: an invoice note cannot supply a refund amount. The approval card is</text>
+<text x="128" y="1198" class="small" text-anchor="start" fill="#9fb6d6">built from the arguments by code, not written by a model. Every decision, with its reasons, goes to the ledger.</text>
+<line x1="168" y1="1216" x2="168" y2="1238" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="180" y="1232" class="small" text-anchor="start" fill="#9fb6d6">approved calls only</text>
+<rect x="10" y="1242" width="1020" height="166" fill="#ffffff" fill-opacity=".035"/>
+<line x1="10" y1="1242" x2="1030" y2="1242" stroke="#9fb6d6" stroke-width="1.4"/>
+<text x="22" y="1272" class="lnum" text-anchor="start">L5</text>
+<text x="22" y="1292" class="lname" text-anchor="start">EXECUTION</text>
+<text x="22" y="1310" class="small" text-anchor="start" fill="#9fb6d6">calls out, keeps</text>
+<text x="22" y="1323" class="small" text-anchor="start" fill="#9fb6d6">results out of</text>
+<text x="22" y="1336" class="small" text-anchor="start" fill="#9fb6d6">prompts</text>
+<rect x="128" y="1256" width="215" height="138" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="140" y="1266" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="158" y="1277" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<text x="140" y="1300" class="head" text-anchor="start">GATEWAY</text>
+<text x="140" y="1322" class="body" text-anchor="start">The only code that calls an API.</text>
+<text x="140" y="1337" class="body" text-anchor="start">OAuth token cached, renewed on 401.</text>
+<text x="140" y="1352" class="body" text-anchor="start">429/5xx: 3 retries, same</text>
+<text x="140" y="1366" class="body" text-anchor="start">PayPal-Request-Id. Circuit</text>
+<text x="140" y="1380" class="body" text-anchor="start">breaker per service.</text>
+<circle cx="335" cy="1258" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="335" y="1262" class="step" text-anchor="middle" fill="#ffffff">9</text>
+<rect x="355" y="1256" width="215" height="138" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="367" y="1266" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="385" y="1277" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<text x="367" y="1300" class="head" text-anchor="start">PAYPAL MOCK</text>
+<text x="367" y="1322" class="body" text-anchor="start">Default. Enforces PayPal's rules:</text>
+<text x="367" y="1337" class="body" text-anchor="start">31-day search window, paging,</text>
+<text x="367" y="1352" class="body" text-anchor="start">draft before send, business</text>
+<text x="367" y="1366" class="body" text-anchor="start">errors, idempotent replays.</text>
+<rect x="582" y="1256" width="215" height="138" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="594" y="1266" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="612" y="1277" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<text x="594" y="1300" class="head" text-anchor="start">PAYPAL SANDBOX</text>
+<text x="594" y="1322" class="mono" text-anchor="start">PAYPAL_MODE=sandbox</text>
+<text x="594" y="1337" class="body" text-anchor="start">api-m.sandbox.paypal.com</text>
+<text x="594" y="1352" class="body" text-anchor="start">Same calls, the real API. Built;</text>
+<text x="594" y="1366" class="body" text-anchor="start">doctor checks the login; not yet</text>
+<text x="594" y="1380" class="body" text-anchor="start">run live end to end.</text>
+<rect x="809" y="1256" width="215" height="138" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="821" y="1266" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="842" y="1277" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<text x="821" y="1300" class="head" text-anchor="start">RESULT WORKSPACE</text>
+<text x="821" y="1322" class="body" text-anchor="start">DuckDB. Each response → table rN.</text>
+<text x="821" y="1337" class="body" text-anchor="start">The model sees columns, row</text>
+<text x="821" y="1352" class="body" text-anchor="start">count and 3 rows, and asks in</text>
+<text x="821" y="1366" class="body" text-anchor="start">read-only SQL. Totals come from</text>
+<text x="821" y="1380" class="body" text-anchor="start">the engine, never from a model.</text>
+<line x1="168" y1="1408" x2="168" y2="1430" stroke="#d9e8ff" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="180" y="1424" class="small" text-anchor="start" fill="#9fb6d6">reads and writes</text>
+<rect x="10" y="1434" width="1020" height="286" fill="#ffffff" fill-opacity=".035"/>
+<line x1="10" y1="1434" x2="1030" y2="1434" stroke="#9fb6d6" stroke-width="1.4"/>
+<text x="22" y="1464" class="lnum" text-anchor="start">L6</text>
+<text x="22" y="1484" class="lname" text-anchor="start">DATA &amp; STATE</text>
+<text x="22" y="1502" class="small" text-anchor="start" fill="#9fb6d6">what the layers</text>
+<text x="22" y="1516" class="small" text-anchor="start" fill="#9fb6d6">above read and</text>
+<text x="22" y="1528" class="small" text-anchor="start" fill="#9fb6d6">write</text>
+<rect x="128" y="1448" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="140" y="1458" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="162" y="1470" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<text x="140" y="1492" class="head" text-anchor="start">CATALOG</text>
+<text x="140" y="1515" class="body" text-anchor="start">1,947 tool cards (cards.jsonl)</text>
+<text x="140" y="1530" class="body" text-anchor="start">deps.json · workflows · skills</text>
+<text x="140" y="1544" class="body" text-anchor="start">schemas/&lt;id&gt;.json, loaded</text>
+<text x="140" y="1558" class="body" text-anchor="start">only by the Executor</text>
+<rect x="355" y="1448" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="367" y="1458" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="388" y="1470" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<text x="367" y="1492" class="head" text-anchor="start">TOOL INDEX</text>
+<text x="367" y="1515" class="body" text-anchor="start">BM25 + bge-small vectors over</text>
+<text x="367" y="1530" class="body" text-anchor="start">the cards, in memory;</text>
+<text x="367" y="1544" class="body" text-anchor="start">embeddings cached on disk</text>
+<rect x="582" y="1448" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="594" y="1458" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="616" y="1470" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<text x="594" y="1492" class="head" text-anchor="start">KNOWLEDGE INDEX</text>
+<text x="594" y="1515" class="body" text-anchor="start">Heading-aware chunks · BM25</text>
+<text x="594" y="1530" class="body" text-anchor="start">· vectors · document trees</text>
+<text x="594" y="1544" class="body" text-anchor="start">(table-of-contents walk)</text>
+<rect x="809" y="1448" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="821" y="1458" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="842" y="1470" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<text x="821" y="1492" class="head" text-anchor="start">POLICIES &amp; PROMPTS</text>
+<text x="821" y="1515" class="body" text-anchor="start">policies/*.yaml: tiers, limits,</text>
+<text x="821" y="1530" class="body" text-anchor="start">dependency overrides · prompts/</text>
+<text x="821" y="1544" class="body" text-anchor="start">· config/models.yaml</text>
+<rect x="128" y="1582" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="140" y="1592" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="162" y="1604" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<text x="140" y="1626" class="head" text-anchor="start">CHECKPOINTS</text>
+<text x="140" y="1649" class="body" text-anchor="start">SQLite (LangGraph SqliteSaver).</text>
+<text x="140" y="1664" class="body" text-anchor="start">Thread state after every node:</text>
+<text x="140" y="1678" class="body" text-anchor="start">pause, resume, replay.</text>
+<rect x="355" y="1582" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="367" y="1592" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="388" y="1604" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<text x="367" y="1626" class="head" text-anchor="start">RUN LEDGER</text>
+<text x="367" y="1649" class="body" text-anchor="start">SQLite, append-only. Every</text>
+<text x="367" y="1664" class="body" text-anchor="start">decision, approval, call and</text>
+<text x="367" y="1678" class="body" text-anchor="start">error, per thread and user.</text>
+<rect x="582" y="1582" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="594" y="1592" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="616" y="1604" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<text x="594" y="1626" class="head" text-anchor="start">MODEL CACHE</text>
+<text x="594" y="1649" class="body" text-anchor="start">cache/llm/: every model answer,</text>
+<text x="594" y="1664" class="body" text-anchor="start">keyed by a hash of the request.</text>
+<text x="594" y="1678" class="body" text-anchor="start">SWITCHBOARD_REPLAY=1 replays</text>
+<text x="594" y="1692" class="body" text-anchor="start">a run without a key.</text>
+<rect x="809" y="1582" width="215" height="124" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="821" y="1592" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="842" y="1604" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<text x="1014" y="1604" class="tagline" text-anchor="end" fill="#9fb6d6">DESIGNED</text>
+<text x="821" y="1626" class="head" text-anchor="start">LONG-TERM MEMORY</text>
+<text x="821" y="1649" class="body" text-anchor="start">User defaults, aliases,</text>
+<text x="821" y="1664" class="body" text-anchor="start">learned examples.</text>
+<rect x="10" y="1720" width="1020" height="166" fill="#ffffff" fill-opacity=".035"/>
+<line x1="10" y1="1720" x2="1030" y2="1720" stroke="#9fb6d6" stroke-width="1.4"/>
+<text x="22" y="1750" class="lnum" text-anchor="start">L7</text>
+<text x="22" y="1770" class="lname" text-anchor="start">MODELS</text>
+<text x="22" y="1788" class="small" text-anchor="start" fill="#9fb6d6">free and local,</text>
+<text x="22" y="1802" class="small" text-anchor="start" fill="#9fb6d6">one per role</text>
+<rect x="128" y="1734" width="291" height="138" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="140" y="1744" width="31" height="15" rx="2" fill="#ffc857"/>
+<text x="155" y="1756" class="tag" text-anchor="middle" fill="#082a55">LLM</text>
+<text x="140" y="1778" class="head" text-anchor="start">OPENROUTER · FREE MODELS</text>
+<text x="140" y="1801" class="body" text-anchor="start">One model per role, from config/models.yaml:</text>
+<text x="140" y="1816" class="body" text-anchor="start">Orchestrator: nemotron-3-ultra (tool calls)</text>
+<text x="140" y="1830" class="body" text-anchor="start">Finder, Executor, Knowledge: nemotron-3.5-</text>
+<text x="140" y="1844" class="body" text-anchor="start">super-vl. Fallbacks: Gemma 4 26B / 31B.</text>
+<text x="140" y="1859" class="body" text-anchor="start">20 requests a minute, 50 a day.</text>
+<rect x="431" y="1734" width="291" height="138" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="443" y="1744" width="80" height="15" rx="2" fill="#5fe0c4"/>
+<text x="483" y="1756" class="tag" text-anchor="middle" fill="#082a55">LOCAL MODEL</text>
+<text x="443" y="1778" class="head" text-anchor="start">LOCAL CPU MODELS</text>
+<text x="443" y="1801" class="body" text-anchor="start">fastembed + ONNX, no API call:</text>
+<text x="443" y="1816" class="body" text-anchor="start">bge-small-en-v1.5 embeddings</text>
+<text x="443" y="1830" class="body" text-anchor="start">(tools and docs) · ms-marco MiniLM</text>
+<text x="443" y="1844" class="body" text-anchor="start">cross-encoder grades doc passages</text>
+<text x="443" y="1859" class="body" text-anchor="start">(measured worse for tools: off there).</text>
+<rect x="733" y="1734" width="291" height="138" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="745" y="1744" width="31" height="15" rx="2" fill="#ffc857"/>
+<text x="761" y="1756" class="tag" text-anchor="middle" fill="#082a55">LLM</text>
+<text x="1014" y="1756" class="tagline" text-anchor="end" fill="#9fb6d6">DESIGNED</text>
+<text x="745" y="1778" class="head" text-anchor="start">QLORA ROUTER</text>
+<text x="745" y="1801" class="body" text-anchor="start">Qwen2.5-1.5B, 4-bit, LoRA rank 16.</text>
+<text x="745" y="1816" class="body" text-anchor="start">Would replace Finder stage 3 only</text>
+<text x="745" y="1830" class="body" text-anchor="start">if it matches accuracy at lower</text>
+<text x="745" y="1844" class="body" text-anchor="start">cost and delay. Notebook ready,</text>
+<text x="745" y="1859" class="body" text-anchor="start">not trained yet.</text>
+<rect x="10" y="1887" width="1020" height="123" fill="#ffffff" fill-opacity=".035"/>
+<line x1="10" y1="1887" x2="1030" y2="1887" stroke="#9fb6d6" stroke-width="1.4"/>
+<text x="22" y="1917" class="lnum" text-anchor="start">↔</text>
+<text x="22" y="1937" class="lname" text-anchor="start">ACROSS ALL</text>
+<text x="22" y="1955" class="small" text-anchor="start" fill="#9fb6d6">observe and</text>
+<text x="22" y="1968" class="small" text-anchor="start" fill="#9fb6d6">learn</text>
+<rect x="128" y="1901" width="442" height="95" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4"/>
+<rect x="140" y="1911" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="158" y="1922" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<text x="140" y="1945" class="head" text-anchor="start">OBSERVE</text>
+<text x="140" y="1968" class="body" text-anchor="start">LangSmith traces (env switch) · the ledger · tokens per role,</text>
+<text x="140" y="1982" class="body" text-anchor="start">cached ones counted · the eval gate on every change.</text>
+<rect x="582" y="1901" width="442" height="95" rx="3" fill="#082a55" fill-opacity=".78" stroke="#d9e8ff" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="594" y="1911" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="612" y="1922" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<rect x="636" y="1911" width="31" height="15" rx="2" fill="#ffc857"/>
+<text x="651" y="1922" class="tag" text-anchor="middle" fill="#082a55">LLM</text>
+<text x="1014" y="1922" class="tagline" text-anchor="end" fill="#9fb6d6">DESIGNED</text>
+<text x="594" y="1945" class="head" text-anchor="start">LEARN</text>
+<text x="594" y="1968" class="body" text-anchor="start">Worked examples → cards · repeated plans → workflows ·</text>
+<text x="594" y="1982" class="body" text-anchor="start">DSPy-tuned Finder prompt · QLoRA router. Promote if scores hold.</text>
+<rect x="10" y="2010" width="1020" height="106" fill="#ffffff" fill-opacity=".035"/>
+<line x1="10" y1="2010" x2="1030" y2="2010" stroke="#9fb6d6" stroke-width="1.4"/>
+<text x="22" y="2040" class="lnum" text-anchor="start">⚙</text>
+<text x="22" y="2060" class="lname" text-anchor="start">OFFLINE</text>
+<text x="22" y="2078" class="small" text-anchor="start" fill="#9fb6d6">the compiler</text>
+<text x="22" y="2091" class="small" text-anchor="start" fill="#9fb6d6">builds L6</text>
+<polygon points="128,2024 273,2024 283,2063 273,2102 128,2102" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="138" y="2043" class="chev" text-anchor="start">SOURCES</text>
+<text x="138" y="2059" class="small" text-anchor="start">PayPal's 13 OpenAPI</text>
+<text x="138" y="2072" class="small" text-anchor="start">specs · 7 decoy APIs</text>
+<text x="138" y="2085" class="small" text-anchor="start">· Postman · MCP lists</text>
+<polygon points="277,2024 423,2024 433,2063 423,2102 277,2102 287,2063" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="295" y="2043" class="chev" text-anchor="start">PARSE</text>
+<text x="295" y="2059" class="small" text-anchor="start">sources.py: one</text>
+<text x="295" y="2072" class="small" text-anchor="start">operation per</text>
+<text x="295" y="2085" class="small" text-anchor="start">endpoint</text>
+<polygon points="427,2024 572,2024 582,2063 572,2102 427,2102 437,2063" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="445" y="2043" class="chev" text-anchor="start">DERIVE</text>
+<text x="445" y="2059" class="small" text-anchor="start">risk tier from verb</text>
+<text x="445" y="2072" class="small" text-anchor="start">+ policy overrides;</text>
+<text x="445" y="2085" class="small" text-anchor="start">dependency map</text>
+<polygon points="576,2024 721,2024 731,2063 721,2102 576,2102 586,2063" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="594" y="2043" class="chev" text-anchor="start">ENRICH</text>
+<text x="594" y="2059" class="small" text-anchor="start">compact cards; model</text>
+<text x="594" y="2072" class="small" text-anchor="start">phrasings optional</text>
+<text x="594" y="2085" class="small" text-anchor="start">(cached)</text>
+<polygon points="725,2024 871,2024 881,2063 871,2102 725,2102 735,2063" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="743" y="2043" class="chev" text-anchor="start">FILES IN GIT</text>
+<text x="743" y="2059" class="small" text-anchor="start">cards · deps ·</text>
+<text x="743" y="2072" class="small" text-anchor="start">schemas · stats,</text>
+<text x="743" y="2085" class="small" text-anchor="start">reviewed like code</text>
+<polygon points="875,2024 1020,2024 1020,2102 875,2102 885,2063" fill="#082a55" fill-opacity=".85" stroke="#d9e8ff" stroke-width="1.3"/>
+<text x="893" y="2043" class="chev" text-anchor="start">INDEX</text>
+<text x="893" y="2059" class="small" text-anchor="start">BM25 + vectors,</text>
+<text x="893" y="2072" class="small" text-anchor="start">built at start-up</text>
+<rect x="22" y="2134" width="31" height="15" rx="2" fill="#ffc857"/>
+<text x="37" y="2145" class="tag" text-anchor="middle" fill="#082a55">LLM</text>
+<rect x="61" y="2134" width="37" height="15" rx="2" fill="#5fe0c4"/>
+<text x="79" y="2145" class="tag" text-anchor="middle" fill="#082a55">CODE</text>
+<rect x="105" y="2134" width="43" height="15" rx="2" fill="#ff9478"/>
+<text x="127" y="2145" class="tag" text-anchor="middle" fill="#082a55">HUMAN</text>
+<rect x="156" y="2134" width="43" height="15" rx="2" fill="#a9c3ee"/>
+<text x="178" y="2145" class="tag" text-anchor="middle" fill="#082a55">STORE</text>
+<rect x="213.4" y="2134.0" width="28" height="15" fill="none" stroke="#d9e8ff" stroke-width="1.4"/>
+<text x="247" y="2146" class="small" text-anchor="start">built and tested</text>
+<rect x="347.4" y="2134.0" width="28" height="15" fill="none" stroke="#d9e8ff" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="381" y="2146" class="small" text-anchor="start">designed only</text>
+<circle cx="485" cy="2141" r="10" fill="#e8553a" stroke="#0d3a72" stroke-width="2"/>
+<text x="485" y="2145" class="step" text-anchor="middle" fill="#ffffff">1</text>
+<text x="501" y="2146" class="small" text-anchor="start">a step of the example request</text>
+<text x="1024" y="2146" class="tagline" text-anchor="end" fill="#9fb6d6">SWITCHBOARD · REV 1.0 · 6 DEC 2026</text>
+</svg>

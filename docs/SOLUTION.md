@@ -30,6 +30,25 @@ The six abilities: `find` (ask the Tool Finder), `execute` (run a plan step), `q
 
 ## 3. Agent structure
 
+### 3.1 Core architecture, layer by layer
+
+[![Switchboard core architecture in seven layers: interface, orchestration (LangGraph), capabilities (Tool Finder, Executor, Knowledge Agent, System Search), safety (the Guard), execution (gateway, PayPal, DuckDB workspace), data and state, and models; plus observability, learning and the offline compiler.](core-architecture.svg)](core-architecture.svg)
+
+Seven layers, each with what is inside it and how it works. Solid boxes are built and tested; dashed boxes are designed only. The red numbers follow one request, “Send an invoice for $50 to …”, with the recipient missing:
+
+1. **L1.** You type “Send an invoice for $50 to” in the terminal chat, or a harness sends it over MCP.
+2. **L2 intake.** Code pulls out 50 USD. There is no recipient and no date. No model has been called yet.
+3. **L2 orchestrate.** The Orchestrator model, which never sees a tool schema, calls `find` with the goal.
+4. **L3 Tool Finder.** Search narrows 1,947 tools to about 30 and adds the tools that produce the ids they need; the small model picks `invoices.create` then `invoices.send`. The cover check finds no source for the recipient and reports it missing.
+5. **L2 ask_user.** The Orchestrator asks “Who should I send the invoice to?”. `interrupt()` pauses the graph and the state is checkpointed. You answer “priya@example.com” and the same thread resumes.
+6. **L3 Executor, step 1.** The amount and the email are bound by code from your words. Only the create tool's trimmed schema is in view.
+7. **L4 Guard, then L5.** Schema passes; provenance passes (50 and the email came from you); a draft is R1, so RUN, with an idempotency key, and the decision goes to the ledger. The gateway calls PayPal and the response becomes workspace table `r1`.
+8. **L3 then L4, step 2.** `invoice_id = ref(r1).id` is bound by code. Sending reaches a person, R2, so the Guard says ASK and code builds the approval card from the arguments. The graph pauses again.
+9. **L1 then L5.** You approve: “y” in the chat, or `cli approve <id>` once over MCP. The send runs through the gateway with the same idempotency key, so a retry can never send twice. The ledger records it.
+10. **L2 answer.** The Orchestrator replies from the workspace handle: the invoice was sent to priya@example.com.
+
+### 3.2 The agents
+
 Agents are split **by job, not by service**. Each has its own small context and a typed hand-off.
 
 | Agent | Job | Sees | Never sees | Model or code |

@@ -206,6 +206,7 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
     <li><a href="#s01"><span>A-01</span>The problem, measured</a></li>
     <li><a href="#s02"><span>A-02</span>Six rules</a></li>
     <li><a href="#s03"><span>A-03</span>System overview</a></li>
+    <li><a href="#core"><span>A-03b</span>Core architecture</a></li>
     <li><a href="#s04"><span>A-04</span>The agents</a></li>
     <li><a href="#s05"><span>A-05</span>One request, end to end</a></li>
     <li><a href="#s06"><span>A-06</span>Tool Finder</a></li>
@@ -370,6 +371,26 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
   </figure>
 
   <p><b>The six abilities of the Orchestrator.</b> This list never grows: <code>find</code> (ask the Tool Finder), <code>execute</code> (hand a step to the Executor), <code>query_results</code> (SQL over what came back), <code>ask_user</code>, <code>search_docs</code> (Knowledge Agent) and <code>search_system</code>. The two tools the task requires, RAG and system search, are two of the six, not add-ons.</p>
+
+  <h3 id="core">Core architecture, layer by layer</h3>
+  <p>Plate 01 shows where things sit. Plate 01b opens every box: seven layers, what is inside each component and how it works, the stores, the models and the offline compiler. Solid boxes are built and tested; dashed ones are designed only. Click the plate to open it full size.</p>
+  <figure class="plate">
+    <a href="core-architecture.svg" target="_blank" rel="noopener"><img src="core-architecture.svg" alt="Switchboard core architecture in seven layers: interface, orchestration (LangGraph), capabilities (Tool Finder, Executor, Knowledge Agent, System Search), safety (the Guard), execution (gateway, PayPal, DuckDB workspace), data and state, and models; plus observability, learning and the offline compiler." style="width:100%;display:block"></a>
+    <figcaption><span>Plate 01b</span><span>Core architecture</span><span>Drawn by scripts/draw_architecture.py</span></figcaption>
+  </figure>
+  <p><b>One request through the layers</b>, the red numbers on the plate: “Send an invoice for $50 to …”, with the recipient missing.</p>
+  <ol>
+    <li><b>L1.</b> You type “Send an invoice for $50 to” in the terminal chat, or a harness sends it over MCP.</li>
+    <li><b>L2 intake.</b> Code pulls out 50 USD. There is no recipient and no date. No model has been called yet.</li>
+    <li><b>L2 orchestrate.</b> The Orchestrator model, which never sees a tool schema, calls <code>find</code> with the goal.</li>
+    <li><b>L3 Tool Finder.</b> Search narrows 1,947 tools to about 30 and adds the tools that produce the ids they need; the small model picks <code>invoices.create</code> then <code>invoices.send</code>. The cover check finds no source for the recipient and reports it missing.</li>
+    <li><b>L2 ask_user.</b> The Orchestrator asks “Who should I send the invoice to?”. <code>interrupt()</code> pauses the graph and the state is checkpointed. You answer “priya@example.com” and the same thread resumes.</li>
+    <li><b>L3 Executor, step 1.</b> The amount and the email are bound by code from your words. Only the create tool's trimmed schema is in view.</li>
+    <li><b>L4 Guard, then L5.</b> Schema passes; provenance passes (50 and the email came from you); a draft is R1, so RUN, with an idempotency key, and the decision goes to the ledger. The gateway calls PayPal and the response becomes workspace table <code>r1</code>.</li>
+    <li><b>L3 then L4, step 2.</b> <code>invoice_id = ref(r1).id</code> is bound by code. Sending reaches a person, R2, so the Guard says ASK and code builds the approval card from the arguments. The graph pauses again.</li>
+    <li><b>L1 then L5.</b> You approve: “y” in the chat, or <code>cli approve &lt;id&gt;</code> once over MCP. The send runs through the gateway with the same idempotency key, so a retry can never send twice. The ledger records it.</li>
+    <li><b>L2 answer.</b> The Orchestrator replies from the workspace handle: the invoice was sent to priya@example.com.</li>
+  </ol>
 </section>
 
 <!-- ============ 04 ============ -->
