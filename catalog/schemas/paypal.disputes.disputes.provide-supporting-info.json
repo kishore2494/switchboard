@@ -1,0 +1,72 @@
+{
+ "id": "paypal.disputes.disputes.provide-supporting-info",
+ "method": "POST",
+ "path": "/v1/customer/disputes/{id}/provide-supporting-info",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the dispute for which to provide the supporting information."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "properties": {
+   "supporting document": {
+    "description": "A file with evidence.",
+    "type": "string",
+    "format": "binary"
+   }
+  }
+ },
+ "response": {
+  "title": "Subsequent Action",
+  "type": "object",
+  "description": "The subsequent action.",
+  "properties": {
+   "links": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 10,
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__disputes__disputes__provide-supporting-info",
+   "description": "Provide supporting information for dispute Provides supporting information for a dispute, by ID. A merchant or buyer can make this request for disputes if they find the `provide-supporting-info` link in the HATEOAS links in the list disputes response. The party can provide the supporting information to PayPal to defend themselves only when the `dispute_life_cycle_stage` is `CHARGEBACK`, `PRE_ARBITRATION`, or `ARBITRATION`. They can provide a note that describes their part with details or upload any supporting documents to support their side. For constraints and rules regarding documents, see documents . To make this request, specify th",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the dispute for which to provide the supporting information."
+     },
+     "body": {
+      "type": "object",
+      "properties": {
+       "supporting document": {
+        "description": "A file with evidence.",
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

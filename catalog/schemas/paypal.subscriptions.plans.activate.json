@@ -1,0 +1,35 @@
+{
+ "id": "paypal.subscriptions.plans.activate",
+ "method": "POST",
+ "path": "/v1/billing/plans/{id}/activate",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the subscription."
+  }
+ ],
+ "body": null,
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__subscriptions__plans__activate",
+   "description": "Activate plan Activates a plan, by ID.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the subscription."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   }
+  }
+ }
+}

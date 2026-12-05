@@ -1,0 +1,35 @@
+{
+ "id": "paypal.vault.payment-tokens.delete",
+ "method": "DELETE",
+ "path": "/v3/vault/payment-tokens/{id}",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "ID of the setup token."
+  }
+ ],
+ "body": null,
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__vault__payment-tokens__delete",
+   "description": "Delete payment token Delete the payment token associated with the payment token id.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "ID of the setup token."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   }
+  }
+ }
+}

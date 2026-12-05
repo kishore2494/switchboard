@@ -1,0 +1,890 @@
+{
+ "id": "paypal.subscriptions.subscriptions.create",
+ "method": "POST",
+ "path": "/v1/billing/subscriptions",
+ "params": [
+  {
+   "name": "Prefer",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "The preferred server response upon successful completion of the request. Value is: return=minimal . The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id , "
+  },
+  {
+   "name": "PayPal-Request-Id",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "The server stores keys for 72 hours."
+  }
+ ],
+ "body": {
+  "title": "Create Subscription Request",
+  "description": "The create subscription request details.",
+  "type": "object",
+  "properties": {
+   "plan_id": {
+    "type": "string",
+    "description": "The ID of the plan.",
+    "minLength": 26,
+    "maxLength": 26,
+    "pattern": "^P-[A-Z0-9]*$"
+   },
+   "start_time": {
+    "type": "string",
+    "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+    "format": "ppaas_date_time_v3",
+    "minLength": 20,
+    "maxLength": 64,
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+   },
+   "quantity": {
+    "type": "string",
+    "description": "The quantity of the product in the subscription.",
+    "pattern": "^([0-9]+|([0-9]+)?[.][0-9]+)$",
+    "minLength": 1,
+    "maxLength": 32
+   },
+   "shipping_amount": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   },
+   "subscriber": {
+    "allOf": [
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     {
+      "properties": {
+       "name": {
+        "description": "The name of the party.",
+        "type": "object",
+        "title": "Name",
+        "properties": {
+         "given_name": {
+          "type": "string",
+          "description": "When the party is a person, the party's given, or first, name.",
+          "maxLength": 140
+         },
+         "surname": {
+          "type": "string",
+          "description": "When the party is a person, the party's surname or family name. Also known as the last name. Required when the party is a person. Use also to store multiple surnames including the matronymic, or mother's, surname.",
+          "maxLength": 140
+         }
+        }
+       },
+       "phone": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "Payer",
+      "description": "The customer who approves and pays for the order. The customer is also known as the payer.",
+      "format": "payer_v1"
+     },
+     {
+      "properties": {
+       "shipping_address": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "payment_source": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     },
+     {
+      "title": "Subscriber Request Information",
+      "description": "The subscriber request information .",
+      "type": "object"
+     }
+    ]
+   },
+   "auto_renewal": {
+    "type": "boolean",
+    "description": "DEPRECATED. Indicates whether the subscription auto-renews after the billing cycles complete.",
+    "default": false,
+    "deprecated": true
+   },
+   "application_context": {
+    "title": "Application Context",
+    "description": "The application context, which customizes the payer experience during the subscription approval process with PayPal.",
+    "type": "object",
+    "properties": {
+     "brand_name": {
+      "type": "string",
+      "description": "The label that overrides the business name in the PayPal account on the PayPal site.",
+      "minLength": 1,
+      "maxLength": 127,
+      "pattern": "^.*$"
+     },
+     "locale": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "shipping_preference": {
+      "type": "string",
+      "description": "The location from which the shipping address is derived.",
+      "minLength": 1,
+      "maxLength": 24,
+      "pattern": "^[A-Z_]+$",
+      "default": "GET_FROM_FILE",
+      "x-enumDescriptions": [
+       {
+        "value": "GET_FROM_FILE",
+        "description": "Get the customer-provided shipping address on the PayPal site.",
+        "default": true
+       },
+       {
+        "value": "NO_SHIPPING",
+        "description": "Redacts the shipping address from the PayPal site. Recommended for digital goods."
+       },
+       {
+        "value": "SET_PROVIDED_ADDRESS",
+        "description": "Get the merchant-provided address. The customer cannot change this address on the PayPal site. If merchant does not pass an address, customer can choose the address on PayPal pages."
+       }
+      ],
+      "enum": [
+       "GET_FROM_FILE",
+       "NO_SHIPPING",
+       "SET_PROVIDED_ADDRESS"
+      ]
+     },
+     "user_action": {
+      "type": "string",
+      "description": "Configures the label name to `Continue` or `Subscribe Now` for subscription consent experience.",
+      "minLength": 1,
+      "maxLength": 24,
+      "pattern": "^[A-Z_]+$",
+      "default": "SUBSCRIBE_NOW",
+      "x-enumDescriptions": [
+       {
+        "value": "CONTINUE",
+        "description": "After you redirect the customer to the PayPal subscription consent page, a <strong>Continue</strong> button appears. Use this option when you want to control the activation of the subscription and do not want PayPal to activate the subscription.",
+        "default": true
+       },
+       {
+        "value": "SUBSCRIBE_NOW",
+        "description": "After you redirect the customer to the PayPal subscription consent page, a <strong>Subscribe Now</strong> button appears. Use this option when you want PayPal to activate the subscription."
+       }
+      ],
+      "enum": [
+       "CONTINUE",
+       "SUBSCRIBE_NOW"
+      ]
+     },
+     "payment_method": {
+      "description": "The customer and merchant payment preferences.",
+      "type": "object",
+      "title": "Payment Method",
+      "properties": {
+       "payee_preferred": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     },
+     "return_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "The URL where the customer is redirected after the customer approves the payment.",
+      "minLength": 10,
+      "maxLength": 4000
+     },
+     "cancel_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "The URL where the customer is redirected after the customer cancels the payment.",
+      "minLength": 10,
+      "maxLength": 4000
+     }
+    },
+    "required": [
+     "return_url",
+     "cancel_url"
+    ]
+   },
+   "custom_id": {
+    "type": "string",
+    "description": "The custom id for the subscription. Can be invoice id.",
+    "minLength": 1,
+    "maxLength": 127,
+    "pattern": "^[\\x20-\\x7E]+"
+   },
+   "plan": {
+    "title": "Plan Override",
+    "description": "An inline plan object to customise the subscription. You can override plan level default attributes by providing customised values for the subscription in this object.",
+    "type": "object",
+    "properties": {
+     "billing_cycles": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "payment_preferences": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "taxes": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "merchant_inventory": {}
+  },
+  "required": [
+   "plan_id"
+  ]
+ },
+ "response": {
+  "allOf": [
+   {
+    "title": "Subscription Status",
+    "description": "The subscription status details.",
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "The status of the subscription.",
+      "minLength": 1,
+      "maxLength": 24,
+      "pattern": "^[A-Z_]+$",
+      "x-enumDescriptions": [
+       {
+        "value": "APPROVAL_PENDING",
+        "description": "The subscription is created but not yet approved by the buyer."
+       },
+       {
+        "value": "APPROVED",
+        "description": "The buyer has approved the subscription."
+       },
+       {
+        "value": "ACTIVE",
+        "description": "The subscription is active."
+       },
+       {
+        "value": "SUSPENDED",
+        "description": "The subscription is suspended."
+       },
+       {
+        "value": "CANCELLED",
+        "description": "The subscription is cancelled."
+       },
+       {
+        "value": "EXPIRED",
+        "description": "The subscription is expired."
+       }
+      ],
+      "enum": [
+       "APPROVAL_PENDING",
+       "APPROVED",
+       "ACTIVE",
+       "SUSPENDED",
+       "CANCELLED",
+       "EXPIRED"
+      ]
+     },
+     "status_change_note": {
+      "type": "string",
+      "description": "The reason or notes for the status of the subscription.",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^.*$"
+     },
+     "status_update_time": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   {},
+   {
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The PayPal-generated ID for the subscription.",
+      "minLength": 3,
+      "maxLength": 50,
+      "readOnly": true
+     },
+     "plan_id": {
+      "type": "string",
+      "description": "The ID of the plan.",
+      "minLength": 3,
+      "maxLength": 50
+     },
+     "start_time": {
+      "type": "string",
+      "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+      "format": "ppaas_date_time_v3",
+      "minLength": 20,
+      "maxLength": 64,
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+     },
+     "quantity": {
+      "type": "string",
+      "description": "The quantity of the product in the subscription.",
+      "pattern": "^([0-9]+|([0-9]+)?[.][0-9]+)$",
+      "minLength": 1,
+      "maxLength": 32
+     },
+     "shipping_amount": {
+      "type": "object",
+      "title": "Money",
+      "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+      "properties": {
+       "currency_code": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "value": {
+        "type": "string",
+        "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+        "maxLength": 32,
+        "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+       }
+      },
+      "required": [
+       "currency_code",
+       "value"
+      ]
+     },
+     "subscriber": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "properties": {
+         "name": {
+          "description": "The name of the party.",
+          "type": "object",
+          "title": "Name",
+          "properties": {
+           "given_name": {
+            "type": "string",
+            "description": "When the party is a person, the party's given, or first, name.",
+            "maxLength": 140
+           },
+           "surname": {
+            "type": "string",
+            "description": "When the party is a person, the party's surname or family name. Also known as the last name. Required when the party is a person. Use also to store multiple surnames including the matronymic, or mother's, surname.",
+            "maxLength": 140
+           }
+          }
+         },
+         "phone": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       },
+       {
+        "type": "object",
+        "title": "Payer",
+        "description": "The customer who approves and pays for the order. The customer is also known as the payer.",
+        "format": "payer_v1"
+       },
+       {
+        "properties": {
+         "shipping_address": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "payment_source": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       },
+       {
+        "title": "Subscriber Response Information",
+        "description": "The subscriber response information.",
+        "type": "object"
+       }
+      ]
+     },
+     "billing_info": {
+      "title": "Subscription Billing Information",
+      "description": "The billing details for the subscription. If the subscription was or is active, these fields are populated.",
+      "type": "object",
+      "properties": {
+       "outstanding_balance": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "cycle_executions": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "last_payment": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "next_billing_time": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "final_payment_time": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "failed_payments_count": {
+        "type": "integer",
+        "description": "The number of consecutive payment failures. Resets to `0` after a successful payment. If this reaches the `payment_failure_threshold` value, the subscription updates to the `SUSPENDED` state.",
+        "minimum": 0,
+        "maximum": 999,
+        "readOnly": true
+       },
+       "last_failed_payment": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      },
+      "required": [
+       "outstanding_balance",
+       "failed_payments_count"
+      ]
+     },
+     "create_time": {
+      "type": "string",
+      "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+      "format": "ppaas_date_time_v3",
+      "minLength": 20,
+      "maxLength": 64,
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+     },
+     "update_time": {
+      "type": "string",
+      "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+      "format": "ppaas_date_time_v3",
+      "minLength": 20,
+      "maxLength": 64,
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+     },
+     "custom_id": {
+      "type": "string",
+      "description": "The custom id for the subscription. Can be invoice id.",
+      "minLength": 1,
+      "maxLength": 127,
+      "pattern": "^[\\x20-\\x7E]+"
+     },
+     "plan_overridden": {
+      "type": "boolean",
+      "description": "Indicates whether the subscription has overridden any plan attributes.",
+      "readOnly": true
+     },
+     "plan": {
+      "description": "The plan details.",
+      "title": "Plan",
+      "type": "object",
+      "properties": {
+       "product_id": {
+        "type": "string",
+        "description": "The ID for the product.",
+        "minLength": 22,
+        "maxLength": 22,
+        "pattern": "^PROD-[A-Z0-9]*$"
+       },
+       "name": {
+        "type": "string",
+        "description": "The plan name.",
+        "minLength": 1,
+        "maxLength": 127,
+        "pattern": "^.*$"
+       },
+       "description": {
+        "type": "string",
+        "description": "The detailed description of the plan.",
+        "minLength": 1,
+        "maxLength": 127,
+        "pattern": "^.*$"
+       },
+       "billing_cycles": {
+        "type": "array",
+        "description": "An array of billing cycles for trial billing and regular billing. A plan can have at most two trial cycles and only one regular cycle.",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        }
+       },
+       "payment_preferences": {
+        "title": "Payment Preferences",
+        "description": "The payment preferences for a subscription.",
+        "type": "object",
+        "properties": {
+         "auto_bill_outstanding": {
+          "type": "boolean",
+          "description": "Indicates whether to automatically bill the outstanding amount in the next billing cycle.",
+          "default": true
+         },
+         "setup_fee": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "setup_fee_failure_action": {
+          "type": "string",
+          "description": "The action to take on the subscription if the initial payment for the setup fails.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[A-Z_]+$",
+          "default": "CANCEL",
+          "x-enumDescriptions": [
+           {
+            "value": "CONTINUE",
+            "description": "Continues the subscription if the initial payment for the setup fails."
+           },
+           {
+            "value": "CANCEL",
+            "description": "Cancels the subscription if the initial payment for the setup fails."
+           }
+          ],
+          "enum": [
+           "CONTINUE",
+           "CANCEL"
+          ]
+         },
+         "payment_failure_threshold": {
+          "type": "integer",
+          "description": "The maximum number of payment failures before a subscription is suspended. For example, if `payment_failure_threshold` is `2`, the subscription automatically updates to the `SUSPEND` state if two consecutive payments fail.",
+          "minimum": 0,
+          "maximum": 999,
+          "default": 0
+         }
+        }
+       },
+       "taxes": {
+        "title": "Taxes",
+        "description": "The tax details.",
+        "type": "object",
+        "properties": {
+         "percentage": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "inclusive": {
+          "type": "boolean",
+          "description": "Indicates whether the tax was already included in the billing amount.",
+          "default": true
+         }
+        },
+        "required": [
+         "percentage"
+        ]
+       },
+       "quantity_supported": {
+        "type": "boolean",
+        "description": "Indicates whether you can subscribe to this plan by providing a quantity for the goods or service.",
+        "default": false
+       }
+      }
+     },
+     "links": {
+      "type": "array",
+      "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+      "readOnly": true,
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+       "type": "object",
+       "description": "(nested schema trimmed)"
+      }
+     }
+    }
+   },
+   {
+    "title": "Subscription",
+    "description": "The subscription details.",
+    "type": "object"
+   }
+  ]
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__subscriptions__subscriptions__create",
+   "description": "Create subscription Creates a subscription.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "Prefer": {
+      "type": "string",
+      "description": "The preferred server response upon successful completion of the request. Value is: return=minimal . The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id , "
+     },
+     "PayPal-Request-Id": {
+      "type": "string",
+      "description": "The server stores keys for 72 hours."
+     },
+     "body": {
+      "title": "Create Subscription Request",
+      "description": "The create subscription request details.",
+      "type": "object",
+      "properties": {
+       "plan_id": {
+        "type": "string",
+        "description": "The ID of the plan.",
+        "minLength": 26,
+        "maxLength": 26,
+        "pattern": "^P-[A-Z0-9]*$"
+       },
+       "start_time": {
+        "type": "string",
+        "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+        "format": "ppaas_date_time_v3",
+        "minLength": 20,
+        "maxLength": 64,
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+       },
+       "quantity": {
+        "type": "string",
+        "description": "The quantity of the product in the subscription.",
+        "pattern": "^([0-9]+|([0-9]+)?[.][0-9]+)$",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "shipping_amount": {
+        "type": "object",
+        "title": "Money",
+        "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+        "properties": {
+         "currency_code": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "value": {
+          "type": "string",
+          "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+          "maxLength": 32,
+          "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+         }
+        },
+        "required": [
+         "currency_code",
+         "value"
+        ]
+       },
+       "subscriber": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "properties": {
+           "name": {
+            "description": "The name of the party.",
+            "type": "object",
+            "title": "Name",
+            "properties": {
+             "given_name": {
+              "type": "string",
+              "description": "When the party is a person, the party's given, or first, name.",
+              "maxLength": 140
+             },
+             "surname": {
+              "type": "string",
+              "description": "When the party is a person, the party's surname or family name. Also known as the last name. Required when the party is a person. Use also to store multiple surnames including the matronymic, or mother's, surname.",
+              "maxLength": 140
+             }
+            }
+           },
+           "phone": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           }
+          }
+         },
+         {
+          "type": "object",
+          "title": "Payer",
+          "description": "The customer who approves and pays for the order. The customer is also known as the payer.",
+          "format": "payer_v1"
+         },
+         {
+          "properties": {
+           "shipping_address": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "payment_source": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           }
+          }
+         },
+         {
+          "title": "Subscriber Request Information",
+          "description": "The subscriber request information .",
+          "type": "object"
+         }
+        ]
+       },
+       "auto_renewal": {
+        "type": "boolean",
+        "description": "DEPRECATED. Indicates whether the subscription auto-renews after the billing cycles complete.",
+        "default": false,
+        "deprecated": true
+       },
+       "application_context": {
+        "title": "Application Context",
+        "description": "The application context, which customizes the payer experience during the subscription approval process with PayPal.",
+        "type": "object",
+        "properties": {
+         "brand_name": {
+          "type": "string",
+          "description": "The label that overrides the business name in the PayPal account on the PayPal site.",
+          "minLength": 1,
+          "maxLength": 127,
+          "pattern": "^.*$"
+         },
+         "locale": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "shipping_preference": {
+          "type": "string",
+          "description": "The location from which the shipping address is derived.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[A-Z_]+$",
+          "default": "GET_FROM_FILE",
+          "x-enumDescriptions": [
+           {
+            "value": "GET_FROM_FILE",
+            "description": "Get the customer-provided shipping address on the PayPal site.",
+            "default": true
+           },
+           {
+            "value": "NO_SHIPPING",
+            "description": "Redacts the shipping address from the PayPal site. Recommended for digital goods."
+           },
+           {
+            "value": "SET_PROVIDED_ADDRESS",
+            "description": "Get the merchant-provided address. The customer cannot change this address on the PayPal site. If merchant does not pass an address, customer can choose the address on PayPal pages."
+           }
+          ],
+          "enum": [
+           "GET_FROM_FILE",
+           "NO_SHIPPING",
+           "SET_PROVIDED_ADDRESS"
+          ]
+         },
+         "user_action": {
+          "type": "string",
+          "description": "Configures the label name to `Continue` or `Subscribe Now` for subscription consent experience.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[A-Z_]+$",
+          "default": "SUBSCRIBE_NOW",
+          "x-enumDescriptions": [
+           {
+            "value": "CONTINUE",
+            "description": "After you redirect the customer to the PayPal subscription consent page, a <strong>Continue</strong> button appears. Use this option when you want to control the activation of the subscription and do not want PayPal to activate the subscription.",
+            "default": true
+           },
+           {
+            "value": "SUBSCRIBE_NOW",
+            "description": "After you redirect the customer to the PayPal subscription consent page, a <strong>Subscribe Now</strong> button appears. Use this option when you want PayPal to activate the subscription."
+           }
+          ],
+          "enum": [
+           "CONTINUE",
+           "SUBSCRIBE_NOW"
+          ]
+         },
+         "payment_method": {
+          "description": "The customer and merchant payment preferences.",
+          "type": "object",
+          "title": "Payment Method",
+          "properties": {
+           "payee_preferred": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           }
+          }
+         },
+         "return_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URL where the customer is redirected after the customer approves the payment.",
+          "minLength": 10,
+          "maxLength": 4000
+         },
+         "cancel_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URL where the customer is redirected after the customer cancels the payment.",
+          "minLength": 10,
+          "maxLength": 4000
+         }
+        },
+        "required": [
+         "return_url",
+         "cancel_url"
+        ]
+       },
+       "custom_id": {
+        "type": "string",
+        "description": "The custom id for the subscription. Can be invoice id.",
+        "minLength": 1,
+        "maxLength": 127,
+        "pattern": "^[\\x20-\\x7E]+"
+       },
+       "plan": {
+        "title": "Plan Override",
+        "description": "An inline plan object to customise the subscription. You can override plan level default attributes by providing customised values for the subscription in this object.",
+        "type": "object",
+        "properties": {
+         "billing_cycles": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "payment_preferences": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "taxes": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       },
+       "merchant_inventory": {}
+      },
+      "required": [
+       "plan_id"
+      ]
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

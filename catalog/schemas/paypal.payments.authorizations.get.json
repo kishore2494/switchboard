@@ -1,0 +1,222 @@
+{
+ "id": "paypal.payments.authorizations.get",
+ "method": "GET",
+ "path": "/v2/payments/authorizations/{authorization_id}",
+ "params": [
+  {
+   "name": "authorization_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the authorized payment for which to show details."
+  },
+  {
+   "name": "PayPal-Auth-Assertion",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+  }
+ ],
+ "body": null,
+ "response": {
+  "title": "Authorization",
+  "description": "The authorized payment transaction.",
+  "type": "object",
+  "allOf": [
+   {
+    "title": "authorization",
+    "description": "The authorized payment transaction.",
+    "type": "object",
+    "allOf": [
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "description": "The PayPal-generated ID for the authorized payment.",
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2147483647,
+        "pattern": "^[\\S\\s]*$",
+        "readOnly": true
+       },
+       "amount": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "The amount for this authorized payment.",
+          "readOnly": true
+         }
+        ]
+       },
+       "invoice_id": {
+        "description": "The API caller-provided external invoice number for this order. Appears in both the payer's transaction history and the emails that the payer receives.",
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2147483647,
+        "pattern": "^[\\S\\s]*$",
+        "readOnly": true
+       },
+       "custom_id": {
+        "description": "The API caller-provided external ID. Used to reconcile API caller-initiated transactions with PayPal transactions. Appears in transaction and settlement reports.",
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 255,
+        "pattern": "^[\\S\\s]*$"
+       },
+       "network_transaction_reference": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        ]
+       },
+       "seller_protection": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "readOnly": true
+         }
+        ]
+       },
+       "expiration_time": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "The date and time when the authorized payment expires, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6).",
+          "readOnly": true
+         }
+        ]
+       },
+       "links": {
+        "description": "An array of related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 32767,
+        "readOnly": true,
+        "items": {
+         "allOf": [
+          {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          {
+           "title": "link_description"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    ]
+   },
+   {
+    "type": "object",
+    "properties": {
+     "supplementary_data": {
+      "allOf": [
+       {
+        "title": "Payment Supplementary Data",
+        "description": "The supplementary data.",
+        "type": "object",
+        "properties": {
+         "related_ids": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "readOnly": true
+           }
+          ]
+         }
+        }
+       },
+       {
+        "readOnly": true
+       }
+      ]
+     },
+     "payee": {
+      "allOf": [
+       {
+        "title": "payee_base",
+        "description": "The details for the merchant who receives the funds and fulfills the order. The merchant is also known as the payee.",
+        "type": "object",
+        "properties": {
+         "email_address": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "description": "The email address of merchant."
+           }
+          ]
+         },
+         "merchant_id": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "description": "The encrypted PayPal account ID of the merchant."
+           }
+          ]
+         }
+        }
+       },
+       {
+        "readOnly": true
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__payments__authorizations__get",
+   "description": "Show details for authorized payment Shows details for an authorized payment, by ID.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "authorization_id": {
+      "type": "string",
+      "description": "The ID of the authorized payment for which to show details."
+     },
+     "PayPal-Auth-Assertion": {
+      "type": "string",
+      "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+     }
+    },
+    "required": [
+     "authorization_id"
+    ]
+   }
+  }
+ }
+}

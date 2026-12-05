@@ -1,0 +1,10 @@
+# Limits the Guard enforces. Business decisions, kept out of code and prompts.
+currency_default: USD
+max_amount_per_call: {USD: 500, EUR: 450, GBP: 400, INR: 40000}   # R3 calls above this are blocked, not just asked
+max_amount_per_day: {USD: 2000}
+max_fan_out: 25          # most items a for_each step may touch
+disabled_tiers: []       # e.g. [R4] switches every irreversible action off for this tenant
+# Values that must trace to the user's words, an earlier result, or account settings.
+protected_keys: [id, email, email_address, amount, value, currency, currency_code, recipient, receiver, payer, account, iban, token, capture_id, invoice_id, dispute_id, transaction_id, authorization_id, order_id, payout_batch_id, payout_item_id, subscription_id, plan_id, product_id, webhook_id]
+# Free-text fields of API results never count as a source: an invoice note cannot supply a refund amount.
+free_text_fields: [note, notes, memo, description, message, messages, comment, comments, terms_and_conditions, reason_description, custom_message, subject]

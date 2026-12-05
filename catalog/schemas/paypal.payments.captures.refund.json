@@ -1,0 +1,833 @@
+{
+ "id": "paypal.payments.captures.refund",
+ "method": "POST",
+ "path": "/v2/payments/captures/{capture_id}/refund",
+ "params": [
+  {
+   "name": "capture_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The PayPal-generated ID for the captured payment to refund."
+  },
+  {
+   "name": "PayPal-Request-Id",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "A unique ID identifying the request header for idempotency purposes."
+  },
+  {
+   "name": "Prefer",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "The preferred server response upon successful completion of the request. Value is: return=minimal . The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id , "
+  },
+  {
+   "name": "PayPal-Auth-Assertion",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+  }
+ ],
+ "body": {
+  "title": "Refund Request",
+  "description": "Refunds a captured payment, by ID. For a full refund, include an empty request body. For a partial refund, include an <code>amount</code> object in the request body.",
+  "type": "object",
+  "properties": {
+   "amount": {
+    "allOf": [
+     {
+      "title": "Money",
+      "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+      "type": "object",
+      "required": [
+       "currency_code",
+       "value"
+      ],
+      "properties": {
+       "currency_code": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "value": {
+        "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 32,
+        "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+       }
+      }
+     },
+     {
+      "description": "The amount to refund. To refund a portion of the captured amount, specify an amount. If amount is not specified, an amount equal to <code>captured amount - previous refunds</code> is refunded. The amount must be a positive number and in the same currency as the one in which the payment was captured."
+     }
+    ]
+   },
+   "custom_id": {
+    "description": "The API caller-provided external ID. Used to reconcile API caller-initiated transactions with PayPal transactions. Appears in transaction and settlement reports. The pattern is defined by an external party and supports Unicode.",
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 127,
+    "pattern": "^.*$"
+   },
+   "invoice_id": {
+    "description": "The API caller-provided external invoice ID for this order. The pattern is defined by an external party and supports Unicode.",
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 127,
+    "pattern": "^.*$"
+   },
+   "note_to_payer": {
+    "description": "The reason for the refund. Appears in both the payer's transaction history and the emails that the payer receives. The pattern is defined by an external party and supports Unicode.",
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 255,
+    "pattern": "^.*$"
+   },
+   "payment_instruction": {
+    "allOf": [
+     {
+      "title": "payment_instruction",
+      "description": "Any additional payments instructions during refund payment processing. This object is only applicable to merchants that have been enabled for PayPal Commerce Platform for Marketplaces and Platforms capability. Please speak to your account manager if you want to use this capability.",
+      "type": "object",
+      "properties": {
+       "platform_fees": {
+        "description": "Specifies the amount that the API caller will contribute to the refund being processed. The amount needs to be lower than platform_fees amount originally captured or the amount that is remaining if multiple refunds have been processed. This field is only applicable to merchants that have been enabled for PayPal Commerce Platform for Marketplaces and Platforms capability. Please speak to your account manager if you want to use this capability.",
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 1,
+        "items": {
+         "allOf": [
+          {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          {
+           "title": "platform_fee",
+           "not": {
+            "required": [
+             "payee"
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "description": "Any additional refund instructions to be set during refund payment processing. This object is only applicable to merchants that have been enabled for PayPal Commerce Platform for Marketplaces and Platforms capability. Please speak to your account manager if you want to use this capability."
+     }
+    ]
+   }
+  }
+ },
+ "response": {
+  "title": "refund",
+  "description": "The refund information.",
+  "type": "object",
+  "allOf": [
+   {
+    "allOf": [
+     {
+      "title": "refund_status",
+      "description": "The refund status with details.",
+      "type": "object",
+      "properties": {
+       "status": {
+        "title": "Refund Status With Details",
+        "description": "The status of the refund.",
+        "type": "string",
+        "enum": [
+         "CANCELLED",
+         "FAILED",
+         "PENDING",
+         "COMPLETED"
+        ],
+        "readOnly": true
+       },
+       "status_details": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "The details of the refund status.",
+          "readOnly": true
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "title": "Refund Properties",
+    "description": "The detailed properties of the refund transaction, including identifiers, amounts, breakdowns, and associated metadata.",
+    "type": "object",
+    "properties": {
+     "id": {
+      "description": "The PayPal-generated ID for the refund.",
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 2147483647,
+      "pattern": "^[\\S\\s]*$",
+      "readOnly": true
+     },
+     "amount": {
+      "allOf": [
+       {
+        "title": "Money",
+        "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+        "type": "object",
+        "required": [
+         "currency_code",
+         "value"
+        ],
+        "properties": {
+         "currency_code": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "value": {
+          "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+         }
+        }
+       },
+       {
+        "description": "The amount that the payee refunded to the payer.",
+        "readOnly": true
+       }
+      ]
+     },
+     "invoice_id": {
+      "description": "The API caller-provided external invoice number for this order. Appears in both the payer's transaction history and the emails that the payer receives.",
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 2147483647,
+      "pattern": "^[\\S\\s]*$",
+      "readOnly": true
+     },
+     "custom_id": {
+      "description": "The API caller-provided external ID. Used to reconcile API caller-initiated transactions with PayPal transactions. Appears in transaction and settlement reports.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[A-Za-z0-9-_.,]*$"
+     },
+     "acquirer_reference_number": {
+      "description": "Reference ID issued for the card transaction. This ID can be used to track the transaction across processors, card brands and issuing banks.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36,
+      "pattern": "^[a-zA-Z0-9]+$"
+     },
+     "note_to_payer": {
+      "description": "The reason for the refund. Appears in both the payer's transaction history and the emails that the payer receives.",
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 2147483647,
+      "pattern": "^[\\S\\s]*$",
+      "readOnly": true
+     },
+     "seller_payable_breakdown": {
+      "title": "Seller Payable Breakdown",
+      "description": "The breakdown of the refund.",
+      "type": "object",
+      "readOnly": true,
+      "properties": {
+       "gross_amount": {
+        "allOf": [
+         {
+          "title": "Money",
+          "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+          "type": "object",
+          "required": [
+           "currency_code",
+           "value"
+          ],
+          "properties": {
+           "currency_code": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "value": {
+            "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32,
+            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+           }
+          }
+         },
+         {
+          "description": "The amount that the payee refunded to the payer.",
+          "readOnly": true
+         }
+        ]
+       },
+       "paypal_fee": {
+        "allOf": [
+         {
+          "title": "Money",
+          "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+          "type": "object",
+          "required": [
+           "currency_code",
+           "value"
+          ],
+          "properties": {
+           "currency_code": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "value": {
+            "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32,
+            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+           }
+          }
+         },
+         {
+          "description": "The PayPal fee that was refunded to the payer in the currency of the transaction. This fee might not match the PayPal fee that the payee paid when the payment was captured.",
+          "readOnly": true
+         }
+        ]
+       },
+       "paypal_fee_in_receivable_currency": {
+        "allOf": [
+         {
+          "title": "Money",
+          "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+          "type": "object",
+          "required": [
+           "currency_code",
+           "value"
+          ],
+          "properties": {
+           "currency_code": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "value": {
+            "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32,
+            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+           }
+          }
+         },
+         {
+          "description": "The PayPal fee that was refunded to the payer in the receivable currency. Returned only in cases when the receivable currency is different from transaction currency. Example 'CNY'.",
+          "readOnly": true
+         }
+        ]
+       },
+       "net_amount": {
+        "allOf": [
+         {
+          "title": "Money",
+          "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+          "type": "object",
+          "required": [
+           "currency_code",
+           "value"
+          ],
+          "properties": {
+           "currency_code": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "value": {
+            "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32,
+            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+           }
+          }
+         },
+         {
+          "description": "The net amount that the payee's account is debited in the transaction currency. The net amount is calculated as <code>gross_amount</code> minus <code>paypal_fee</code> minus <code>platform_fees</code>.",
+          "readOnly": true
+         }
+        ]
+       },
+       "net_amount_in_receivable_currency": {
+        "allOf": [
+         {
+          "title": "Money",
+          "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+          "type": "object",
+          "required": [
+           "currency_code",
+           "value"
+          ],
+          "properties": {
+           "currency_code": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "value": {
+            "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32,
+            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+           }
+          }
+         },
+         {
+          "description": "The net amount that the payee's account is debited in the receivable currency. Returned only in cases when the receivable currency is different from transaction currency. Example 'CNY'.",
+          "readOnly": true
+         }
+        ]
+       },
+       "platform_fees": {
+        "description": "An array of platform or partner fees, commissions, or brokerage fees for the refund.",
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 1,
+        "items": {
+         "allOf": [
+          {
+           "title": "platform_fee",
+           "description": "The platform or partner fee, commission, or brokerage fee that is associated with the transaction. Not a separate or isolated transaction leg from the external perspective. The platform fee is limited in scope and is always associated with the original payment for the purchase unit.",
+           "type": "object",
+           "required": [
+            "amount"
+           ],
+           "properties": {
+            "amount": {
+             "allOf": [
+              {
+               "type": "object",
+               "description": "(nested schema trimmed)"
+              },
+              {
+               "title": "amount",
+               "description": "The fee for this transaction."
+              }
+             ]
+            },
+            "payee": {
+             "allOf": [
+              {
+               "type": "object",
+               "description": "(nested schema trimmed)"
+              },
+              {
+               "title": "payee",
+               "description": "The recipient of the fee for this transaction."
+              }
+             ]
+            }
+           }
+          },
+          {
+           "title": "platform_fee"
+          }
+         ]
+        }
+       },
+       "net_amount_breakdown": {
+        "description": "An array of breakdown values for the net amount. Returned when the currency of the refund is different from the currency of the PayPal account where the payee holds their funds.",
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 32767,
+        "readOnly": true,
+        "items": {
+         "allOf": [
+          {
+           "title": "net_amount_breakdown",
+           "description": "The net amount. Returned when the currency of the refund is different from the currency of the PayPal account where the merchant holds their funds.",
+           "type": "object",
+           "properties": {
+            "payable_amount": {
+             "allOf": [
+              {
+               "type": "object",
+               "description": "(nested schema trimmed)"
+              },
+              {
+               "description": "The net amount debited from the merchant's PayPal account.",
+               "readOnly": true
+              }
+             ]
+            },
+            "converted_amount": {
+             "allOf": [
+              {
+               "type": "object",
+               "description": "(nested schema trimmed)"
+              },
+              {
+               "description": "The converted payable amount.",
+               "readOnly": true
+              }
+             ]
+            },
+            "exchange_rate": {
+             "allOf": [
+              {
+               "type": "object",
+               "description": "(nested schema trimmed)"
+              },
+              {
+               "description": "The exchange rate that determines the amount that was debited from the merchant's PayPal account.",
+               "readOnly": true
+              }
+             ]
+            }
+           }
+          },
+          {
+           "title": "net_amount_breakdown_item"
+          }
+         ]
+        }
+       },
+       "total_refunded_amount": {
+        "allOf": [
+         {
+          "title": "Money",
+          "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+          "type": "object",
+          "required": [
+           "currency_code",
+           "value"
+          ],
+          "properties": {
+           "currency_code": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "value": {
+            "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32,
+            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+           }
+          }
+         },
+         {
+          "description": "The total amount refunded from the original capture to date. For example, if a payer makes a $100 purchase and was refunded $20 a week ago and was refunded $30 in this refund, the `gross_amount` is $30 for this refund and the `total_refunded_amount` is $50."
+         }
+        ]
+       }
+      }
+     },
+     "payer": {
+      "allOf": [
+       {
+        "title": "payee_base",
+        "description": "The details for the merchant who receives the funds and fulfills the order. The merchant is also known as the payee.",
+        "type": "object",
+        "properties": {
+         "email_address": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "description": "The email address of merchant."
+           }
+          ]
+         },
+         "merchant_id": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "description": "The encrypted PayPal account ID of the merchant."
+           }
+          ]
+         }
+        }
+       },
+       {
+        "description": "The details associated with the merchant for this transaction.",
+        "readOnly": true
+       }
+      ]
+     },
+     "links": {
+      "description": "An array of related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 32767,
+      "readOnly": true,
+      "items": {
+       "allOf": [
+        {
+         "title": "Link Description",
+         "description": "The request-related [HATEOAS link](/api/rest/responses/#hateoas-links) information.",
+         "type": "object",
+         "required": [
+          "href",
+          "rel"
+         ],
+         "properties": {
+          "href": {
+           "description": "The complete target URL. To make the related call, combine the method with this [URI Template-formatted](https://tools.ietf.org/html/rfc6570) link. For pre-processing, include the `$`, `(`, and `)` characters. The `href` is the key HATEOAS component that links a completed call with a subsequent call.",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "rel": {
+           "description": "The [link relation type](https://tools.ietf.org/html/rfc5988#section-4), which serves as an ID for a link that unambiguously describes the semantics of the link. See [Link Relations](https://www.iana.org/assignments/link-relations/link-relations.xhtml).",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "method": {
+           "description": "The HTTP method required to make the related call.",
+           "type": "string",
+           "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "HEAD",
+            "CONNECT",
+            "OPTIONS",
+            "PATCH"
+           ]
+          },
+          "title": {
+           "description": "The link title.",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "mediaType": {
+           "title": "media_type",
+           "description": "The media type, as defined by [RFC 2046](https://www.ietf.org/rfc/rfc2046.txt). Describes the link target.",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "encType": {
+           "title": "enc_type",
+           "description": "The media type in which to submit the request data.",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$",
+           "default": "application/json"
+          },
+          "schema": {
+           "allOf": [
+            {
+             "type": "object",
+             "description": "(nested schema trimmed)"
+            },
+            {
+             "description": "The schema that describes the request data."
+            }
+           ]
+          },
+          "targetSchema": {
+           "allOf": [
+            {
+             "type": "object",
+             "description": "(nested schema trimmed)"
+            },
+            {
+             "title": "target_schema",
+             "description": "The schema that describes the link target."
+            }
+           ]
+          }
+         }
+        },
+        {
+         "title": "link_description"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "allOf": [
+     {
+      "title": "activity_timestamps",
+      "description": "The date and time stamps that are common to authorized payment, captured payment, and refund transactions.",
+      "type": "object",
+      "properties": {
+       "create_time": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "The date and time when the transaction occurred, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6).",
+          "readOnly": true
+         }
+        ]
+       },
+       "update_time": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "The date and time when the transaction was last updated, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6).",
+          "readOnly": true
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__payments__captures__refund",
+   "description": "Refund captured payment Refunds a captured payment, by ID. For a full refund, include an empty payload in the JSON request body. For a partial refund, include an amount object in the JSON request body.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "capture_id": {
+      "type": "string",
+      "description": "The PayPal-generated ID for the captured payment to refund."
+     },
+     "PayPal-Request-Id": {
+      "type": "string",
+      "description": "A unique ID identifying the request header for idempotency purposes."
+     },
+     "Prefer": {
+      "type": "string",
+      "description": "The preferred server response upon successful completion of the request. Value is: return=minimal . The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id , "
+     },
+     "PayPal-Auth-Assertion": {
+      "type": "string",
+      "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+     },
+     "body": {
+      "title": "Refund Request",
+      "description": "Refunds a captured payment, by ID. For a full refund, include an empty request body. For a partial refund, include an <code>amount</code> object in the request body.",
+      "type": "object",
+      "properties": {
+       "amount": {
+        "allOf": [
+         {
+          "title": "Money",
+          "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+          "type": "object",
+          "required": [
+           "currency_code",
+           "value"
+          ],
+          "properties": {
+           "currency_code": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "value": {
+            "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32,
+            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+           }
+          }
+         },
+         {
+          "description": "The amount to refund. To refund a portion of the captured amount, specify an amount. If amount is not specified, an amount equal to <code>captured amount - previous refunds</code> is refunded. The amount must be a positive number and in the same currency as the one in which the payment was captured."
+         }
+        ]
+       },
+       "custom_id": {
+        "description": "The API caller-provided external ID. Used to reconcile API caller-initiated transactions with PayPal transactions. Appears in transaction and settlement reports. The pattern is defined by an external party and supports Unicode.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 127,
+        "pattern": "^.*$"
+       },
+       "invoice_id": {
+        "description": "The API caller-provided external invoice ID for this order. The pattern is defined by an external party and supports Unicode.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 127,
+        "pattern": "^.*$"
+       },
+       "note_to_payer": {
+        "description": "The reason for the refund. Appears in both the payer's transaction history and the emails that the payer receives. The pattern is defined by an external party and supports Unicode.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "pattern": "^.*$"
+       },
+       "payment_instruction": {
+        "allOf": [
+         {
+          "title": "payment_instruction",
+          "description": "Any additional payments instructions during refund payment processing. This object is only applicable to merchants that have been enabled for PayPal Commerce Platform for Marketplaces and Platforms capability. Please speak to your account manager if you want to use this capability.",
+          "type": "object",
+          "properties": {
+           "platform_fees": {
+            "description": "Specifies the amount that the API caller will contribute to the refund being processed. The amount needs to be lower than platform_fees amount originally captured or the amount that is remaining if multiple refunds have been processed. This field is only applicable to merchants that have been enabled for PayPal Commerce Platform for Marketplaces and Platforms capability. Please speak to your account manager if you want to use this capability.",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 1,
+            "items": {
+             "allOf": [
+              {
+               "type": "object",
+               "description": "(nested schema trimmed)"
+              },
+              {
+               "title": "platform_fee",
+               "not": {
+                "required": [
+                 "payee"
+                ]
+               }
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "description": "Any additional refund instructions to be set during refund payment processing. This object is only applicable to merchants that have been enabled for PayPal Commerce Platform for Marketplaces and Platforms capability. Please speak to your account manager if you want to use this capability."
+         }
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "capture_id",
+     "body"
+    ]
+   }
+  }
+ }
+}

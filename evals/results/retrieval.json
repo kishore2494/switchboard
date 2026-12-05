@@ -1,0 +1,2189 @@
+{
+ "sizes": [
+  115,
+  500,
+  1000,
+  1947
+ ],
+ "n_single": 72,
+ "n_multi": 8,
+ "setups": {
+  "115": {
+   "keyword": {
+    "hit@1": 0.569,
+    "hit@5": 0.861,
+    "hit@30": 0.986
+   },
+   "vector": {
+    "hit@1": 0.694,
+    "hit@5": 0.917,
+    "hit@30": 0.986
+   },
+   "hybrid": {
+    "hit@1": 0.736,
+    "hit@5": 0.903,
+    "hit@30": 1.0
+   },
+   "switchboard_search": {
+    "hit@1": 0.736,
+    "hit@5": 0.903,
+    "hit@30": 1.0,
+    "multi_all_in_shortlist": 1.0
+   },
+   "switchboard_search_ctx": {
+    "hit@1": 0.736,
+    "hit@5": 0.903,
+    "hit@30": 1.0,
+    "multi_all_in_shortlist": 1.0
+   },
+   "rule_chooser_correct": 0.764,
+   "rule_chooser_correct_ctx": 0.764
+  },
+  "500": {
+   "keyword": {
+    "hit@1": 0.458,
+    "hit@5": 0.75,
+    "hit@30": 0.944
+   },
+   "vector": {
+    "hit@1": 0.556,
+    "hit@5": 0.861,
+    "hit@30": 0.986
+   },
+   "hybrid": {
+    "hit@1": 0.639,
+    "hit@5": 0.875,
+    "hit@30": 0.958
+   },
+   "switchboard_search": {
+    "hit@1": 0.639,
+    "hit@5": 0.875,
+    "hit@30": 0.958,
+    "multi_all_in_shortlist": 1.0
+   },
+   "switchboard_search_ctx": {
+    "hit@1": 0.694,
+    "hit@5": 0.917,
+    "hit@30": 1.0,
+    "multi_all_in_shortlist": 1.0
+   },
+   "rule_chooser_correct": 0.694,
+   "rule_chooser_correct_ctx": 0.75
+  },
+  "1000": {
+   "keyword": {
+    "hit@1": 0.417,
+    "hit@5": 0.694,
+    "hit@30": 0.931
+   },
+   "vector": {
+    "hit@1": 0.486,
+    "hit@5": 0.806,
+    "hit@30": 0.944
+   },
+   "hybrid": {
+    "hit@1": 0.528,
+    "hit@5": 0.861,
+    "hit@30": 0.944
+   },
+   "switchboard_search": {
+    "hit@1": 0.528,
+    "hit@5": 0.861,
+    "hit@30": 0.944,
+    "multi_all_in_shortlist": 1.0
+   },
+   "switchboard_search_ctx": {
+    "hit@1": 0.681,
+    "hit@5": 0.931,
+    "hit@30": 0.986,
+    "multi_all_in_shortlist": 1.0
+   },
+   "rule_chooser_correct": 0.597,
+   "rule_chooser_correct_ctx": 0.75
+  },
+  "1947": {
+   "keyword": {
+    "hit@1": 0.361,
+    "hit@5": 0.625,
+    "hit@30": 0.889
+   },
+   "vector": {
+    "hit@1": 0.403,
+    "hit@5": 0.722,
+    "hit@30": 0.889
+   },
+   "hybrid": {
+    "hit@1": 0.403,
+    "hit@5": 0.792,
+    "hit@30": 0.931
+   },
+   "switchboard_search": {
+    "hit@1": 0.403,
+    "hit@5": 0.792,
+    "hit@30": 0.931,
+    "multi_all_in_shortlist": 1.0
+   },
+   "switchboard_search_ctx": {
+    "hit@1": 0.667,
+    "hit@5": 0.903,
+    "hit@30": 0.944,
+    "multi_all_in_shortlist": 1.0
+   },
+   "rule_chooser_correct": 0.472,
+   "rule_chooser_correct_ctx": 0.722
+  }
+ },
+ "tokens": {
+  "115": {
+   "A_all_tools_in_prompt": 100562,
+   "D_orchestrator_tools": 707,
+   "D_finder_context": 1873,
+   "D_executor_schemas": 1748
+  },
+  "500": {
+   "A_all_tools_in_prompt": 297892,
+   "D_orchestrator_tools": 707,
+   "D_finder_context": 1873,
+   "D_executor_schemas": 1748
+  },
+  "1000": {
+   "A_all_tools_in_prompt": 529492,
+   "D_orchestrator_tools": 707,
+   "D_finder_context": 1873,
+   "D_executor_schemas": 1748
+  },
+  "1947": {
+   "A_all_tools_in_prompt": 987518,
+   "D_orchestrator_tools": 707,
+   "D_finder_context": 1873,
+   "D_executor_schemas": 1748
+  }
+ },
+ "per_task": {
+  "115": [
+   {
+    "q": "Draft a new invoice for my client but don't send it yet",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.send",
+    "rule_ok": true
+   },
+   {
+    "q": "email invoice INV2-7KQZ-9RT4 to the customer",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.send",
+    "rule_ok": true
+   },
+   {
+    "q": "the customer still hasn't paid INV2-7KQZ-9RT4, give them a nudge",
+    "vector_rank": 7,
+    "switchboard_rank": 5,
+    "rule_choice": "paypal.invoicing.invoices.payments",
+    "rule_ok": false
+   },
+   {
+    "q": "call off the invoice I sent to Acme, they don't owe it any more",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.cancel",
+    "rule_ok": true
+   },
+   {
+    "q": "throw away the draft invoice INV2-AB12-CD34, I never sent it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "they paid me in cash for INV2-7KQZ-9RT4, mark it as paid",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.payments",
+    "rule_ok": true
+   },
+   {
+    "q": "show me all my invoices",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.list",
+    "rule_ok": true
+   },
+   {
+    "q": "find the unpaid bills I sent to priya@example.com",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.search-invoices",
+    "rule_ok": true
+   },
+   {
+    "q": "what invoice number should I use next?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoicing.generate-next-invoice-number",
+    "rule_ok": true
+   },
+   {
+    "q": "make a QR code the customer can scan to pay INV2-7KQZ-9RT4",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.generate-qr-code",
+    "rule_ok": true
+   },
+   {
+    "q": "open invoice INV2-7KQZ-9RT4 and show me what's on it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.get",
+    "rule_ok": true
+   },
+   {
+    "q": "push the due date on INV2-7KQZ-9RT4 to the end of the month",
+    "vector_rank": 7,
+    "switchboard_rank": 14,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": false
+   },
+   {
+    "q": "I gave the customer their money back outside PayPal for INV2-7KQZ-9RT4, record it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.refunds",
+    "rule_ok": true
+   },
+   {
+    "q": "save a reusable invoice layout with my logo and payment terms",
+    "vector_rank": 4,
+    "switchboard_rank": 3,
+    "rule_choice": "paypal.invoicing.templates.get",
+    "rule_ok": false
+   },
+   {
+    "q": "which invoice templates have I saved?",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.templates.list",
+    "rule_ok": true
+   },
+   {
+    "q": "get rid of my old invoice template TEMP-19V05281TU309413B",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.templates.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "list all the chargebacks that are still open",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.get",
+    "rule_ok": true
+   },
+   {
+    "q": "show me everything about case PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.get",
+    "rule_ok": true
+   },
+   {
+    "q": "upload the courier receipt as proof for dispute PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.provide-evidence",
+    "rule_ok": true
+   },
+   {
+    "q": "just give the buyer their money back and close dispute PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.accept-claim",
+    "rule_ok": true
+   },
+   {
+    "q": "tell the buyer on case PP-D-27803 that the parcel is on its way",
+    "vector_rank": 4,
+    "switchboard_rank": 10,
+    "rule_choice": "paypal.disputes.disputes.provide-evidence",
+    "rule_ok": false
+   },
+   {
+    "q": "offer the buyer a $10 partial refund to settle PP-D-27803",
+    "vector_rank": 4,
+    "switchboard_rank": 3,
+    "rule_choice": "paypal.disputes.disputes.accept-offer",
+    "rule_ok": false
+   },
+   {
+    "q": "we disagree with the outcome of PP-D-27803, appeal it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.appeal",
+    "rule_ok": true
+   },
+   {
+    "q": "confirm we got the returned item back for PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.acknowledge-return-item",
+    "rule_ok": true
+   },
+   {
+    "q": "turn inquiry PP-D-27803 into a formal claim with PayPal",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.escalate",
+    "rule_ok": true
+   },
+   {
+    "q": "Is there a dispute open from user_123?",
+    "vector_rank": 2,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.disputes.disputes.get",
+    "rule_ok": true
+   },
+   {
+    "q": "What was my total sales volume last month?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": true
+   },
+   {
+    "q": "list every transaction from the first week of November",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": true
+   },
+   {
+    "q": "how much money is sitting in my PayPal account right now?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.reporting.balances.get",
+    "rule_ok": true
+   },
+   {
+    "q": "how much revenue did we make yesterday",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": true
+   },
+   {
+    "q": "refund capture 2GG279541U471931P",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.captures.refund",
+    "rule_ok": true
+   },
+   {
+    "q": "check whether refund 1JU08902781691411 went through",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.refunds.get",
+    "rule_ok": true
+   },
+   {
+    "q": "collect the money on authorization 0VF52814937998046",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.capture",
+    "rule_ok": true
+   },
+   {
+    "q": "release the hold on authorization 0VF52814937998046 without charging the card",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.void",
+    "rule_ok": true
+   },
+   {
+    "q": "authorization 0VF52814937998046 is about to expire, extend it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.reauthorize",
+    "rule_ok": true
+   },
+   {
+    "q": "show me the captured payment 2GG279541U471931P",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.captures.get",
+    "rule_ok": true
+   },
+   {
+    "q": "what's the state of authorization 0VF52814937998046",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.get",
+    "rule_ok": true
+   },
+   {
+    "q": "start a checkout for a $25 order",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.checkout.orders.confirm",
+    "rule_ok": true
+   },
+   {
+    "q": "take the payment for order 5O190127TN364715T now",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.checkout.orders.capture",
+    "rule_ok": true
+   },
+   {
+    "q": "what's happening with order 5O190127TN364715T",
+    "vector_rank": 6,
+    "switchboard_rank": 3,
+    "rule_choice": "paypal.checkout.orders.patch",
+    "rule_ok": false
+   },
+   {
+    "q": "add the courier tracking number to order 5O190127TN364715T",
+    "vector_rank": 3,
+    "switchboard_rank": 3,
+    "rule_choice": "paypal.tracking.trackers.post",
+    "rule_ok": false
+   },
+   {
+    "q": "authorize order 5O190127TN364715T but don't take the money yet",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.checkout.orders.authorize",
+    "rule_ok": true
+   },
+   {
+    "q": "pay my three affiliates $100 each",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts.post",
+    "rule_ok": true
+   },
+   {
+    "q": "did payout batch 5UXD2E8A7EBQJ go through?",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.payouts.payouts.post",
+    "rule_ok": false
+   },
+   {
+    "q": "the recipient never claimed payout item 8AELMXH8UB2P8, cancel it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts-item.cancel",
+    "rule_ok": true
+   },
+   {
+    "q": "show payout item 8AELMXH8UB2P8",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts-item.get",
+    "rule_ok": true
+   },
+   {
+    "q": "set up a $9.99 monthly plan for my membership",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.create",
+    "rule_ok": true
+   },
+   {
+    "q": "list my billing plans",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.list",
+    "rule_ok": true
+   },
+   {
+    "q": "pause subscription I-BW452GLLEP1G for a while",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.subscriptions.suspend",
+    "rule_ok": true
+   },
+   {
+    "q": "cancel subscription I-BW452GLLEP1G for good",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.subscriptions.cancel",
+    "rule_ok": true
+   },
+   {
+    "q": "what has subscriber I-BW452GLLEP1G been charged so far?",
+    "vector_rank": 12,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.subscriptions.transactions",
+    "rule_ok": true
+   },
+   {
+    "q": "change the price of plan P-5ML4271244454362WXNWU5NQ",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.update-pricing-schemes",
+    "rule_ok": true
+   },
+   {
+    "q": "charge the outstanding balance on subscription I-BW452GLLEP1G now",
+    "vector_rank": 3,
+    "switchboard_rank": 5,
+    "rule_choice": "paypal.subscriptions.subscriptions.suspend",
+    "rule_ok": false
+   },
+   {
+    "q": "stop offering plan P-5ML4271244454362WXNWU5NQ to new customers",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.deactivate",
+    "rule_ok": true
+   },
+   {
+    "q": "resume the paused subscription I-BW452GLLEP1G",
+    "vector_rank": 8,
+    "switchboard_rank": 6,
+    "rule_choice": "paypal.subscriptions.plans.list",
+    "rule_ok": false
+   },
+   {
+    "q": "add a product called Yoga Mat to my catalog",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.catalog.products.patch",
+    "rule_ok": false
+   },
+   {
+    "q": "show the products I sell",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.catalog.products.list",
+    "rule_ok": true
+   },
+   {
+    "q": "rename product PROD-XXCD1234QWER65782",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.catalog.products.create",
+    "rule_ok": false
+   },
+   {
+    "q": "let my server know whenever a payment completes",
+    "vector_rank": 1,
+    "switchboard_rank": 5,
+    "rule_choice": "paypal.notifications.simulate-event.post",
+    "rule_ok": false
+   },
+   {
+    "q": "which webhooks have I registered?",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.notifications.webhooks-lookup.list",
+    "rule_ok": false
+   },
+   {
+    "q": "my server missed event WH-1G4934571K2913625, send it again",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.notifications.webhooks-events.get",
+    "rule_ok": false
+   },
+   {
+    "q": "what kinds of events can I subscribe to?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.notifications.webhooks-event-types.list",
+    "rule_ok": true
+   },
+   {
+    "q": "check this webhook message really came from PayPal",
+    "vector_rank": 0,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.notifications.webhooks-lookup.get",
+    "rule_ok": false
+   },
+   {
+    "q": "delete webhook 0EH40505U7160970P",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.notifications.webhooks.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "fire a fake PAYMENT.CAPTURE.COMPLETED event at my endpoint to test it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.notifications.simulate-event.post",
+    "rule_ok": true
+   },
+   {
+    "q": "upload tracking numbers for these five shipments",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.tracking.trackers.post",
+    "rule_ok": true
+   },
+   {
+    "q": "the courier changed, update the tracking info for shipment 8MC585209K746392H-443844607820",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.tracking.trackers.put",
+    "rule_ok": true
+   },
+   {
+    "q": "save this customer's card so they don't have to type it next time",
+    "vector_rank": 34,
+    "switchboard_rank": 5,
+    "rule_choice": "paypal.invoicing.invoicing.generate-next-invoice-number",
+    "rule_ok": false
+   },
+   {
+    "q": "show the saved payment methods for customer C-123",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.vault.customer.payment-tokens.get",
+    "rule_ok": true
+   },
+   {
+    "q": "remove saved card token 8kk8451t",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.vault.payment-tokens.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "onboard a new seller onto my marketplace",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.referrals.partner-referrals.create",
+    "rule_ok": true
+   },
+   {
+    "q": "create a checkout experience profile with my brand name and logo",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.experience.web-profile.create",
+    "rule_ok": true
+   }
+  ],
+  "500": [
+   {
+    "q": "Draft a new invoice for my client but don't send it yet",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.invoicing.invoices.send",
+    "rule_ok": true
+   },
+   {
+    "q": "email invoice INV2-7KQZ-9RT4 to the customer",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.send",
+    "rule_ok": true
+   },
+   {
+    "q": "the customer still hasn't paid INV2-7KQZ-9RT4, give them a nudge",
+    "vector_rank": 13,
+    "switchboard_rank": null,
+    "rule_choice": "paypal.invoicing.invoices.payments",
+    "rule_ok": false
+   },
+   {
+    "q": "call off the invoice I sent to Acme, they don't owe it any more",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.cancel",
+    "rule_ok": true
+   },
+   {
+    "q": "throw away the draft invoice INV2-AB12-CD34, I never sent it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "they paid me in cash for INV2-7KQZ-9RT4, mark it as paid",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.payments",
+    "rule_ok": true
+   },
+   {
+    "q": "show me all my invoices",
+    "vector_rank": 1,
+    "switchboard_rank": 2,
+    "rule_choice": "square.ListInvoices",
+    "rule_ok": false
+   },
+   {
+    "q": "find the unpaid bills I sent to priya@example.com",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.search-invoices",
+    "rule_ok": true
+   },
+   {
+    "q": "what invoice number should I use next?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoicing.generate-next-invoice-number",
+    "rule_ok": true
+   },
+   {
+    "q": "make a QR code the customer can scan to pay INV2-7KQZ-9RT4",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.generate-qr-code",
+    "rule_ok": true
+   },
+   {
+    "q": "open invoice INV2-7KQZ-9RT4 and show me what's on it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.get",
+    "rule_ok": true
+   },
+   {
+    "q": "push the due date on INV2-7KQZ-9RT4 to the end of the month",
+    "vector_rank": 15,
+    "switchboard_rank": null,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": false
+   },
+   {
+    "q": "I gave the customer their money back outside PayPal for INV2-7KQZ-9RT4, record it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.refunds",
+    "rule_ok": true
+   },
+   {
+    "q": "save a reusable invoice layout with my logo and payment terms",
+    "vector_rank": 5,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.invoicing.templates.get",
+    "rule_ok": false
+   },
+   {
+    "q": "which invoice templates have I saved?",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.templates.list",
+    "rule_ok": true
+   },
+   {
+    "q": "get rid of my old invoice template TEMP-19V05281TU309413B",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.templates.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "list all the chargebacks that are still open",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.get",
+    "rule_ok": true
+   },
+   {
+    "q": "show me everything about case PP-D-27803",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.get",
+    "rule_ok": true
+   },
+   {
+    "q": "upload the courier receipt as proof for dispute PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.provide-evidence",
+    "rule_ok": true
+   },
+   {
+    "q": "just give the buyer their money back and close dispute PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.accept-claim",
+    "rule_ok": true
+   },
+   {
+    "q": "tell the buyer on case PP-D-27803 that the parcel is on its way",
+    "vector_rank": 4,
+    "switchboard_rank": 10,
+    "rule_choice": "paypal.disputes.disputes.require-evidence",
+    "rule_ok": false
+   },
+   {
+    "q": "offer the buyer a $10 partial refund to settle PP-D-27803",
+    "vector_rank": 4,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.disputes.disputes.accept-offer",
+    "rule_ok": false
+   },
+   {
+    "q": "we disagree with the outcome of PP-D-27803, appeal it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.appeal",
+    "rule_ok": true
+   },
+   {
+    "q": "confirm we got the returned item back for PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.acknowledge-return-item",
+    "rule_ok": true
+   },
+   {
+    "q": "turn inquiry PP-D-27803 into a formal claim with PayPal",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.escalate",
+    "rule_ok": true
+   },
+   {
+    "q": "Is there a dispute open from user_123?",
+    "vector_rank": 5,
+    "switchboard_rank": 6,
+    "rule_choice": "square.ListDisputeEvidence",
+    "rule_ok": false
+   },
+   {
+    "q": "What was my total sales volume last month?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": true
+   },
+   {
+    "q": "list every transaction from the first week of November",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": true
+   },
+   {
+    "q": "how much money is sitting in my PayPal account right now?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.reporting.balances.get",
+    "rule_ok": true
+   },
+   {
+    "q": "how much revenue did we make yesterday",
+    "vector_rank": 11,
+    "switchboard_rank": 6,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": true
+   },
+   {
+    "q": "refund capture 2GG279541U471931P",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.captures.refund",
+    "rule_ok": true
+   },
+   {
+    "q": "check whether refund 1JU08902781691411 went through",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.refunds.get",
+    "rule_ok": true
+   },
+   {
+    "q": "collect the money on authorization 0VF52814937998046",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.capture",
+    "rule_ok": true
+   },
+   {
+    "q": "release the hold on authorization 0VF52814937998046 without charging the card",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.void",
+    "rule_ok": true
+   },
+   {
+    "q": "authorization 0VF52814937998046 is about to expire, extend it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.reauthorize",
+    "rule_ok": true
+   },
+   {
+    "q": "show me the captured payment 2GG279541U471931P",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.captures.get",
+    "rule_ok": true
+   },
+   {
+    "q": "what's the state of authorization 0VF52814937998046",
+    "vector_rank": 4,
+    "switchboard_rank": 3,
+    "rule_choice": "stripe.PostIssuingAuthorizationsAuthorization",
+    "rule_ok": false
+   },
+   {
+    "q": "start a checkout for a $25 order",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.checkout.orders.confirm",
+    "rule_ok": true
+   },
+   {
+    "q": "take the payment for order 5O190127TN364715T now",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.checkout.orders.capture",
+    "rule_ok": true
+   },
+   {
+    "q": "what's happening with order 5O190127TN364715T",
+    "vector_rank": 20,
+    "switchboard_rank": 8,
+    "rule_choice": "paypal.checkout.orders.patch",
+    "rule_ok": false
+   },
+   {
+    "q": "add the courier tracking number to order 5O190127TN364715T",
+    "vector_rank": 3,
+    "switchboard_rank": 3,
+    "rule_choice": "paypal.tracking.trackers.post",
+    "rule_ok": false
+   },
+   {
+    "q": "authorize order 5O190127TN364715T but don't take the money yet",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.checkout.orders.authorize",
+    "rule_ok": true
+   },
+   {
+    "q": "pay my three affiliates $100 each",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts.post",
+    "rule_ok": true
+   },
+   {
+    "q": "did payout batch 5UXD2E8A7EBQJ go through?",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.payouts.payouts.post",
+    "rule_ok": false
+   },
+   {
+    "q": "the recipient never claimed payout item 8AELMXH8UB2P8, cancel it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts-item.cancel",
+    "rule_ok": true
+   },
+   {
+    "q": "show payout item 8AELMXH8UB2P8",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts-item.get",
+    "rule_ok": true
+   },
+   {
+    "q": "set up a $9.99 monthly plan for my membership",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.create",
+    "rule_ok": true
+   },
+   {
+    "q": "list my billing plans",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.list",
+    "rule_ok": true
+   },
+   {
+    "q": "pause subscription I-BW452GLLEP1G for a while",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.subscriptions.suspend",
+    "rule_ok": true
+   },
+   {
+    "q": "cancel subscription I-BW452GLLEP1G for good",
+    "vector_rank": 3,
+    "switchboard_rank": 1,
+    "rule_choice": "stripe.DeleteSubscriptionsSubscriptionExposedId",
+    "rule_ok": false
+   },
+   {
+    "q": "what has subscriber I-BW452GLLEP1G been charged so far?",
+    "vector_rank": 28,
+    "switchboard_rank": 2,
+    "rule_choice": "stripe.DeleteSubscriptionsSubscriptionExposedId",
+    "rule_ok": false
+   },
+   {
+    "q": "change the price of plan P-5ML4271244454362WXNWU5NQ",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.update-pricing-schemes",
+    "rule_ok": true
+   },
+   {
+    "q": "charge the outstanding balance on subscription I-BW452GLLEP1G now",
+    "vector_rank": 18,
+    "switchboard_rank": 8,
+    "rule_choice": "stripe.PostSubscriptionsSubscriptionResume",
+    "rule_ok": false
+   },
+   {
+    "q": "stop offering plan P-5ML4271244454362WXNWU5NQ to new customers",
+    "vector_rank": 2,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.deactivate",
+    "rule_ok": true
+   },
+   {
+    "q": "resume the paused subscription I-BW452GLLEP1G",
+    "vector_rank": 26,
+    "switchboard_rank": 16,
+    "rule_choice": "stripe.PostSubscriptionsSubscriptionResume",
+    "rule_ok": false
+   },
+   {
+    "q": "add a product called Yoga Mat to my catalog",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.catalog.products.patch",
+    "rule_ok": false
+   },
+   {
+    "q": "show the products I sell",
+    "vector_rank": 2,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.catalog.products.get",
+    "rule_ok": true
+   },
+   {
+    "q": "rename product PROD-XXCD1234QWER65782",
+    "vector_rank": 0,
+    "switchboard_rank": 2,
+    "rule_choice": "plaid.itemProductsTerminate",
+    "rule_ok": false
+   },
+   {
+    "q": "let my server know whenever a payment completes",
+    "vector_rank": 4,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.notifications.simulate-event.post",
+    "rule_ok": false
+   },
+   {
+    "q": "which webhooks have I registered?",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.notifications.webhooks-lookup.list",
+    "rule_ok": false
+   },
+   {
+    "q": "my server missed event WH-1G4934571K2913625, send it again",
+    "vector_rank": 0,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.notifications.webhooks-events.get",
+    "rule_ok": false
+   },
+   {
+    "q": "what kinds of events can I subscribe to?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.notifications.webhooks-event-types.list",
+    "rule_ok": true
+   },
+   {
+    "q": "check this webhook message really came from PayPal",
+    "vector_rank": 0,
+    "switchboard_rank": 3,
+    "rule_choice": "paypal.notifications.simulate-event.post",
+    "rule_ok": false
+   },
+   {
+    "q": "delete webhook 0EH40505U7160970P",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.notifications.webhooks.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "fire a fake PAYMENT.CAPTURE.COMPLETED event at my endpoint to test it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.notifications.simulate-event.post",
+    "rule_ok": true
+   },
+   {
+    "q": "upload tracking numbers for these five shipments",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.tracking.trackers.post",
+    "rule_ok": true
+   },
+   {
+    "q": "the courier changed, update the tracking info for shipment 8MC585209K746392H-443844607820",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.tracking.trackers.put",
+    "rule_ok": true
+   },
+   {
+    "q": "save this customer's card so they don't have to type it next time",
+    "vector_rank": null,
+    "switchboard_rank": null,
+    "rule_choice": "square.DeleteCustomerCard",
+    "rule_ok": false
+   },
+   {
+    "q": "show the saved payment methods for customer C-123",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.vault.customer.payment-tokens.get",
+    "rule_ok": true
+   },
+   {
+    "q": "remove saved card token 8kk8451t",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.vault.payment-tokens.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "onboard a new seller onto my marketplace",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.referrals.partner-referrals.create",
+    "rule_ok": true
+   },
+   {
+    "q": "create a checkout experience profile with my brand name and logo",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.experience.web-profile.create",
+    "rule_ok": true
+   }
+  ],
+  "1000": [
+   {
+    "q": "Draft a new invoice for my client but don't send it yet",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.invoicing.invoices.send",
+    "rule_ok": true
+   },
+   {
+    "q": "email invoice INV2-7KQZ-9RT4 to the customer",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.send",
+    "rule_ok": true
+   },
+   {
+    "q": "the customer still hasn't paid INV2-7KQZ-9RT4, give them a nudge",
+    "vector_rank": 23,
+    "switchboard_rank": null,
+    "rule_choice": "paypal.invoicing.invoices.payments",
+    "rule_ok": false
+   },
+   {
+    "q": "call off the invoice I sent to Acme, they don't owe it any more",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.cancel",
+    "rule_ok": true
+   },
+   {
+    "q": "throw away the draft invoice INV2-AB12-CD34, I never sent it",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "stripe.DeleteInvoicesInvoice",
+    "rule_ok": false
+   },
+   {
+    "q": "they paid me in cash for INV2-7KQZ-9RT4, mark it as paid",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.payments",
+    "rule_ok": true
+   },
+   {
+    "q": "show me all my invoices",
+    "vector_rank": 2,
+    "switchboard_rank": 3,
+    "rule_choice": "stripe.GetInvoices",
+    "rule_ok": false
+   },
+   {
+    "q": "find the unpaid bills I sent to priya@example.com",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.search-invoices",
+    "rule_ok": true
+   },
+   {
+    "q": "what invoice number should I use next?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoicing.generate-next-invoice-number",
+    "rule_ok": true
+   },
+   {
+    "q": "make a QR code the customer can scan to pay INV2-7KQZ-9RT4",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.generate-qr-code",
+    "rule_ok": true
+   },
+   {
+    "q": "open invoice INV2-7KQZ-9RT4 and show me what's on it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.get",
+    "rule_ok": true
+   },
+   {
+    "q": "push the due date on INV2-7KQZ-9RT4 to the end of the month",
+    "vector_rank": 37,
+    "switchboard_rank": null,
+    "rule_choice": "square.ChangeBillingAnchorDate",
+    "rule_ok": false
+   },
+   {
+    "q": "I gave the customer their money back outside PayPal for INV2-7KQZ-9RT4, record it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.refunds",
+    "rule_ok": true
+   },
+   {
+    "q": "save a reusable invoice layout with my logo and payment terms",
+    "vector_rank": 9,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.invoicing.templates.get",
+    "rule_ok": false
+   },
+   {
+    "q": "which invoice templates have I saved?",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.templates.list",
+    "rule_ok": true
+   },
+   {
+    "q": "get rid of my old invoice template TEMP-19V05281TU309413B",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.templates.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "list all the chargebacks that are still open",
+    "vector_rank": 4,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.disputes.disputes.get",
+    "rule_ok": true
+   },
+   {
+    "q": "show me everything about case PP-D-27803",
+    "vector_rank": 2,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.get",
+    "rule_ok": true
+   },
+   {
+    "q": "upload the courier receipt as proof for dispute PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.provide-evidence",
+    "rule_ok": true
+   },
+   {
+    "q": "just give the buyer their money back and close dispute PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.accept-claim",
+    "rule_ok": true
+   },
+   {
+    "q": "tell the buyer on case PP-D-27803 that the parcel is on its way",
+    "vector_rank": 4,
+    "switchboard_rank": 10,
+    "rule_choice": "paypal.disputes.disputes.require-evidence",
+    "rule_ok": false
+   },
+   {
+    "q": "offer the buyer a $10 partial refund to settle PP-D-27803",
+    "vector_rank": 5,
+    "switchboard_rank": 3,
+    "rule_choice": "paypal.disputes.disputes.accept-offer",
+    "rule_ok": false
+   },
+   {
+    "q": "we disagree with the outcome of PP-D-27803, appeal it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.appeal",
+    "rule_ok": true
+   },
+   {
+    "q": "confirm we got the returned item back for PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.acknowledge-return-item",
+    "rule_ok": true
+   },
+   {
+    "q": "turn inquiry PP-D-27803 into a formal claim with PayPal",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.escalate",
+    "rule_ok": true
+   },
+   {
+    "q": "Is there a dispute open from user_123?",
+    "vector_rank": 6,
+    "switchboard_rank": 8,
+    "rule_choice": "stripe.GetDisputesDispute",
+    "rule_ok": false
+   },
+   {
+    "q": "What was my total sales volume last month?",
+    "vector_rank": 0,
+    "switchboard_rank": 4,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": true
+   },
+   {
+    "q": "list every transaction from the first week of November",
+    "vector_rank": 3,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": true
+   },
+   {
+    "q": "how much money is sitting in my PayPal account right now?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.reporting.balances.get",
+    "rule_ok": true
+   },
+   {
+    "q": "how much revenue did we make yesterday",
+    "vector_rank": 23,
+    "switchboard_rank": 11,
+    "rule_choice": "finnhub.revenue-breakdown2",
+    "rule_ok": false
+   },
+   {
+    "q": "refund capture 2GG279541U471931P",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.captures.refund",
+    "rule_ok": true
+   },
+   {
+    "q": "check whether refund 1JU08902781691411 went through",
+    "vector_rank": 4,
+    "switchboard_rank": 3,
+    "rule_choice": "stripe.GetRefundsRefund",
+    "rule_ok": false
+   },
+   {
+    "q": "collect the money on authorization 0VF52814937998046",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.capture",
+    "rule_ok": true
+   },
+   {
+    "q": "release the hold on authorization 0VF52814937998046 without charging the card",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.void",
+    "rule_ok": true
+   },
+   {
+    "q": "authorization 0VF52814937998046 is about to expire, extend it",
+    "vector_rank": 2,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.reauthorize",
+    "rule_ok": true
+   },
+   {
+    "q": "show me the captured payment 2GG279541U471931P",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.captures.get",
+    "rule_ok": true
+   },
+   {
+    "q": "what's the state of authorization 0VF52814937998046",
+    "vector_rank": 7,
+    "switchboard_rank": 7,
+    "rule_choice": "stripe.PostTestHelpersIssuingAuthorizationsAuthorizationFinalizeAmount",
+    "rule_ok": false
+   },
+   {
+    "q": "start a checkout for a $25 order",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.checkout.orders.confirm",
+    "rule_ok": true
+   },
+   {
+    "q": "take the payment for order 5O190127TN364715T now",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "square.PayOrder",
+    "rule_ok": false
+   },
+   {
+    "q": "what's happening with order 5O190127TN364715T",
+    "vector_rank": 26,
+    "switchboard_rank": 11,
+    "rule_choice": "square.CancelTransferOrder",
+    "rule_ok": false
+   },
+   {
+    "q": "add the courier tracking number to order 5O190127TN364715T",
+    "vector_rank": 3,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.tracking.trackers.post",
+    "rule_ok": false
+   },
+   {
+    "q": "authorize order 5O190127TN364715T but don't take the money yet",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.checkout.orders.authorize",
+    "rule_ok": true
+   },
+   {
+    "q": "pay my three affiliates $100 each",
+    "vector_rank": 3,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts.post",
+    "rule_ok": true
+   },
+   {
+    "q": "did payout batch 5UXD2E8A7EBQJ go through?",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.payouts.payouts.post",
+    "rule_ok": false
+   },
+   {
+    "q": "the recipient never claimed payout item 8AELMXH8UB2P8, cancel it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts-item.cancel",
+    "rule_ok": true
+   },
+   {
+    "q": "show payout item 8AELMXH8UB2P8",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts-item.get",
+    "rule_ok": true
+   },
+   {
+    "q": "set up a $9.99 monthly plan for my membership",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.create",
+    "rule_ok": true
+   },
+   {
+    "q": "list my billing plans",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.list",
+    "rule_ok": true
+   },
+   {
+    "q": "pause subscription I-BW452GLLEP1G for a while",
+    "vector_rank": 3,
+    "switchboard_rank": 2,
+    "rule_choice": "square.PauseSubscription",
+    "rule_ok": false
+   },
+   {
+    "q": "cancel subscription I-BW452GLLEP1G for good",
+    "vector_rank": 9,
+    "switchboard_rank": 3,
+    "rule_choice": "stripe.DeleteSubscriptionsSubscriptionExposedId",
+    "rule_ok": false
+   },
+   {
+    "q": "what has subscriber I-BW452GLLEP1G been charged so far?",
+    "vector_rank": 49,
+    "switchboard_rank": 4,
+    "rule_choice": "plaid.betaIssuesV1Subscribe",
+    "rule_ok": false
+   },
+   {
+    "q": "change the price of plan P-5ML4271244454362WXNWU5NQ",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "stripe.PostPlans",
+    "rule_ok": false
+   },
+   {
+    "q": "charge the outstanding balance on subscription I-BW452GLLEP1G now",
+    "vector_rank": 25,
+    "switchboard_rank": 11,
+    "rule_choice": "stripe.PostInvoicesCreatePreview",
+    "rule_ok": false
+   },
+   {
+    "q": "stop offering plan P-5ML4271244454362WXNWU5NQ to new customers",
+    "vector_rank": 4,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.deactivate",
+    "rule_ok": true
+   },
+   {
+    "q": "resume the paused subscription I-BW452GLLEP1G",
+    "vector_rank": 54,
+    "switchboard_rank": null,
+    "rule_choice": "stripe.PostSubscriptionsSubscriptionResume",
+    "rule_ok": false
+   },
+   {
+    "q": "add a product called Yoga Mat to my catalog",
+    "vector_rank": 0,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.catalog.products.patch",
+    "rule_ok": false
+   },
+   {
+    "q": "show the products I sell",
+    "vector_rank": 2,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.catalog.products.get",
+    "rule_ok": true
+   },
+   {
+    "q": "rename product PROD-XXCD1234QWER65782",
+    "vector_rank": 0,
+    "switchboard_rank": 2,
+    "rule_choice": "plaid.itemProductsTerminate",
+    "rule_ok": false
+   },
+   {
+    "q": "let my server know whenever a payment completes",
+    "vector_rank": 6,
+    "switchboard_rank": 4,
+    "rule_choice": "square.CompletePayment",
+    "rule_ok": false
+   },
+   {
+    "q": "which webhooks have I registered?",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.notifications.webhooks-lookup.list",
+    "rule_ok": false
+   },
+   {
+    "q": "my server missed event WH-1G4934571K2913625, send it again",
+    "vector_rank": 2,
+    "switchboard_rank": 3,
+    "rule_choice": "plaid.betaWebhookEventsList",
+    "rule_ok": false
+   },
+   {
+    "q": "what kinds of events can I subscribe to?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.notifications.webhooks-event-types.list",
+    "rule_ok": true
+   },
+   {
+    "q": "check this webhook message really came from PayPal",
+    "vector_rank": 0,
+    "switchboard_rank": 3,
+    "rule_choice": "paypal.notifications.simulate-event.post",
+    "rule_ok": false
+   },
+   {
+    "q": "delete webhook 0EH40505U7160970P",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.notifications.webhooks.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "fire a fake PAYMENT.CAPTURE.COMPLETED event at my endpoint to test it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.notifications.simulate-event.post",
+    "rule_ok": true
+   },
+   {
+    "q": "upload tracking numbers for these five shipments",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.tracking.trackers.post",
+    "rule_ok": true
+   },
+   {
+    "q": "the courier changed, update the tracking info for shipment 8MC585209K746392H-443844607820",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.tracking.trackers.put",
+    "rule_ok": true
+   },
+   {
+    "q": "save this customer's card so they don't have to type it next time",
+    "vector_rank": null,
+    "switchboard_rank": null,
+    "rule_choice": "stripe.PostCustomersCustomerCards",
+    "rule_ok": false
+   },
+   {
+    "q": "show the saved payment methods for customer C-123",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.vault.customer.payment-tokens.get",
+    "rule_ok": true
+   },
+   {
+    "q": "remove saved card token 8kk8451t",
+    "vector_rank": 2,
+    "switchboard_rank": 1,
+    "rule_choice": "plaid.itemRemove",
+    "rule_ok": false
+   },
+   {
+    "q": "onboard a new seller onto my marketplace",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.referrals.partner-referrals.create",
+    "rule_ok": true
+   },
+   {
+    "q": "create a checkout experience profile with my brand name and logo",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.experience.web-profile.create",
+    "rule_ok": true
+   }
+  ],
+  "1947": [
+   {
+    "q": "Draft a new invoice for my client but don't send it yet",
+    "vector_rank": 1,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.invoicing.invoices.send",
+    "rule_ok": true
+   },
+   {
+    "q": "email invoice INV2-7KQZ-9RT4 to the customer",
+    "vector_rank": 2,
+    "switchboard_rank": 1,
+    "rule_choice": "xero.emailInvoice",
+    "rule_ok": false
+   },
+   {
+    "q": "the customer still hasn't paid INV2-7KQZ-9RT4, give them a nudge",
+    "vector_rank": 51,
+    "switchboard_rank": null,
+    "rule_choice": "paypal.invoicing.invoices.payments",
+    "rule_ok": false
+   },
+   {
+    "q": "call off the invoice I sent to Acme, they don't owe it any more",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.cancel",
+    "rule_ok": true
+   },
+   {
+    "q": "throw away the draft invoice INV2-AB12-CD34, I never sent it",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "stripe.DeleteInvoicesInvoice",
+    "rule_ok": false
+   },
+   {
+    "q": "they paid me in cash for INV2-7KQZ-9RT4, mark it as paid",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.payments",
+    "rule_ok": true
+   },
+   {
+    "q": "show me all my invoices",
+    "vector_rank": 3,
+    "switchboard_rank": 4,
+    "rule_choice": "stripe.GetInvoices",
+    "rule_ok": false
+   },
+   {
+    "q": "find the unpaid bills I sent to priya@example.com",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.search-invoices",
+    "rule_ok": true
+   },
+   {
+    "q": "what invoice number should I use next?",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoicing.generate-next-invoice-number",
+    "rule_ok": true
+   },
+   {
+    "q": "make a QR code the customer can scan to pay INV2-7KQZ-9RT4",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.generate-qr-code",
+    "rule_ok": true
+   },
+   {
+    "q": "open invoice INV2-7KQZ-9RT4 and show me what's on it",
+    "vector_rank": 2,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.get",
+    "rule_ok": true
+   },
+   {
+    "q": "push the due date on INV2-7KQZ-9RT4 to the end of the month",
+    "vector_rank": null,
+    "switchboard_rank": null,
+    "rule_choice": "square.CancelSubscription",
+    "rule_ok": false
+   },
+   {
+    "q": "I gave the customer their money back outside PayPal for INV2-7KQZ-9RT4, record it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.invoices.refunds",
+    "rule_ok": true
+   },
+   {
+    "q": "save a reusable invoice layout with my logo and payment terms",
+    "vector_rank": 13,
+    "switchboard_rank": 5,
+    "rule_choice": "paypal.invoicing.templates.get",
+    "rule_ok": false
+   },
+   {
+    "q": "which invoice templates have I saved?",
+    "vector_rank": 2,
+    "switchboard_rank": 1,
+    "rule_choice": "stripe.GetInvoiceRenderingTemplates",
+    "rule_ok": false
+   },
+   {
+    "q": "get rid of my old invoice template TEMP-19V05281TU309413B",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.invoicing.templates.delete",
+    "rule_ok": true
+   },
+   {
+    "q": "list all the chargebacks that are still open",
+    "vector_rank": 10,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.disputes.disputes.get",
+    "rule_ok": true
+   },
+   {
+    "q": "show me everything about case PP-D-27803",
+    "vector_rank": 4,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.get",
+    "rule_ok": true
+   },
+   {
+    "q": "upload the courier receipt as proof for dispute PP-D-27803",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.provide-evidence",
+    "rule_ok": true
+   },
+   {
+    "q": "just give the buyer their money back and close dispute PP-D-27803",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "stripe.PostDisputesDisputeClose",
+    "rule_ok": false
+   },
+   {
+    "q": "tell the buyer on case PP-D-27803 that the parcel is on its way",
+    "vector_rank": 4,
+    "switchboard_rank": 10,
+    "rule_choice": "paypal.disputes.disputes.require-evidence",
+    "rule_ok": false
+   },
+   {
+    "q": "offer the buyer a $10 partial refund to settle PP-D-27803",
+    "vector_rank": 5,
+    "switchboard_rank": 3,
+    "rule_choice": "paypal.disputes.disputes.accept-offer",
+    "rule_ok": false
+   },
+   {
+    "q": "we disagree with the outcome of PP-D-27803, appeal it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.appeal",
+    "rule_ok": true
+   },
+   {
+    "q": "confirm we got the returned item back for PP-D-27803",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.acknowledge-return-item",
+    "rule_ok": true
+   },
+   {
+    "q": "turn inquiry PP-D-27803 into a formal claim with PayPal",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.disputes.disputes.escalate",
+    "rule_ok": true
+   },
+   {
+    "q": "Is there a dispute open from user_123?",
+    "vector_rank": 16,
+    "switchboard_rank": 18,
+    "rule_choice": "stripe.GetDisputesDispute",
+    "rule_ok": false
+   },
+   {
+    "q": "What was my total sales volume last month?",
+    "vector_rank": 0,
+    "switchboard_rank": 15,
+    "rule_choice": "polygon.get_stocks_v1_short-volume",
+    "rule_ok": false
+   },
+   {
+    "q": "list every transaction from the first week of November",
+    "vector_rank": 6,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.reporting.search.get",
+    "rule_ok": true
+   },
+   {
+    "q": "how much money is sitting in my PayPal account right now?",
+    "vector_rank": 0,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.payments.authorizations.reauthorize",
+    "rule_ok": false
+   },
+   {
+    "q": "how much revenue did we make yesterday",
+    "vector_rank": 51,
+    "switchboard_rank": null,
+    "rule_choice": "finnhub.revenue-breakdown2",
+    "rule_ok": false
+   },
+   {
+    "q": "refund capture 2GG279541U471931P",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.captures.refund",
+    "rule_ok": true
+   },
+   {
+    "q": "check whether refund 1JU08902781691411 went through",
+    "vector_rank": 8,
+    "switchboard_rank": 8,
+    "rule_choice": "stripe.GetRefundsRefund",
+    "rule_ok": false
+   },
+   {
+    "q": "collect the money on authorization 0VF52814937998046",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.capture",
+    "rule_ok": true
+   },
+   {
+    "q": "release the hold on authorization 0VF52814937998046 without charging the card",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.authorizations.void",
+    "rule_ok": true
+   },
+   {
+    "q": "authorization 0VF52814937998046 is about to expire, extend it",
+    "vector_rank": 8,
+    "switchboard_rank": 2,
+    "rule_choice": "stripe.PostTestHelpersIssuingAuthorizationsAuthorizationExpire",
+    "rule_ok": false
+   },
+   {
+    "q": "show me the captured payment 2GG279541U471931P",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payments.captures.get",
+    "rule_ok": true
+   },
+   {
+    "q": "what's the state of authorization 0VF52814937998046",
+    "vector_rank": 11,
+    "switchboard_rank": 13,
+    "rule_choice": "stripe.GetIssuingAuthorizationsAuthorization",
+    "rule_ok": false
+   },
+   {
+    "q": "start a checkout for a $25 order",
+    "vector_rank": 0,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.checkout.orders.confirm",
+    "rule_ok": true
+   },
+   {
+    "q": "take the payment for order 5O190127TN364715T now",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "square.PayOrder",
+    "rule_ok": false
+   },
+   {
+    "q": "what's happening with order 5O190127TN364715T",
+    "vector_rank": 56,
+    "switchboard_rank": 19,
+    "rule_choice": "stripe.GetClimateOrders",
+    "rule_ok": false
+   },
+   {
+    "q": "add the courier tracking number to order 5O190127TN364715T",
+    "vector_rank": 3,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.tracking.trackers.post",
+    "rule_ok": false
+   },
+   {
+    "q": "authorize order 5O190127TN364715T but don't take the money yet",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.checkout.orders.authorize",
+    "rule_ok": true
+   },
+   {
+    "q": "pay my three affiliates $100 each",
+    "vector_rank": 7,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts.post",
+    "rule_ok": true
+   },
+   {
+    "q": "did payout batch 5UXD2E8A7EBQJ go through?",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.payouts.payouts.post",
+    "rule_ok": false
+   },
+   {
+    "q": "the recipient never claimed payout item 8AELMXH8UB2P8, cancel it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts-item.cancel",
+    "rule_ok": true
+   },
+   {
+    "q": "show payout item 8AELMXH8UB2P8",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.payouts.payouts-item.get",
+    "rule_ok": true
+   },
+   {
+    "q": "set up a $9.99 monthly plan for my membership",
+    "vector_rank": 1,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.create",
+    "rule_ok": true
+   },
+   {
+    "q": "list my billing plans",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.subscriptions.plans.list",
+    "rule_ok": true
+   },
+   {
+    "q": "pause subscription I-BW452GLLEP1G for a while",
+    "vector_rank": 4,
+    "switchboard_rank": 2,
+    "rule_choice": "square.PauseSubscription",
+    "rule_ok": false
+   },
+   {
+    "q": "cancel subscription I-BW452GLLEP1G for good",
+    "vector_rank": 21,
+    "switchboard_rank": 5,
+    "rule_choice": "square.CancelSubscription",
+    "rule_ok": false
+   },
+   {
+    "q": "what has subscriber I-BW452GLLEP1G been charged so far?",
+    "vector_rank": null,
+    "switchboard_rank": 16,
+    "rule_choice": "stripe.GetChargesCharge",
+    "rule_ok": false
+   },
+   {
+    "q": "change the price of plan P-5ML4271244454362WXNWU5NQ",
+    "vector_rank": 1,
+    "switchboard_rank": 2,
+    "rule_choice": "stripe.PostPlansPlan",
+    "rule_ok": false
+   },
+   {
+    "q": "charge the outstanding balance on subscription I-BW452GLLEP1G now",
+    "vector_rank": 39,
+    "switchboard_rank": 14,
+    "rule_choice": "stripe.PostInvoicesCreatePreview",
+    "rule_ok": false
+   },
+   {
+    "q": "stop offering plan P-5ML4271244454362WXNWU5NQ to new customers",
+    "vector_rank": 9,
+    "switchboard_rank": 1,
+    "rule_choice": "stripe.DeletePlansPlan",
+    "rule_ok": false
+   },
+   {
+    "q": "resume the paused subscription I-BW452GLLEP1G",
+    "vector_rank": null,
+    "switchboard_rank": null,
+    "rule_choice": "square.ResumeSubscription",
+    "rule_ok": false
+   },
+   {
+    "q": "add a product called Yoga Mat to my catalog",
+    "vector_rank": 0,
+    "switchboard_rank": 2,
+    "rule_choice": "paypal.catalog.products.patch",
+    "rule_ok": false
+   },
+   {
+    "q": "show the products I sell",
+    "vector_rank": 2,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.catalog.products.get",
+    "rule_ok": true
+   },
+   {
+    "q": "rename product PROD-XXCD1234QWER65782",
+    "vector_rank": 0,
+    "switchboard_rank": 2,
+    "rule_choice": "stripe.DeleteProductsProductFeaturesId",
+    "rule_ok": false
+   },
+   {
+    "q": "let my server know whenever a payment completes",
+    "vector_rank": 10,
+    "switchboard_rank": 3,
+    "rule_choice": "square.CompletePayment",
+    "rule_ok": false
+   },
+   {
+    "q": "which webhooks have I registered?",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "paypal.notifications.webhooks-lookup.list",
+    "rule_ok": false
+   },
+   {
+    "q": "my server missed event WH-1G4934571K2913625, send it again",
+    "vector_rank": 2,
+    "switchboard_rank": 4,
+    "rule_choice": "plaid.betaWebhookEventsList",
+    "rule_ok": false
+   },
+   {
+    "q": "what kinds of events can I subscribe to?",
+    "vector_rank": 1,
+    "switchboard_rank": 1,
+    "rule_choice": "square.ListEventTypes",
+    "rule_ok": false
+   },
+   {
+    "q": "check this webhook message really came from PayPal",
+    "vector_rank": 0,
+    "switchboard_rank": 4,
+    "rule_choice": "plaid.webhookVerificationKeyGet",
+    "rule_ok": false
+   },
+   {
+    "q": "delete webhook 0EH40505U7160970P",
+    "vector_rank": 3,
+    "switchboard_rank": 1,
+    "rule_choice": "stripe.DeleteWebhookEndpointsWebhookEndpoint",
+    "rule_ok": false
+   },
+   {
+    "q": "fire a fake PAYMENT.CAPTURE.COMPLETED event at my endpoint to test it",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.notifications.simulate-event.post",
+    "rule_ok": true
+   },
+   {
+    "q": "upload tracking numbers for these five shipments",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.tracking.trackers.post",
+    "rule_ok": true
+   },
+   {
+    "q": "the courier changed, update the tracking info for shipment 8MC585209K746392H-443844607820",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.tracking.trackers.put",
+    "rule_ok": true
+   },
+   {
+    "q": "save this customer's card so they don't have to type it next time",
+    "vector_rank": null,
+    "switchboard_rank": null,
+    "rule_choice": "square.DeleteCustomerCard",
+    "rule_ok": false
+   },
+   {
+    "q": "show the saved payment methods for customer C-123",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.vault.customer.payment-tokens.get",
+    "rule_ok": true
+   },
+   {
+    "q": "remove saved card token 8kk8451t",
+    "vector_rank": 4,
+    "switchboard_rank": 1,
+    "rule_choice": "plaid.creditRelayRemove",
+    "rule_ok": false
+   },
+   {
+    "q": "onboard a new seller onto my marketplace",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.referrals.partner-referrals.create",
+    "rule_ok": true
+   },
+   {
+    "q": "create a checkout experience profile with my brand name and logo",
+    "vector_rank": 0,
+    "switchboard_rank": 0,
+    "rule_choice": "paypal.experience.web-profile.create",
+    "rule_ok": true
+   }
+  ]
+ },
+ "seconds": 90.4
+}

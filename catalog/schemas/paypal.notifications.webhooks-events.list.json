@@ -1,0 +1,104 @@
+{
+ "id": "paypal.notifications.webhooks-events.list",
+ "method": "GET",
+ "path": "/v1/notifications/webhooks-events",
+ "params": [
+  {
+   "name": "page_size",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The number of webhook event notifications to return in the response."
+  },
+  {
+   "name": "start_time",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the webhook event notifications in the response to those created on or after this date and time and on or before the `end_time` value. Both values are in Internet date and time format format. Example: `start_time=2013-03-06T11:00:00"
+  },
+  {
+   "name": "end_time",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the webhook event notifications in the response to those created on or after the `start_time` and on or before this date and time. Both values are in Internet date and time format format. Example: `end_time=2013-03-06T11:00:00Z`."
+  },
+  {
+   "name": "transaction_id",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the response to a single transaction, by ID."
+  },
+  {
+   "name": "event_type",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the response to a single event."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Event List",
+  "description": "A list of webhooks events.",
+  "properties": {
+   "events": {
+    "type": "array",
+    "description": "An array of webhooks events.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "count": {
+    "type": "integer",
+    "description": "The number of items in each range of results. Note that the response might have fewer items than the requested `page_size` value."
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__notifications__webhooks-events__list",
+   "description": "List event notifications Lists webhooks event notifications. Use query parameters to filter the response.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "page_size": {
+      "type": "integer",
+      "description": "The number of webhook event notifications to return in the response."
+     },
+     "start_time": {
+      "type": "string",
+      "description": "Filters the webhook event notifications in the response to those created on or after this date and time and on or before the `end_time` value. Both values are in Internet date and time format format. Example: `start_time=2013-03-06T11:00:00"
+     },
+     "end_time": {
+      "type": "string",
+      "description": "Filters the webhook event notifications in the response to those created on or after the `start_time` and on or before this date and time. Both values are in Internet date and time format format. Example: `end_time=2013-03-06T11:00:00Z`."
+     },
+     "transaction_id": {
+      "type": "string",
+      "description": "Filters the response to a single transaction, by ID."
+     },
+     "event_type": {
+      "type": "string",
+      "description": "Filters the response to a single event."
+     }
+    },
+    "required": []
+   }
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "id": "paypal.tracking.trackers-batch.post",
+ "method": "POST",
+ "path": "/v1/shipping/trackers-batch",
+ "params": [],
+ "body": {
+  "type": "object",
+  "title": "Tracker Collection",
+  "description": "The add tracking information for one or more transactions response details.",
+  "properties": {
+   "trackers": {
+    "type": "object",
+    "description": "(nested schema trimmed)"
+   },
+   "links": {
+    "type": "object",
+    "description": "(nested schema trimmed)"
+   }
+  }
+ },
+ "response": {
+  "type": "object",
+  "title": "Batch Tracker Collection",
+  "description": "The add tracking information for multiple PayPal transactions response details.",
+  "properties": {
+   "tracker_identifiers": {
+    "type": "array",
+    "description": "The batch header.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 1,
+    "maxItems": 100
+   },
+   "errors": {
+    "type": "array",
+    "description": "An array of error responses.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 1,
+    "maxItems": 100
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 1,
+    "maxItems": 1
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__tracking__trackers-batch__post",
+   "description": "Add tracking information for multiple PayPal transactions Deprecation notice: Adding tracking details for an order through /v1/shipping/trackers-batch is deprecated as its a legacy way of integration. Use the new Orders v2 API to share tracking details with PayPal. Adds tracking information, with or without tracking numbers, for multiple PayPal transactions. Accepts up to 20 tracking IDs. For more information, see Add tracking information with tracking numbers and Add tracking information without tracking numbers .",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "title": "Tracker Collection",
+      "description": "The add tracking information for one or more transactions response details.",
+      "properties": {
+       "trackers": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "links": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

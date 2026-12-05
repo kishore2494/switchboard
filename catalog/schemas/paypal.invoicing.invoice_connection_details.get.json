@@ -1,0 +1,58 @@
+{
+ "id": "paypal.invoicing.invoice_connection_details.get",
+ "method": "GET",
+ "path": "/v2/invoicing/accounting-sync/invoices/{id}/connections",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The invoice id of the account."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Invoice Connection Details",
+  "description": "Returns invoice connection status with timestamp per invoice.",
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The ID of the invoice. This property supports Unicode.",
+    "minLength": 1,
+    "maxLength": 64,
+    "pattern": "^[A-Za-z0-9\\-]+$"
+   },
+   "connection_status": {
+    "type": "array",
+    "description": "An array of connection-level details.",
+    "minItems": 1,
+    "maxItems": 1000,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__invoice_connection_details__get",
+   "description": "List Connection Status for an Invoice. Lists connections to accounting platforms per invoice.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The invoice id of the account."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   }
+  }
+ }
+}

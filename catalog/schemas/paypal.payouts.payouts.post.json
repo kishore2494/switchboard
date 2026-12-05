@@ -1,0 +1,211 @@
+{
+ "id": "paypal.payouts.payouts.post",
+ "method": "POST",
+ "path": "/v1/payments/payouts",
+ "params": [
+  {
+   "name": "PayPal-Request-Id",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "The server stores keys for 30 days."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "title": "Create Payout Request",
+  "description": "The create payout request.",
+  "properties": {
+   "sender_batch_header": {
+    "type": "object",
+    "title": "Sender Batch Header",
+    "description": "The sender-provided payout header for a payout request.",
+    "properties": {
+     "sender_batch_id": {
+      "type": "string",
+      "description": "A sender-specified ID number. Tracks the payout in an accounting system.<blockquote><strong>Note:</strong> <p>PayPal does not process duplicate payouts. If you specify a <code>sender_batch_id</code> that was used in the last 30 days, the API rejects the request with an error message that shows the duplicate <code>sender_batch_id</code> and includes a HATEOAS link to the original payout with the same <code>sender_batch_id</code>.</p><p>If you receive an HTTP <code>5<i>nn</i></code> status code, you can safely retry the request with the same <code>sender_batch_id</code>. The API completes a payment only once for a <code>sender_batch_id</code> that is used within 30 days.</p></blockquote>",
+      "minLength": 0,
+      "maxLength": 256,
+      "pattern": "^.*$"
+     },
+     "recipient_type": {
+      "type": "string",
+      "description": "The ID type that identifies the recipient of the payment. For example, <code>EMAIL</code>.",
+      "minLength": 0,
+      "maxLength": 13,
+      "pattern": "^.*$"
+     },
+     "email_subject": {
+      "type": "string",
+      "description": "The subject line for the email that PayPal sends when payment for a payout item completes. The subject line is the same for all recipients. Value is an alphanumeric string of up to 255 single-byte characters.",
+      "minLength": 0,
+      "maxLength": 255,
+      "pattern": "^.*$"
+     },
+     "email_message": {
+      "type": "string",
+      "description": "The email message that PayPal sends when the payout item completes. The message is the same for all recipients.",
+      "minLength": 0,
+      "maxLength": 1000,
+      "pattern": "^.*$"
+     },
+     "note": {
+      "type": "string",
+      "description": "The payouts and item-level notes are concatenated in the email. The maximum combined length of the notes is 1000 characters.",
+      "minLength": 0,
+      "maxLength": 1000,
+      "pattern": "^.*$"
+     }
+    }
+   },
+   "items": {
+    "type": "array",
+    "description": "An array of individual payout items.",
+    "maxItems": 15000,
+    "minItems": 1,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  },
+  "required": [
+   "sender_batch_header",
+   "items"
+  ]
+ },
+ "response": {
+  "type": "object",
+  "title": "Create Payout Response",
+  "description": "The create payout response.",
+  "properties": {
+   "batch_header": {
+    "type": "object",
+    "title": "Payout Header",
+    "description": "The payout header that is returned in response to a payout header request. Shows details for an entire payout request.",
+    "properties": {
+     "payout_batch_id": {
+      "type": "string",
+      "description": "The PayPal-generated ID for a payout.",
+      "minLength": 0,
+      "maxLength": 30,
+      "pattern": "^.*$"
+     },
+     "batch_status": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "time_created": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 0,
+      "maxLength": 100,
+      "description": "The date and time when processing for the payout began, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6)."
+     },
+     "sender_batch_header": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "batch_status",
+     "payout_batch_id",
+     "sender_batch_header"
+    ]
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/api/rest/responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 1,
+    "maxItems": 15000
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__payouts__payouts__post",
+   "description": "Create batch payout Creates a batch payout. In the JSON request body, pass a `sender_batch_header` and an `items` array. The `sender_batch_header` defines how to handle the payout. The `items` array defines the payout items. You can make payouts to one or more recipients. Notes: PayPal does not process duplicate payouts. If you specify a sender_batch_id that was used in the last 30 days, the API rejects the request with an error message that shows the duplicate sender_batch_id and includes a HATEOAS link to the original payout with the same sender_batch_id . If you receive an HTTP 5 nn status code, you can safely",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "PayPal-Request-Id": {
+      "type": "string",
+      "description": "The server stores keys for 30 days."
+     },
+     "body": {
+      "type": "object",
+      "title": "Create Payout Request",
+      "description": "The create payout request.",
+      "properties": {
+       "sender_batch_header": {
+        "type": "object",
+        "title": "Sender Batch Header",
+        "description": "The sender-provided payout header for a payout request.",
+        "properties": {
+         "sender_batch_id": {
+          "type": "string",
+          "description": "A sender-specified ID number. Tracks the payout in an accounting system.<blockquote><strong>Note:</strong> <p>PayPal does not process duplicate payouts. If you specify a <code>sender_batch_id</code> that was used in the last 30 days, the API rejects the request with an error message that shows the duplicate <code>sender_batch_id</code> and includes a HATEOAS link to the original payout with the same <code>sender_batch_id</code>.</p><p>If you receive an HTTP <code>5<i>nn</i></code> status code, you can safely retry the request with the same <code>sender_batch_id</code>. The API completes a payment only once for a <code>sender_batch_id</code> that is used within 30 days.</p></blockquote>",
+          "minLength": 0,
+          "maxLength": 256,
+          "pattern": "^.*$"
+         },
+         "recipient_type": {
+          "type": "string",
+          "description": "The ID type that identifies the recipient of the payment. For example, <code>EMAIL</code>.",
+          "minLength": 0,
+          "maxLength": 13,
+          "pattern": "^.*$"
+         },
+         "email_subject": {
+          "type": "string",
+          "description": "The subject line for the email that PayPal sends when payment for a payout item completes. The subject line is the same for all recipients. Value is an alphanumeric string of up to 255 single-byte characters.",
+          "minLength": 0,
+          "maxLength": 255,
+          "pattern": "^.*$"
+         },
+         "email_message": {
+          "type": "string",
+          "description": "The email message that PayPal sends when the payout item completes. The message is the same for all recipients.",
+          "minLength": 0,
+          "maxLength": 1000,
+          "pattern": "^.*$"
+         },
+         "note": {
+          "type": "string",
+          "description": "The payouts and item-level notes are concatenated in the email. The maximum combined length of the notes is 1000 characters.",
+          "minLength": 0,
+          "maxLength": 1000,
+          "pattern": "^.*$"
+         }
+        }
+       },
+       "items": {
+        "type": "array",
+        "description": "An array of individual payout items.",
+        "maxItems": 15000,
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        }
+       }
+      },
+      "required": [
+       "sender_batch_header",
+       "items"
+      ]
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

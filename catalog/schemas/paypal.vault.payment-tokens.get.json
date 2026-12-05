@@ -1,0 +1,100 @@
+{
+ "id": "paypal.vault.payment-tokens.get",
+ "method": "GET",
+ "path": "/v3/vault/payment-tokens/{id}",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "ID of the setup token."
+  }
+ ],
+ "body": null,
+ "response": {
+  "title": "Payment Token Response",
+  "description": "Full representation of a saved payment token.",
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The PayPal-generated ID for the vault token.",
+    "minLength": 1,
+    "maxLength": 36,
+    "pattern": "^[0-9a-zA-Z_-]+$"
+   },
+   "customer": {
+    "type": "object",
+    "title": "Customer Request",
+    "description": "This object defines a customer in your system. Use it to manage customer profiles, save payment methods and contact details.",
+    "properties": {
+     "id": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "merchant_customer_id": {
+      "type": "string",
+      "description": "Merchants and partners may already have a data-store where their customer information is persisted. Use merchant_customer_id to associate the PayPal-generated customer.id to your representation of a customer.",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[0-9a-zA-Z-_.^*$@#]+$"
+     }
+    }
+   },
+   "payment_source": {
+    "title": "Payment token response payment source",
+    "description": "The vaulted payment method details.",
+    "type": "object",
+    "properties": {
+     "card": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "paypal": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "venmo": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "apple_pay": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "links": {
+    "description": "An array of related [HATEOAS links](/api/rest/responses/#hateoas).",
+    "readOnly": true,
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 32,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__vault__payment-tokens__get",
+   "description": "Retrieve a payment token Returns a readable representation of vaulted payment source associated with the payment token id.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "ID of the setup token."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   }
+  }
+ }
+}

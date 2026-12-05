@@ -1,0 +1,576 @@
+{
+ "id": "paypal.disputes.disputes.get",
+ "method": "GET",
+ "path": "/v1/customer/disputes/{id}",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the dispute for which to provide the supporting information."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Dispute Details",
+  "description": "The dispute details.",
+  "properties": {
+   "dispute_id": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 255,
+    "pattern": "^[A-Za-z0-9-]+$",
+    "readOnly": true,
+    "description": "The ID of the dispute."
+   },
+   "create_time": {
+    "type": "string",
+    "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+    "format": "ppaas_date_time_v3",
+    "minLength": 20,
+    "maxLength": 64,
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+   },
+   "update_time": {
+    "type": "string",
+    "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+    "format": "ppaas_date_time_v3",
+    "minLength": 20,
+    "maxLength": 64,
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+   },
+   "disputed_transactions": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 1000,
+    "description": "An array of transactions for which disputes were created.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "reason": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 255,
+    "pattern": "^[0-9A-Z_]+$",
+    "title": "Dispute Reason",
+    "description": "The reason for the item-level dispute. For information about the required information for each dispute reason and associated evidence type, see <a href=\"/docs/integration/direct/customer-disputes/integration-guide/#dispute-reasons\">dispute reasons</a>.",
+    "x-enumDescriptions": [
+     {
+      "value": "MERCHANDISE_OR_SERVICE_NOT_RECEIVED",
+      "description": "The customer did not receive the merchandise or service."
+     },
+     {
+      "value": "MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED",
+      "description": "The customer reports that the merchandise or service is not as described."
+     },
+     {
+      "value": "UNAUTHORISED",
+      "description": "The customer did not authorize purchase of the merchandise or service."
+     },
+     {
+      "value": "CREDIT_NOT_PROCESSED",
+      "description": "The refund or credit was not processed for the customer."
+     },
+     {
+      "value": "DUPLICATE_TRANSACTION",
+      "description": "The transaction was a duplicate."
+     },
+     {
+      "value": "INCORRECT_AMOUNT",
+      "description": "The customer was charged an incorrect amount."
+     },
+     {
+      "value": "PAYMENT_BY_OTHER_MEANS",
+      "description": "The customer paid for the transaction through other means."
+     },
+     {
+      "value": "CANCELED_RECURRING_BILLING",
+      "description": "The customer was being charged for a subscription or a recurring transaction that was canceled."
+     },
+     {
+      "value": "PROBLEM_WITH_REMITTANCE",
+      "description": "A problem occurred with the remittance."
+     },
+     {
+      "value": "OTHER",
+      "description": "Other."
+     }
+    ],
+    "enum": [
+     "MERCHANDISE_OR_SERVICE_NOT_RECEIVED",
+     "MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED",
+     "UNAUTHORISED",
+     "CREDIT_NOT_PROCESSED",
+     "DUPLICATE_TRANSACTION",
+     "INCORRECT_AMOUNT",
+     "PAYMENT_BY_OTHER_MEANS",
+     "CANCELED_RECURRING_BILLING",
+     "PROBLEM_WITH_REMITTANCE",
+     "OTHER"
+    ]
+   },
+   "status": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 255,
+    "readOnly": true,
+    "pattern": "^[0-9A-Z_]+$",
+    "description": "The overall status of the dispute, constant for all the parties involved at anytime during the dispute lifecycle.",
+    "x-enumDescriptions": [
+     {
+      "value": "OPEN",
+      "description": "The dispute is open."
+     },
+     {
+      "value": "WAITING_FOR_BUYER_RESPONSE",
+      "description": "The dispute is waiting for a response from the customer."
+     },
+     {
+      "value": "WAITING_FOR_SELLER_RESPONSE",
+      "description": "The dispute is waiting for a response from the merchant."
+     },
+     {
+      "value": "UNDER_REVIEW",
+      "description": "The dispute is under review with PayPal."
+     },
+     {
+      "value": "RESOLVED",
+      "description": "The dispute is resolved."
+     },
+     {
+      "value": "OTHER",
+      "description": "The default status if the dispute does not have one of the other statuses."
+     }
+    ],
+    "enum": [
+     "OPEN",
+     "WAITING_FOR_BUYER_RESPONSE",
+     "WAITING_FOR_SELLER_RESPONSE",
+     "UNDER_REVIEW",
+     "RESOLVED",
+     "OTHER"
+    ]
+   },
+   "dispute_amount": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   },
+   "dispute_asset": {
+    "type": "object",
+    "title": "Cryptocurrency",
+    "description": "The details needed to represent a specific cryptocurrency balance, such as its symbol and quantity.",
+    "properties": {
+     "asset_symbol": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "quantity": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "quantity_in_subunits": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "decimals": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "asset_symbol",
+     "quantity"
+    ]
+   },
+   "fee_policy": {
+    "type": "object",
+    "title": "Fee Policy",
+    "description": "Policy that determines whether the fee needs to be charged, retained or returned while moving the money as part of dispute process.",
+    "properties": {}
+   },
+   "external_reason_code": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 2000,
+    "pattern": "^[A-Za-z0-9._-]+$",
+    "description": "The code that identifies the reason for the credit card chargeback. Each card issuer follows their own standards for defining reason type, code, and its format. For more details about the external reason code, see the card issue site. Available for only unbranded transactions."
+   },
+   "dispute_outcome": {
+    "type": "object",
+    "title": "Dispute Outcome",
+    "description": "The outcome of a dispute.",
+    "properties": {
+     "outcome_code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[0-9A-Z_]+$",
+      "description": "The outcome of a resolved dispute.",
+      "x-enumDescriptions": [
+       {
+        "value": "RESOLVED_BUYER_FAVOUR",
+        "description": "The dispute was resolved in the customer's favor."
+       },
+       {
+        "value": "RESOLVED_SELLER_FAVOUR",
+        "description": "The dispute was resolved in the merchant's favor."
+       },
+       {
+        "value": "RESOLVED_WITH_PAYOUT",
+        "description": "PayPal provided the merchant or customer with protection and the case is resolved."
+       },
+       {
+        "value": "CANCELED_BY_BUYER",
+        "description": "The customer canceled the dispute."
+       },
+       {
+        "value": "ACCEPTED",
+        "description": "DEPRECATED. PayPal accepted the dispute.",
+        "deprecated": true
+       },
+       {
+        "value": "DENIED",
+        "description": "DEPRECATED. PayPal denied the dispute.",
+        "deprecated": true
+       },
+       {
+        "value": "NONE",
+        "description": "A dispute was created for the same transaction ID, and the previous dispute was closed without any decision."
+       }
+      ],
+      "enum": [
+       "RESOLVED_BUYER_FAVOUR",
+       "RESOLVED_SELLER_FAVOUR",
+       "RESOLVED_WITH_PAYOUT",
+       "CANCELED_BY_BUYER",
+       "ACCEPTED",
+       "DENIED",
+       "NONE"
+      ]
+     },
+     "outcome_reason": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "amount_refunded": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "asset_refunded": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "adjudications": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 10,
+    "description": "The Teammate Adjudication details for the dispute.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "money_movements": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 50,
+    "description": "DEPRECATED The Money movement details for the dispute.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "deprecated": true
+   },
+   "fund_movements": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 50,
+    "description": "The movements of fund due to the dispute.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "dispute_life_cycle_stage": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 255,
+    "pattern": "^[0-9A-Z_]+$",
+    "readOnly": true,
+    "description": "The stage in the dispute lifecycle.",
+    "x-enumDescriptions": [
+     {
+      "value": "INQUIRY",
+      "description": "A customer and merchant interact in an attempt to resolve a dispute without escalation to PayPal. Occurs when the customer:<ul><li>Has not received goods or a service.</li><li>Reports that the received goods or service are not as described.</li><li>Needs more details, such as a copy of the transaction or a receipt.</li></ul>"
+     },
+     {
+      "value": "CHARGEBACK",
+      "description": "A customer or merchant escalates an inquiry to a claim, which authorizes PayPal to investigate the case and make a determination. Occurs only when the dispute channel is <code>INTERNAL</code>. This stage is a PayPal dispute lifecycle stage and not a credit card or debit card chargeback. All notes that the customer sends in this stage are visible to PayPal agents only. The customer must wait for PayPal\u2019s response before the customer can take further action. In this stage, PayPal shares dispute details with the merchant, who can complete one of these actions:<ul><li>Accept the claim.</li><li>Submit evidence to challenge the claim.</li><li>Make an offer to the customer to resolve the claim.</li></ul>"
+     },
+     {
+      "value": "PRE_ARBITRATION",
+      "description": "The first appeal stage for merchants. A merchant can appeal a chargeback if PayPal's decision is not in the merchant's favor. If the merchant does not appeal within the appeal period, PayPal considers the case resolved."
+     },
+     {
+      "value": "ARBITRATION",
+      "description": "The second appeal stage for merchants. A merchant can appeal a dispute for a second time if the first appeal was denied. If the merchant does not appeal within the appeal period, the case returns to a resolved status in pre-arbitration stage."
+     }
+    ],
+    "enum": [
+     "INQUIRY",
+     "CHARGEBACK",
+     "PRE_ARBITRATION",
+     "ARBITRATION"
+    ]
+   },
+   "dispute_channel": {
+    "readOnly": true,
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 255,
+    "pattern": "^[A-Z0-9_]+$",
+    "description": "The channel where the customer created the dispute.",
+    "x-enumDescriptions": [
+     {
+      "value": "INTERNAL",
+      "description": "The customer contacts PayPal to file a dispute with the merchant."
+     },
+     {
+      "value": "EXTERNAL",
+      "description": "The customer contacts their card issuer or bank to request a refund."
+     },
+     {
+      "value": "ALERT",
+      "description": "Pre-chargeback alert when customer contacts their card issuer to request a refund."
+     }
+    ],
+    "enum": [
+     "INTERNAL",
+     "EXTERNAL",
+     "ALERT"
+    ]
+   },
+   "messages": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 1000,
+    "description": "An array of customer- or merchant-posted messages for the dispute.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "extensions": {
+    "type": "object",
+    "title": "Extensions",
+    "description": "The extended properties for the dispute. Includes additional information for a dispute category, such as billing disputes, the original transaction ID, and the correct amount.",
+    "properties": {
+     "merchant_contacted": {
+      "type": "boolean",
+      "description": "Indicates that the merchant was contacted."
+     },
+     "merchant_contacted_outcome": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "merchant_contacted_time": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "merchant_contacted_mode": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "buyer_contacted_time": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "buyer_contacted_channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^.*$",
+      "description": "The channel through which the buyer contacted the partner to file a dispute. Partners that allow buyers to create dispute from multiple channels can use this field to help identify which channel was used for each individual dispute."
+     },
+     "billing_dispute_properties": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "merchandize_dispute_properties": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "reported_source": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "evidences": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 100,
+    "description": "An array of evidence documents.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "buyer_response_due_date": {
+    "type": "string",
+    "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+    "format": "ppaas_date_time_v3",
+    "minLength": 20,
+    "maxLength": 64,
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+   },
+   "seller_response_due_date": {
+    "type": "string",
+    "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+    "format": "ppaas_date_time_v3",
+    "minLength": 20,
+    "maxLength": 64,
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+   },
+   "offer": {
+    "type": "object",
+    "title": "Offer",
+    "description": "The merchant-proposed offer for a dispute.",
+    "properties": {
+     "buyer_requested_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "seller_offered_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "offer_type": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "history": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "refund_details": {
+    "type": "object",
+    "title": "Refund Details",
+    "description": "The refund details.",
+    "properties": {
+     "allowed_refund_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "communication_details": {
+    "type": "object",
+    "title": "Contact Details",
+    "description": "The contact details that a merchant provides to the customer to use to share their evidence documents.",
+    "properties": {
+     "email": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "^(.|\\r?\\n)*$",
+      "description": "The merchant provided notes that are visible to both the customer and PayPal."
+     },
+     "time_posted": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "supporting_info": {
+    "type": "array",
+    "readOnly": true,
+    "minItems": 1,
+    "maxItems": 100,
+    "description": "An array of all the supporting information that are associated to this dispute.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "allowed_response_options": {
+    "type": "object",
+    "title": "Allowed Response Options",
+    "description": "The allowed response options for the buyer/seller update actions.",
+    "properties": {
+     "acknowledge_return_item": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "accept_claim": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "make_offer": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "links": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 10,
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__disputes__disputes__get",
+   "description": "Show dispute details Shows details for a dispute, by ID. Note: The fields that appear in the response depend on the access. For example, if the merchant requests shows dispute details, the customer's email ID does not appear.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the dispute for which to provide the supporting information."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   }
+  }
+ }
+}

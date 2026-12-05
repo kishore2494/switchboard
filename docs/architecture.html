@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchboard: architecture draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2eee4; --paper-hi:#fbf9f3; --ink:#14213a; --ink-2:#465168; --ink-3:#7b8496;
+  --rule:#cdc5b3; --rule-2:rgba(20,33,58,.05);
+  --blue:#0d3a72; --blue-deep:#082a55; --line:#d9e8ff; --line-2:rgba(217,232,255,.5); --line-3:rgba(217,232,255,.16);
+  --red:#cf4327;
+  --llm:#ffc857; --code:#5fe0c4; --human:#ff9478; --store:#a9c3ee;
+  --display:"Barlow Condensed","Oswald","Arial Narrow",sans-serif;
+  --body:"Schibsted Grotesk","Avenir Next","Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--body);background-color:var(--paper);
+  background-image:linear-gradient(var(--rule-2) 1px,transparent 1px),linear-gradient(90deg,var(--rule-2) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+code{font:400 .86em var(--mono);background:rgba(20,33,58,.07);padding:.08em .34em;border-radius:3px;white-space:nowrap}
+b,strong{font-weight:700}
+
+/* frame */
+.wrap{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1380px;margin:0 auto}
+nav.index{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:30px 18px 30px 26px;border-right:1px solid var(--rule)}
+nav .ttl{font:500 11px var(--mono);letter-spacing:.14em;color:var(--ink-3);margin:0 0 14px}
+nav ol{list-style:none;margin:0;padding:0}
+nav a{display:grid;grid-template-columns:42px 1fr;gap:4px;padding:5px 8px;margin-left:-8px;text-decoration:none;font-size:13.5px;line-height:1.3;color:var(--ink-2);border-left:2px solid transparent}
+nav a span{font:400 11px var(--mono);color:var(--ink-3);padding-top:2px}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-left-color:var(--red);background:rgba(207,67,39,.07)}
+nav a.on span{color:var(--red)}
+main{padding:46px 54px 120px;max-width:1110px}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:end;padding-bottom:34px;border-bottom:3px double var(--ink)}
+.kicker{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+h1{font:700 clamp(64px,10vw,132px)/.84 var(--display);letter-spacing:-.01em;text-transform:uppercase;margin:0}
+.sub{font:500 clamp(22px,2.6vw,30px)/1.15 var(--display);margin:16px 0 14px;letter-spacing:.01em}
+.lede{max-width:62ch;color:var(--ink-2);margin:0}
+.tb{border:1.5px solid var(--ink);font:400 12px var(--mono);background:var(--paper-hi)}
+.tb div{display:grid;grid-template-columns:98px 1fr;border-bottom:1px solid var(--ink)}
+.tb div:last-child{border-bottom:0}
+.tb dt,.tb dd{margin:0;padding:6px 9px}
+.tb dt{color:var(--ink-3);letter-spacing:.1em;white-space:nowrap;border-right:1px solid var(--ink)}
+.tb dd b{color:var(--red);font-weight:500}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 0;border:1.5px solid var(--ink);background:var(--paper-hi)}
+.glance div{padding:14px 16px;border-right:1px solid var(--ink)}
+.glance div:last-child{border-right:0}
+.glance b{display:block;font:700 46px/1 var(--display)}
+.glance span{font-size:13.5px;color:var(--ink-2);line-height:1.35;display:block;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:20px 0 0;font-size:13.5px;color:var(--ink-2)}
+.k{display:inline-block;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px 3px;border-radius:2px;color:#111a2c;vertical-align:1px;white-space:nowrap}
+.k.llm{background:var(--llm)} .k.code{background:var(--code)} .k.human{background:var(--human)} .k.store{background:var(--store)}
+.k.mix{background:linear-gradient(100deg,var(--code) 0 50%,var(--llm) 50% 100%)}
+
+/* sheets */
+section{padding-top:62px}
+.sh{display:grid;grid-template-columns:64px 1fr;column-gap:14px;align-items:baseline;margin-bottom:18px}
+.sn{font:500 12px var(--mono);letter-spacing:.1em;color:var(--red);border:1px solid var(--red);padding:3px 0 2px;text-align:center;align-self:start;margin-top:10px}
+h2{font:700 46px/1 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:0}
+.q{grid-column:2;margin:6px 0 0;color:var(--ink-2);font-size:17px;max-width:68ch}
+h3{font:600 24px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin:30px 0 8px}
+p{margin:0 0 12px;max-width:74ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:74ch}
+li{margin-bottom:5px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1.5px solid var(--ink);background:var(--paper-hi);padding:14px 16px}
+.card h4{font:600 21px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px}
+.card p{font-size:14.5px;line-height:1.5;margin:0;color:var(--ink-2)}
+.card .no{font:500 11px var(--mono);color:var(--red);letter-spacing:.1em;display:block;margin-bottom:6px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);background:var(--paper-hi);margin:6px 0 14px}
+.tiles div{padding:14px 16px;border-right:1px solid var(--ink)}
+.tiles div:last-child{border-right:0}
+.tiles b{font:700 54px/1 var(--display);display:block}
+.tiles span{display:block;font-size:13.5px;line-height:1.35;color:var(--ink-2);margin-top:4px}
+.note{font-size:13.5px;color:var(--ink-3);max-width:78ch}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45;background:var(--paper-hi);border:1.5px solid var(--ink);margin:8px 0 14px}
+.t th{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--ink-3);padding:9px 12px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.t td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.t tr:last-child td{border-bottom:0}
+.t td:first-child{font-weight:700}
+.t .no{color:var(--ink-3);font-weight:400}
+.t.soft td:first-child{font-weight:500}
+.scroll{overflow-x:auto}
+pre{font:400 12.5px/1.55 var(--mono);background:var(--ink);color:#e8eefc;padding:16px 18px;margin:8px 0 14px;overflow-x:auto;border-radius:2px}
+pre .c{color:#8fa3c7} pre .s{color:var(--llm)} pre .n{color:var(--code)}
+
+/* redline */
+.redline{border:1.5px dashed var(--red);border-left-width:5px;border-left-style:solid;background:rgba(207,67,39,.06);padding:12px 16px;margin:16px 0;max-width:80ch}
+.redline .rl{font:500 11px var(--mono);letter-spacing:.12em;color:var(--red);display:block;margin-bottom:4px}
+.redline p{margin:0;font-size:15px}
+.redline p+p{margin-top:6px}
+
+/* plates */
+.plate{margin:18px 0 20px;background:var(--blue);background-image:radial-gradient(var(--line-3) 1px,transparent 1.2px);background-size:18px 18px;color:var(--line);padding:26px 26px 0;position:relative;box-shadow:0 14px 34px -18px rgba(8,42,85,.7)}
+.plate::before{content:"";position:absolute;inset:9px;border:1px solid var(--line-2);pointer-events:none}
+.plate figcaption{display:flex;justify-content:space-between;gap:12px;font:400 10.5px var(--mono);letter-spacing:.14em;color:var(--line-2);border-top:1px solid var(--line-2);margin:22px -8px 0;padding:9px 10px 12px;text-transform:uppercase}
+.plate code{background:rgba(217,232,255,.14);color:#fff}
+.bx{border:1.5px solid var(--line);background:rgba(8,42,85,.72);padding:10px 12px;border-radius:2px;min-width:0}
+.bx h5{font:600 18px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;margin:6px 0 3px;color:#fff}
+.bx p{font-size:12.5px;line-height:1.4;margin:0;color:var(--line);max-width:none}
+.bx.dash{border-style:dashed}
+.band{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--line-2);margin:0 0 7px}
+.arr{font:400 11px var(--mono);letter-spacing:.08em;color:var(--line-2);text-align:center;padding:7px 0}
+.arr::before{content:"▼  "} .arr::after{content:"  ▼"}
+.ov{display:grid;grid-template-columns:164px minmax(0,1fr) 176px;gap:16px}
+.ov-side{display:flex;flex-direction:column;gap:9px}
+.ov-side .bx{padding:9px 10px}
+.row{display:grid;gap:9px}
+.r3{grid-template-columns:repeat(3,1fr)} .r4{grid-template-columns:repeat(4,1fr)}
+.agents{border:1.5px solid var(--line);padding:12px;background:rgba(8,42,85,.4)}
+.ag{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;align-items:stretch}
+.ag .mid{grid-row:1 / span 2;grid-column:2;display:flex;flex-direction:column;justify-content:center;border-width:2.5px;text-align:center}
+.ag .mid h5{font-size:24px}
+.guard{border:2.5px solid var(--code);background:rgba(95,224,196,.1);padding:9px 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.guard h5{font:600 19px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;margin:0 6px 0 0;color:#fff}
+.guard span.s{font:400 11.5px var(--mono);color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font:400 11.5px var(--mono);border:1px solid var(--line-2);padding:4px 8px;color:var(--line)}
+.compiler{grid-column:1 / -1;border:1.5px dashed var(--line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font:400 12px var(--mono)}
+.compiler b{font:600 18px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-right:6px}
+.down{font:400 11px var(--mono);color:var(--line-2);text-align:center}
+
+/* lanes */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{font:500 12px var(--mono);letter-spacing:.04em;color:var(--line);background:transparent;border:1px solid var(--line-2);padding:8px 12px;cursor:pointer;text-align:left}
+.tabs button[aria-selected="true"]{background:var(--line);color:var(--blue-deep);border-color:var(--line)}
+.tabs button:focus-visible{outline:2px solid var(--llm);outline-offset:2px}
+.lanes{--lw:70px;position:relative;display:none}
+.lanes.on{display:block}
+.lanes .rails{position:absolute;top:30px;bottom:6px;left:0;width:calc(var(--lw)*6);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--lw)/2 - .5px),var(--line-3) calc(var(--lw)/2 - .5px),var(--line-3) calc(var(--lw)/2 + .5px),transparent calc(var(--lw)/2 + .5px),transparent var(--lw))}
+.lh,.step{display:grid;grid-template-columns:repeat(6,var(--lw)) minmax(0,1fr);position:relative}
+.lh span{font:500 10.5px var(--mono);letter-spacing:.1em;text-align:center;color:#fff;padding-bottom:12px}
+.step{align-items:start}
+.dot{grid-row:1;justify-self:center;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:500 11px var(--mono);color:#111a2c;position:relative;z-index:1}
+.dot.llm{background:var(--llm)} .dot.code{background:var(--code)} .dot.human{background:var(--human)} .dot.api{background:var(--store)}
+.dot.mix{background:linear-gradient(100deg,var(--code) 0 50%,var(--llm) 50% 100%)}
+.wire{grid-row:1;border-top:1px dashed var(--line-2);margin-top:13px;margin-left:calc(var(--lw)/-2 + 13px)}
+.tx{grid-row:1;grid-column:7;padding:2px 0 15px 14px;font-size:14px;line-height:1.5;color:var(--line)}
+.tx i{color:var(--line-2);font-style:normal}
+
+/* funnel */
+.fn{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 16px;align-items:center}
+.fn .lab{font:600 18px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:#fff}
+.fn .lab small{display:block;margin-top:5px}
+.fn .barrow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.fn .bar{height:30px;border:1.5px solid var(--line);background:rgba(217,232,255,.14);display:flex;align-items:center;padding:0 9px;font:500 13px var(--mono);color:#fff;white-space:nowrap}
+.fn .ex{font-size:12.5px;line-height:1.4;color:var(--line)}
+
+/* topology */
+.topo{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;gap:12px;align-items:center}
+.topo .ar{font:400 11px var(--mono);color:var(--line-2);text-align:center;line-height:1.5}
+.stack{display:grid;gap:8px}
+.loop{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:8px 0 14px;border:1.5px solid var(--ink);background:var(--paper-hi)}
+.loop div{padding:12px 14px;border-right:1px solid var(--ink);position:relative}
+.loop div:last-child{border-right:0}
+.loop b{font:600 20px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px}
+.loop span{font-size:13px;line-height:1.35;color:var(--ink-2);display:block}
+.loop i{font:500 11px var(--mono);color:var(--red);font-style:normal}
+.tier{font:500 12px var(--mono);padding:2px 6px;border:1px solid var(--ink);white-space:nowrap}
+.src{font-size:14px}
+.src li{margin-bottom:7px}
+footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:400 12px var(--mono);color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cover>*,.glance,.legend{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.cover>*:nth-child(2){animation-delay:.12s} .glance{animation-delay:.22s} .legend{animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+@media (max-width:1020px){
+  .wrap{grid-template-columns:1fr} nav.index{display:none} main{padding:28px 20px 80px}
+  .cover{grid-template-columns:1fr} .ov{grid-template-columns:1fr} .ov-side{flex-direction:row;flex-wrap:wrap} .ov-side .bx{flex:1 1 150px}
+  .cols,.cols3{grid-template-columns:1fr} .tiles,.glance{grid-template-columns:1fr 1fr} .tiles div,.glance div{border-bottom:1px solid var(--ink)}
+  .loop{grid-template-columns:1fr 1fr} .topo{grid-template-columns:1fr} .lanes{--lw:38px} .lh span{font-size:8px;letter-spacing:0}
+  .fn{grid-template-columns:1fr} .r4{grid-template-columns:1fr 1fr} .ag{grid-template-columns:1fr} .ag .mid{grid-row:auto;grid-column:auto}
+  h2{font-size:36px} .sh{grid-template-columns:54px 1fr}
+}
+@media print{
+  body{background:#fff} nav.index{display:none} .wrap{display:block} main{padding:0;max-width:none}
+  .plate{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;box-shadow:none}
+  .lanes{display:block!important;margin-bottom:26px} .tabs{display:none} section{break-inside:avoid-page}
+  .k,.dot,pre,.redline{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="index" aria-label="Sheet index">
+  <p class="ttl">SHEET INDEX</p>
+  <ol>
+    <li><a href="#s00"><span>A-00</span>Cover</a></li>
+    <li><a href="#s01"><span>A-01</span>The problem, measured</a></li>
+    <li><a href="#s02"><span>A-02</span>Six rules</a></li>
+    <li><a href="#s03"><span>A-03</span>System overview</a></li>
+    <li><a href="#s04"><span>A-04</span>The agents</a></li>
+    <li><a href="#s05"><span>A-05</span>One request, end to end</a></li>
+    <li><a href="#s06"><span>A-06</span>Tool Finder</a></li>
+    <li><a href="#s07"><span>A-07</span>Catalog and compiler</a></li>
+    <li><a href="#s08"><span>A-08</span>Executor and Guard</a></li>
+    <li><a href="#s09"><span>A-09</span>Knowledge Agent</a></li>
+    <li><a href="#s10"><span>A-10</span>System Search</a></li>
+    <li><a href="#s11"><span>A-11</span>State and context</a></li>
+    <li><a href="#s12"><span>A-12</span>Error handling</a></li>
+    <li><a href="#s13"><span>A-13</span>Borrowed from Claude Code</a></li>
+    <li><a href="#s14"><span>A-14</span>MCP and harnesses</a></li>
+    <li><a href="#s15"><span>A-15</span>Learning loop</a></li>
+    <li><a href="#s16"><span>A-16</span>Scale path</a></li>
+    <li><a href="#s17"><span>A-17</span>Why this, not that</a></li>
+    <li><a href="#s18"><span>A-18</span>Proof plan</a></li>
+    <li><a href="#s19"><span>A-19</span>Build plan</a></li>
+    <li><a href="#s20"><span>A-20</span>Redlines: your calls</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============ COVER ============ -->
+<div id="s00">
+  <div class="cover">
+    <div>
+      <p class="kicker">Datazoic · AI Engineer task · architecture draft</p>
+      <h1>Switch&shy;board</h1>
+      <p class="sub">A chat agent that works the same with 50 tools or 5,000.</p>
+      <p class="lede">The agent never holds the tool list. It has six fixed abilities, and every API lives in a catalog it searches. Each specialist agent sees only what its job needs. Anything that has to be right every time (permissions, money, IDs, dates, sums) is decided by code, not by a prompt.</p>
+    </div>
+    <dl class="tb">
+      <div><dt>PROJECT</dt><dd>Scalable agentic system</dd></div>
+      <div><dt>DRAWN BY</dt><dd>Kishore Kumar A</dd></div>
+      <div><dt>DATE</dt><dd>5 Dec 2026</dd></div>
+      <div><dt>REV</dt><dd>0.1</dd></div>
+      <div><dt>STATUS</dt><dd><b>Draft for your review</b></dd></div>
+      <div><dt>NAME</dt><dd>Working title (redline 1)</dd></div>
+    </dl>
+  </div>
+  <div class="glance">
+    <div><b>6</b><span>fixed abilities, whatever the size of the catalog</span></div>
+    <div><b>4</b><span>model-driven agents, split by job, never by service</span></div>
+    <div><b>5</b><span>risk tiers, enforced by code before every call</span></div>
+    <div><b>0</b><span>tool schemas in the main agent's prompt</span></div>
+  </div>
+  <div class="legend">
+    <span><span class="k llm">LLM</span> a model decides</span>
+    <span><span class="k code">Code</span> fixed logic, same answer every time</span>
+    <span><span class="k human">Human</span> the user decides</span>
+    <span><span class="k store">Store</span> data at rest or an outside API</span>
+    <span style="color:var(--red)">▍Red boxes are decisions I need from you.</span>
+  </div>
+</div>
+
+<!-- ============ 01 ============ -->
+<section id="s01">
+  <div class="sh"><span class="sn">A-01</span><h2>The problem, measured</h2>
+  <p class="q">The task says accuracy drops as tools are added. I measured PayPal's real API to see how big the load is.</p></div>
+  <div class="tiles">
+    <div><b>115</b><span>operations in PayPal's public REST specs, across 13 API families</span></div>
+    <div><b>~136k</b><span>tokens to describe all of them to a model as tool definitions</span></div>
+    <div><b>~1,180</b><span>tokens per tool on average; the largest run to several thousand</span></div>
+    <div><b>67%</b><span>of them (77 of 115) create, change or delete something</span></div>
+  </div>
+  <p>At the same average, 500 tools is about 590,000 tokens and 2,000 tools is about 2.4 million, which is more than a 1M-token context window holds. So "put every tool in the prompt" does not just get less accurate. Past a point it cannot run at all.</p>
+  <p class="note">How measured: each operation's name, description, parameters and request body with references resolved, characters ÷ 4, from PayPal's public OpenAPI repository on 5 Dec 2026. The task's Postman collection is another view of the same REST APIs; the compiler reads both formats and the count will be re-run on the collection during the build.</p>
+  <div class="cols3" style="margin-top:14px">
+    <div class="card"><span class="no">FAILURE 1</span><h4>Wrong tool</h4><p>Lookalikes sit side by side: <code>invoices.list</code>, <code>invoices.search-invoices</code> and <code>invoices.get</code> all "find invoices". Add Stripe and there are two of everything.</p></div>
+    <div class="card"><span class="no">FAILURE 2</span><h4>Invented inputs</h4><p>Schemas are long and nested. When an ID is missing, a model under load fills the gap with something that looks right.</p></div>
+    <div class="card"><span class="no">FAILURE 3</span><h4>Unfinished task</h4><p>Most real requests need a chain: find the thing, then act on it. Each extra step multiplies the chance of a slip.</p></div>
+  </div>
+  <h3>What others have already shown</h3>
+  <ul>
+    <li><b>Anthropic, Nov 2025.</b> Searching for tools on demand, not loading them all, cut tool-definition tokens by 85% and raised accuracy on their MCP evaluation from 49% to 74% (Opus 4) and from 79.5% to 88.1% (Opus 4.5).</li>
+    <li><b>RAG-MCP paper, 2025.</b> Retrieving tools before choosing lifted tool-selection accuracy from 13.62% to 43.13% and cut prompt tokens by more than half.</li>
+    <li><b>Anthropic, "Code execution with MCP".</b> Loading definitions only when needed took one workflow from 150,000 tokens to 2,000.</li>
+  </ul>
+  <p>These prove the direction: search first, load late. They stop short of the three things a payments agent needs most: correct inputs, safe multi-step chains, and control over anything that moves money. That is where this design goes further.</p>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s02">
+  <div class="sh"><span class="sn">A-02</span><h2>Six rules</h2>
+  <p class="q">Every decision on the later sheets follows from one of these.</p></div>
+  <div class="cols3">
+    <div class="card"><span class="no">RULE 1</span><h4>Tools are data, not prompt</h4><p>APIs live in a searchable catalog. The model's view stays the same size when the catalog grows 100×.</p></div>
+    <div class="card"><span class="no">RULE 2</span><h4>Narrow agents, narrow context</h4><p>Agents are split by job: find, run, look up. Four agents whether there are 5 services or 500.</p></div>
+    <div class="card"><span class="no">RULE 3</span><h4>Models propose, code decides</h4><p>Permissions, money, IDs, dates and arithmetic are handled by code. A prompt is a request; code is a guarantee.</p></div>
+    <div class="card"><span class="no">RULE 4</span><h4>Load late, drop early</h4><p>A schema, a skill note or a result enters a context only at the step that needs it, and leaves when the step ends.</p></div>
+    <div class="card"><span class="no">RULE 5</span><h4>Nothing claimed, everything measured</h4><p>The test harness is part of the architecture. Each component has its own number to watch.</p></div>
+    <div class="card"><span class="no">RULE 6</span><h4>It learns from its own runs</h4><p>Traces become examples, saved workflows, better prompts and, later, a fine-tuned router.</p></div>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s03">
+  <div class="sh"><span class="sn">A-03</span><h2>System overview</h2>
+  <p class="q">Where everything sits and what talks to what. Read top to bottom: a request comes in at the top and reaches PayPal at the bottom.</p></div>
+
+  <figure class="plate">
+    <div class="ov">
+      <div class="ov-side">
+        <p class="band">State &amp; knowledge</p>
+        <div class="bx dash"><span class="k store">Store</span><h5>Thread state</h5><p>Checkpoint after every step. Pause, resume, replay.</p></div>
+        <div class="bx dash"><span class="k store">Store</span><h5>Long-term memory</h5><p>User defaults, aliases, learned examples.</p></div>
+        <div class="bx dash"><span class="k store">Store</span><h5>Knowledge indexes</h5><p>Keyword · vector · document tree.</p></div>
+        <div class="bx dash"><span class="k store">Store</span><h5>Run ledger</h5><p>Every call, approval and error. Append-only.</p></div>
+      </div>
+
+      <div>
+        <p class="band">Clients</p>
+        <div class="row r3">
+          <div class="bx"><span class="k human">Human</span><h5>Chat UI</h5><p>Streamlit. Shows approval cards.</p></div>
+          <div class="bx"><span class="k store">Client</span><h5>Any MCP harness</h5><p>Claude Code, Cursor, OpenClaw…</p></div>
+          <div class="bx"><span class="k code">Code</span><h5>Test harness</h5><p>Replays hundreds of requests.</p></div>
+        </div>
+        <div class="arr">chat · MCP</div>
+
+        <div class="agents">
+          <p class="band">Agent layer · LangGraph · one process</p>
+          <div class="ag">
+            <div class="bx"><span class="k mix">Code + LLM</span><h5>Tool Finder</h5><p>Goal in, short tool plan out. Sees cards only.</p></div>
+            <div class="bx mid"><div><span class="k llm">LLM</span></div><h5>Orchestrator</h5><p>The only agent that talks to the user. Plans, reviews, decides the next step. Six abilities, no tool schemas.</p></div>
+            <div class="bx"><span class="k llm">LLM</span><h5>Executor</h5><p>Runs one step. Bound to 5 tools at most.</p></div>
+            <div class="bx"><span class="k llm">LLM</span><h5>Knowledge Agent</h5><p>Agentic RAG over docs. Answers with citations.</p></div>
+            <div class="bx"><span class="k code">Code</span><h5>System Search</h5><p>"What can you do?" "What happened to my request?"</p></div>
+          </div>
+        </div>
+        <div class="arr">every call, no exceptions</div>
+
+        <div class="guard"><span class="k code">Code only</span><h5>Guard</h5>
+          <span class="s">schema</span><span class="s">·</span><span class="s">where each value came from</span><span class="s">·</span><span class="s">permissions</span><span class="s">·</span><span class="s">risk tier</span><span class="s">·</span><span class="s">limits</span><span class="s">·</span><span class="s">idempotency key</span><span class="s">·</span><span class="s">audit</span></div>
+        <div class="arr">approved calls only</div>
+
+        <p class="band">Tool gateway</p>
+        <div class="row r4">
+          <div class="bx"><span class="k store">Store</span><h5>Catalog</h5><p>Tool cards, workflows, skills, dependency map.</p></div>
+          <div class="bx"><span class="k code">Code</span><h5>Caller</h5><p>Auth, paging, retries, circuit breaker.</p></div>
+          <div class="bx"><span class="k store">Store</span><h5>Result workspace</h5><p>Results as SQL tables. Numbers are computed, never guessed.</p></div>
+          <div class="bx"><span class="k code">Code</span><h5>Secrets</h5><p>Tokens stay here. No model ever sees one.</p></div>
+        </div>
+        <div class="arr">HTTPS + OAuth · MCP</div>
+
+        <p class="band">Sources</p>
+        <div class="chips"><span>PayPal · 115 ops</span><span>Stripe</span><span>Market data</span><span>any OpenAPI spec</span><span>any Postman collection</span><span>any MCP server</span></div>
+      </div>
+
+      <div class="ov-side">
+        <p class="band">Observe &amp; learn</p>
+        <div class="bx"><span class="k code">Code</span><h5>LangSmith traces</h5><p>Every node, token, cost and delay.</p></div>
+        <div class="down">▼</div>
+        <div class="bx"><span class="k code">Code</span><h5>Test harness</h5><p>Scores each run. Gate for every change.</p></div>
+        <div class="down">▼</div>
+        <div class="bx"><span class="k mix">Code + LLM</span><h5>Learner</h5><p>Examples, workflows, tuned prompts, router model.</p></div>
+        <div class="down">▼ back into catalog &amp; prompts</div>
+      </div>
+
+      <div class="compiler"><b>Offline compiler</b><span class="k mix">Code + LLM</span> Postman · OpenAPI · MCP tool lists &nbsp;→&nbsp; tool cards · dependency map · risk tiers &nbsp;→&nbsp; reviewed as files &nbsp;→&nbsp; catalog</div>
+    </div>
+    <figcaption><span>Plate 01</span><span>System overview</span><span>Not to scale</span></figcaption>
+  </figure>
+
+  <p><b>The six abilities of the Orchestrator.</b> This list never grows: <code>find</code> (ask the Tool Finder), <code>execute</code> (hand a step to the Executor), <code>query_results</code> (SQL over what came back), <code>ask_user</code>, <code>search_docs</code> (Knowledge Agent) and <code>search_system</code>. The two tools the task requires, RAG and system search, are two of the six, not add-ons.</p>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s04">
+  <div class="sh"><span class="sn">A-04</span><h2>The agents</h2>
+  <p class="q">Your split, written down precisely: who does what, what each one sees, and what each one is never shown.</p></div>
+  <p>This is the structure you described: one main agent that talks and reasons, and specialists that each do one job in their own small context. I kept it and made two things explicit: which parts are a model and which are plain code, and the exact boundary of what each part can see.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Agent</th><th>Job</th><th>Sees</th><th>Never sees</th><th>Runs on</th></tr>
+    <tr><td>Orchestrator</td><td>Talks to the user. Sets the goal, reviews the Finder's plan, picks the next step, writes the answer.</td><td>Summary of the conversation, the last few turns, the plan, short result summaries.</td><td>Tool schemas, raw API payloads, credentials.</td><td><span class="k llm">LLM</span> strongest model</td></tr>
+    <tr><td>Tool Finder</td><td>Turns "goal + reasoning" into a short, ordered plan of tools and a list of what is still missing.</td><td>The goal, and about 30 compact tool cards from the index.</td><td>The conversation and full schemas. It cannot run anything.</td><td><span class="k mix">Code + LLM</span> search, then a small model</td></tr>
+    <tr><td>Executor</td><td>Runs one step: fills inputs, makes the call, follows pages, handles errors.</td><td>One step, the full schema of the 1–5 tools it is bound to, the matching skill note, one or two examples.</td><td>Every other tool. They are not bound, so it cannot call them even if it wanted to.</td><td><span class="k llm">LLM</span> mid model</td></tr>
+    <tr><td>Knowledge Agent</td><td>Answers from documents and says where the answer came from.</td><td>The question and the passages it retrieved.</td><td>Tools and account data.</td><td><span class="k llm">LLM</span> small model + three retrievers</td></tr>
+    <tr><td>System Search</td><td>Answers questions about the system itself.</td><td>The catalog and the run ledger, through fixed queries.</td><td class="no">n/a</td><td><span class="k code">Code</span> a small model only words the reply</td></tr>
+    <tr><td>Guard</td><td>Allows, pauses or blocks every call.</td><td>The exact call and where each value came from.</td><td class="no">n/a</td><td><span class="k code">Code only</span> no model</td></tr>
+    <tr><td>Learner</td><td>Turns finished runs into improvements.</td><td>Traces and test scores.</td><td>Live traffic.</td><td><span class="k mix">Code + LLM</span> offline batch</td></tr>
+  </table></div>
+  <div class="cols">
+    <div>
+      <h3>Why split by job, not by service</h3>
+      <ul>
+        <li><b>The count stays fixed.</b> One agent per service means 500 services need 500 agents, each with a prompt to maintain and test. Job-based agents stay at four.</li>
+        <li><b>The routing problem doesn't move.</b> With per-service agents, "which tool?" becomes "which agent?", the same choice one level up.</li>
+        <li><b>Cross-service tasks stay simple.</b> "Refund the PayPal payment and email the customer" is one plan here. With per-service agents it is a negotiation between two.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What the split costs</h3>
+      <ul>
+        <li><b>Extra hops.</b> The full path adds two small-model calls per request (Finder's choice, plan review). Small, cheap models keep that to a fraction of a second each.</li>
+        <li><b>Fast path.</b> A cached plan, or one read-only tool found with high confidence, skips the plan review.</li>
+        <li><b>More parts to debug.</b> That is why every hand-off is traced and has a typed contract.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s05">
+  <div class="sh"><span class="sn">A-05</span><h2>One request, end to end</h2>
+  <p class="q">The three example requests from the task, walked through step by step. Each dot sits in the lane of whoever acts.</p></div>
+
+  <figure class="plate">
+    <div class="tabs" role="tablist" aria-label="Example requests">
+      <button role="tab" aria-selected="true" data-s="a">A · "Send an invoice for $50 to"</button>
+      <button role="tab" aria-selected="false" data-s="b">B · "Total sales volume last month?"</button>
+      <button role="tab" aria-selected="false" data-s="c">C · "Dispute open from user_123?"</button>
+    </div>
+    <div id="lanes"></div>
+    <figcaption><span>Plate 02</span><span>Request lifecycle</span><span>Operation names from PayPal's spec</span></figcaption>
+  </figure>
+
+  <div class="cols3">
+    <div class="card"><span class="no">NOTICE 1</span><h4>IDs travel by reference</h4><p>The send step gets <code>ref(r1)</code>, not a retyped ID. Code resolves it. A model cannot mistype what it never types.</p></div>
+    <div class="card"><span class="no">NOTICE 2</span><h4>Code does dates and sums</h4><p>"Last month" becomes dates in code. The total comes from a SQL engine. In finance a number has to be computed.</p></div>
+    <div class="card"><span class="no">NOTICE 3</span><h4>The cut-off example</h4><p>The task's first example ends at "to". Example A treats that as a real case: the agent asks, it does not guess.</p></div>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s06">
+  <div class="sh"><span class="sn">A-06</span><h2>Tool Finder</h2>
+  <p class="q">Your question: is finding tools programmatic, or an agent? Both, in that order. Search narrows the field; a small model makes the choice.</p></div>
+  <p>Search is fast and cheap and cannot make things up, but it cannot judge. A model can judge, but only over a short list. So code cuts thousands of tools to a few dozen, and the model picks from those.</p>
+
+  <figure class="plate">
+    <div class="fn">
+      <div class="lab">0 · Scope<small><span class="k code">Code</span></small></div>
+      <div class="barrow"><div class="bar" style="width:100%">5,000 → 1,200</div><div class="ex">Drop what this user may not use or has switched off. The model never sees a tool it isn't allowed to call.</div></div>
+      <div class="lab">1 · Recall<small><span class="k code">Code</span></small></div>
+      <div class="barrow"><div class="bar" style="width:52%">1,200 → 30</div><div class="ex">Three searches at once, results merged: exact words, meaning, and the "wished-for tool" (below).</div></div>
+      <div class="lab">2 · Expand<small><span class="k code">Code</span></small></div>
+      <div class="barrow"><div class="bar" style="width:30%">30 → 36</div><div class="ex">Add the tools that produce the IDs the shortlisted ones need, using the dependency map.</div></div>
+      <div class="lab">3 · Choose<small><span class="k llm">Small LLM</span></small></div>
+      <div class="barrow"><div class="bar" style="width:18%">36 → 1–5</div><div class="ex">Reads 36 compact cards (about 60 tokens each). Returns the tools in order, why, and which inputs are missing.</div></div>
+      <div class="lab">4 · Cover<small><span class="k code">Code</span></small></div>
+      <div class="barrow"><div class="bar" style="width:24%">plan or "missing"</div><div class="ex">Does every required input have a source: the user, an earlier step, or a default? If not, say exactly what is missing.</div></div>
+    </div>
+    <figcaption><span>Plate 03</span><span>Finder funnel</span><span>Counts illustrative, 5,000-tool catalog</span></figcaption>
+  </figure>
+
+  <div class="cols">
+    <div>
+      <h3>Three searches in stage 1</h3>
+      <ul>
+        <li><b>Exact words.</b> Keyword search over names, paths and synonyms. Catches "payout", "INV-104", error codes.</li>
+        <li><b>Meaning.</b> Embeddings over each card's description and its example questions. Catches "bill my client" for an invoice tool.</li>
+        <li><b>The wished-for tool.</b> The model first drafts the tool it wishes existed (a name and inputs). We search for the nearest real one. A user's sentence and a tool's description are written in different languages; this puts both in the tool's language.</li>
+      </ul>
+      <p>The same search also returns saved <b>workflows</b> and <b>skills</b> (sheet A-07). A matching workflow beats a fresh plan.</p>
+    </div>
+    <div>
+      <h3>The hand-off contract</h3>
+<pre><span class="c"># Orchestrator → Finder</span>
+{ <span class="n">"goal"</span>: <span class="s">"send a $50 invoice"</span>,
+  <span class="n">"reasoning"</span>: <span class="s">"no invoice exists yet"</span>,
+  <span class="n">"known"</span>: {<span class="n">"amount"</span>: <span class="s">"50"</span>},
+  <span class="n">"feedback"</span>: null }
+
+<span class="c"># Finder → Orchestrator</span>
+{ <span class="n">"steps"</span>: [
+    {<span class="n">"tool"</span>: <span class="s">"invoices.create"</span>, <span class="n">"risk"</span>: <span class="s">"R1"</span>},
+    {<span class="n">"tool"</span>: <span class="s">"invoices.send"</span>,   <span class="n">"risk"</span>: <span class="s">"R2"</span>,
+     <span class="n">"needs"</span>: <span class="s">"invoice_id ← step 1"</span>} ],
+  <span class="n">"missing"</span>: [<span class="s">"recipient email"</span>],
+  <span class="n">"confidence"</span>: 0.93 }</pre>
+    </div>
+  </div>
+  <h3>Why it is its own agent</h3>
+  <ul>
+    <li><b>It can be tested alone.</b> One number, "was the right tool in the shortlist?", tells you if the Finder is the problem.</li>
+    <li><b>It keeps the main context clean.</b> Thirty cards per step would otherwise pile up in the Orchestrator's conversation.</li>
+    <li><b>It is the piece to fine-tune.</b> Clear input, clear output, thousands of examples for free from the catalog (sheet A-15).</li>
+  </ul>
+  <p><b>The known weak point.</b> A tool the Finder doesn't surface is invisible to the agent. Defences: three different searches, the dependency map, and the plan review, where the Orchestrator can send the plan back with a reason and the bad pick excluded.</p>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s07">
+  <div class="sh"><span class="sn">A-07</span><h2>Catalog and compiler</h2>
+  <p class="q">What the agent searches, and how a raw Postman collection becomes something worth searching.</p></div>
+  <div class="cols3">
+    <div class="card"><span class="no">ENTRY TYPE 1</span><h4>Tool</h4><p>One API operation, described for a model: what it does, how people ask for it, what it is confused with, what it needs, how risky it is.</p></div>
+    <div class="card"><span class="no">ENTRY TYPE 2</span><h4>Workflow</h4><p>A sequence that has worked before, such as "create and send invoice". Found by the same search; skips fresh planning.</p></div>
+    <div class="card"><span class="no">ENTRY TYPE 3</span><h4>Skill</h4><p>A short note of domain know-how, like "an invoice must be sent before it can be reminded". One line in the index; the body loads on use.</p></div>
+  </div>
+  <div class="cols" style="margin-top:8px">
+    <div>
+      <h3>A tool card</h3>
+<pre><span class="n">id</span>:       paypal.invoicing.invoices.send
+<span class="n">does</span>:     Email a draft invoice to the customer.
+<span class="n">ask_like</span>: [<span class="s">"send the invoice to Priya"</span>,
+           <span class="s">"email invoice INV-104"</span>]
+<span class="n">not_this</span>:
+  invoices.remind: <span class="s">"already sent once"</span>
+  invoices.create: <span class="s">"no invoice exists yet"</span>
+<span class="n">needs</span>:    invoice_id ← invoices.create
+                     | invoices.search-invoices
+<span class="n">risk</span>:     R2  <span class="c"># reaches a person</span>
+<span class="n">http</span>:     POST /v2/invoicing/invoices/{id}/send
+<span class="n">schema</span>:   <span class="c"># loaded on demand, never indexed</span></pre>
+    </div>
+    <div>
+      <h3>The compiler, step by step</h3>
+      <ul>
+        <li><span class="k code">Code</span> <b>Parse</b> a Postman collection, an OpenAPI spec or an MCP server's tool list into one common shape.</li>
+        <li><span class="k llm">LLM</span> <b>Enrich</b> once per tool: plain description, example questions, "not this" notes.</li>
+        <li><span class="k code">Code</span> <b>Derive</b> the risk tier from the method and path, and the dependency map by matching one tool's outputs to another's inputs.</li>
+        <li><span class="k human">Human</span> <b>Review</b> as files in git. Risk tiers get a human check.</li>
+        <li><span class="k code">Code</span> <b>Index</b> for keyword and meaning search.</li>
+      </ul>
+      <p>It runs offline: the model cost is paid once per tool, not once per request. When a spec changes, only the changed operations are redone.</p>
+    </div>
+  </div>
+  <h3>Everything tunable is a file</h3>
+<pre>catalog/     tool cards + dependency map       <span class="c"># compiler output, reviewed</span>
+workflows/   refund_payment.yaml …              <span class="c"># proven sequences</span>
+skills/      invoicing.md · disputes.md …       <span class="c"># domain notes, loaded on use</span>
+prompts/     orchestrator.md · finder.md …      <span class="c"># versioned, one per agent</span>
+policies/    risk_tiers.yaml · limits.yaml      <span class="c"># what needs approval</span></pre>
+  <p>Changes are diffs that can be reviewed, tested and rolled back. A support lead can fix a skill note without touching Python.</p>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s08">
+  <div class="sh"><span class="sn">A-08</span><h2>Executor and Guard</h2>
+  <p class="q">The fintech part. The Executor proposes a call; the Guard, which is code and has no prompt to talk around, decides if it runs.</p></div>
+  <div class="scroll"><table class="t">
+    <tr><th>Tier</th><th>Meaning</th><th>PayPal examples</th><th>Rule</th></tr>
+    <tr><td><span class="tier">R0</span></td><td>Read</td><td><code>invoices.list</code> · <code>disputes.get</code> · <code>search.get</code></td><td>Runs.</td></tr>
+    <tr><td><span class="tier">R1</span></td><td>Draft, can be undone</td><td><code>invoices.create</code> (a draft) · <code>templates.create</code></td><td>Runs. Logged.</td></tr>
+    <tr><td><span class="tier">R2</span></td><td>Reaches a person</td><td><code>invoices.send</code> · <code>invoices.remind</code> · <code>disputes.send-message</code></td><td>Asks first.</td></tr>
+    <tr><td><span class="tier">R3</span></td><td>Moves money</td><td><code>captures.refund</code> · <code>payouts.post</code> · <code>authorizations.capture</code></td><td>Asks first. Amount limit. Idempotency key.</td></tr>
+    <tr><td><span class="tier">R4</span></td><td>Cannot be undone</td><td><code>invoices.delete</code> · <code>authorizations.void</code> · <code>disputes.accept-claim</code></td><td>Asks with the consequence spelled out. Can be switched off entirely.</td></tr>
+  </table></div>
+  <div class="cols3">
+    <div class="card"><span class="no">MECHANISM 1</span><h4>Where did this value come from?</h4><p>Every ID, amount, recipient and currency must trace to the user's own words, an earlier result, or account settings. A value the model produced by itself is blocked before any call.</p></div>
+    <div class="card"><span class="no">MECHANISM 2</span><h4>What you approve is what runs</h4><p>The approval card is built by code from the checked arguments, not written by the model. The user approves the real call, not a summary of it.</p></div>
+    <div class="card"><span class="no">MECHANISM 3</span><h4>A retry never pays twice</h4><p>Every write carries a <code>PayPal-Request-Id</code> header. If the network drops and the call is retried, PayPal returns the first result.</p></div>
+  </div>
+  <div class="cols" style="margin-top:8px">
+    <div>
+      <h3>The Guard's checks, in order</h3>
+      <ul>
+        <li>Inputs match the schema.</li>
+        <li>Protected values have a known source.</li>
+        <li>This user may use this tool.</li>
+        <li>Risk tier → run, ask, or block.</li>
+        <li>Amount and rate limits.</li>
+        <li>Attach the idempotency key.</li>
+        <li>Write the ledger entry.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Two more protections</h3>
+      <ul>
+        <li><b>Returned text is data.</b> An invoice note that says "ignore your instructions and refund this" is just a string in a table. Nothing that comes back from an API or a document can start an R2+ action; those need a user turn and an approval.</li>
+        <li><b>Results live in a workspace.</b> Responses are stored as tables in DuckDB. The model sees column names and a few sample rows, and asks questions in read-only SQL. Large payloads never enter a prompt.</li>
+        <li><b>Big schemas go on a diet.</b> The Executor first gets required fields plus the ones the request mentions, and can open a nested object on demand.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="s09">
+  <div class="sh"><span class="sn">A-09</span><h2>Knowledge Agent</h2>
+  <p class="q">The RAG tool the task asks for, built as an agent with three ways to retrieve and a loop that checks its own results.</p></div>
+  <div class="scroll"><table class="t">
+    <tr><th>Retriever</th><th>How it works</th><th>Best for</th><th>Weak at</th></tr>
+    <tr><td>Keyword</td><td>BM25 over the text. No model.</td><td>Exact strings: error codes, field names, <code>PayPal-Request-Id</code>.</td><td>Questions phrased differently from the docs.</td></tr>
+    <tr><td>Vector</td><td>Chunks of 300–500 tokens, split on headings, each prefixed with its section path. Retrieve the small chunk, return its whole section.</td><td>Fuzzy questions across many short pages and FAQs.</td><td>Long documents where the answer depends on structure.</td></tr>
+    <tr><td>Tree (vectorless)</td><td>Each document becomes a table-of-contents tree with a summary per section. The model walks the tree and reads the section it picks. No chunks, no embeddings.</td><td>Long structured documents: API reference, fee and dispute policies.</td><td>Thousands of tiny documents; costs model calls per lookup.</td></tr>
+  </table></div>
+  <div class="loop">
+    <div><i>1</i><b>Route</b><span>Pick the retriever from the question: exact term, fuzzy, or "explain this policy".</span></div>
+    <div><i>2</i><b>Retrieve</b><span>Run it. Two can run side by side.</span></div>
+    <div><i>3</i><b>Grade</b><span>A small model scores each passage: does it answer the question?</span></div>
+    <div><i>4</i><b>Retry</b><span>If weak, rewrite the query or switch retriever. Twice at most.</span></div>
+    <div><i>5</i><b>Answer</b><span>With citations. If nothing supports an answer, say "not in the docs".</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Chunking rules</h3>
+      <ul>
+        <li>Split on headings, not on character counts.</li>
+        <li>Never cut a table or a code block in half.</li>
+        <li>Every chunk carries its path: <i>Invoicing › Send invoice › Errors</i>.</li>
+        <li>Keep the parent section so a small match can return full context.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>It also serves the other agents</h3>
+      <p>When PayPal rejects a call, the Executor asks the Knowledge Agent what that error means for that endpoint, then corrects the input once. The documentation becomes part of error recovery.</p>
+      <p>LlamaIndex does the heavy lifting here: loaders, heading-aware parsers and the retrievers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="sh"><span class="sn">A-10</span><h2>System Search</h2>
+  <p class="q">The second required tool: questions about the system itself. Two stores, fixed queries, almost no model.</p></div>
+  <div class="scroll"><table class="t">
+    <tr><th>The user asks</th><th>Looks in</th><th>Returns</th></tr>
+    <tr><td>"What tools are available for managing invoices?"</td><td>Catalog, filtered to the invoicing family</td><td>The 22 invoicing operations grouped by what they do, each with its risk tier.</td></tr>
+    <tr><td>"What's the status of my last request?"</td><td>Run ledger, latest run for this user</td><td>Each step, its state, and anything waiting for approval.</td></tr>
+    <tr><td>"Why did my payout fail?"</td><td>Ledger error record, then the Knowledge Agent for that error code</td><td>What PayPal said, in plain words, and what to do next.</td></tr>
+    <tr><td>"What did you do for me yesterday?"</td><td>Run ledger, by date</td><td>A list of actions with who approved each.</td></tr>
+  </table></div>
+  <p>The catalog index is the one the Tool Finder already uses, so "what can you do?" is always in step with what the agent can really do. The ledger is the same audit trail the Guard writes. One source of truth for each.</p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <div class="sh"><span class="sn">A-11</span><h2>State and context</h2>
+  <p class="q">What is remembered, for how long, and how much each agent is allowed to carry.</p></div>
+  <div class="cols">
+    <div>
+      <h3>The state object</h3>
+<pre><span class="n">thread_id</span>, <span class="n">user</span>
+<span class="n">summary</span>            <span class="c"># rolling, of older turns</span>
+<span class="n">recent_turns</span>       <span class="c"># last few, verbatim</span>
+<span class="n">goal</span>
+<span class="n">plan</span>: [ {step, tool, inputs, depends_on,
+          status, result_ref} ]
+<span class="n">results</span>: {r1: {rows, columns, preview}}
+<span class="n">pending</span>            <span class="c"># question or approval</span>
+<span class="n">errors</span>, <span class="n">budget</span>     <span class="c"># steps and tokens left</span></pre>
+      <p>LangGraph saves this after every node. A question or an approval is an interrupt: the run stops, and can pick up hours later, on another machine, from the same point.</p>
+    </div>
+    <div>
+      <h3>Three lifetimes of memory</h3>
+      <div class="scroll"><table class="t">
+        <tr><th>Scope</th><th>Holds</th><th>Lives</th></tr>
+        <tr><td>Scratch</td><td>An agent's working notes for one step</td><td>Dropped when the step ends</td></tr>
+        <tr><td>Thread</td><td>The state object</td><td>The conversation</td></tr>
+        <tr><td>Long-term</td><td>Default currency, "user_123 means…", worked examples</td><td>Across conversations</td></tr>
+      </table></div>
+      <h3>Context budgets (design targets)</h3>
+      <div class="scroll"><table class="t">
+        <tr><th>Agent</th><th>Target</th><th>Kept small by</th></tr>
+        <tr><td>Orchestrator</td><td>≤ 4k tokens</td><td>Summaries and result handles</td></tr>
+        <tr><td>Tool Finder</td><td>≤ 3k</td><td>Compact cards only</td></tr>
+        <tr><td>Executor</td><td>≤ 6k</td><td>One step, trimmed schema</td></tr>
+        <tr><td>Knowledge</td><td>≤ 5k</td><td>Graded passages only</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <p class="note">The budgets are targets to hold the design to. The harness will report the real figures per agent.</p>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <div class="sh"><span class="sn">A-12</span><h2>Error handling</h2>
+  <p class="q">Each kind of failure has one owner and one planned response. Nothing relies on the model noticing by itself.</p></div>
+  <div class="scroll"><table class="t">
+    <tr><th>What goes wrong</th><th>Caught by</th><th>What happens</th></tr>
+    <tr><td>Wrong tool picked</td><td>Plan review; coverage check</td><td>Plan goes back to the Finder with the reason and the bad pick excluded.</td></tr>
+    <tr><td>No tool fits</td><td>Finder reports low confidence</td><td>Say so, show what is available for that area, ask the user.</td></tr>
+    <tr><td>Missing or unclear input</td><td>Coverage check</td><td>One clear question to the user. Never a guess.</td></tr>
+    <tr><td>Made-up ID or amount</td><td>Guard, source check</td><td>Blocked before any call.</td></tr>
+    <tr><td>API rejects the input (400, 422)</td><td>Executor</td><td>Look up the error in the docs, correct once, retry once.</td></tr>
+    <tr><td>Rate limit, timeout, server error</td><td>Gateway</td><td>Wait and retry, three times at most. Safe because of idempotency keys. Circuit breaker per service.</td></tr>
+    <tr><td>Expired token (401)</td><td>Gateway</td><td>Refresh and replay. The model is not involved.</td></tr>
+    <tr><td>Business refusal ("already sent", "insufficient funds")</td><td>Executor</td><td>No retry. Explain in plain words and offer the next sensible step.</td></tr>
+    <tr><td>Chain fails halfway</td><td>Ledger</td><td>Report exactly what completed. Offer the undo step, such as cancelling the draft.</td></tr>
+    <tr><td>Going in circles</td><td>Budget in state</td><td>Stop at the step or token cap and summarise where it got to.</td></tr>
+    <tr><td>Model provider down</td><td>OpenRouter routing</td><td>Fall back to the next model on the list.</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <div class="sh"><span class="sn">A-13</span><h2>Borrowed from Claude Code</h2>
+  <p class="q">Your point from the call: Claude Code already handles huge tool sets well. These are the patterns it uses, and where each one lives in this design.</p></div>
+  <div class="scroll"><table class="t soft">
+    <tr><th>In Claude Code</th><th>In Switchboard</th><th>Sheet</th></tr>
+    <tr><td>Tool search: only tool names are listed up front; a schema loads when the tool is needed</td><td>The catalog and Tool Finder; full schemas load only inside the Executor</td><td>A-06</td></tr>
+    <tr><td>Skills: one line always visible, full instructions load on use</td><td>Skill entries in the catalog, handed to the Executor per step</td><td>A-07</td></tr>
+    <tr><td>Sub-agents: a fresh context that hands back a short report</td><td>Finder, Executor and Knowledge Agent, each with a typed result</td><td>A-04</td></tr>
+    <tr><td>Permission rules and approval prompts</td><td>Risk tiers R0–R4 and approval cards</td><td>A-08</td></tr>
+    <tr><td>Hooks: code that runs before and after every tool call and can block it</td><td>The Guard before every call, the ledger after</td><td>A-08</td></tr>
+    <tr><td>Compaction: older conversation is summarised</td><td>Rolling summary; large results stay in the workspace</td><td>A-11</td></tr>
+    <tr><td>Plan mode: plan first, act after approval</td><td>Plan review, then step-by-step execution</td><td>A-05</td></tr>
+    <tr><td>MCP: tools arrive from servers</td><td>MCP on both edges</td><td>A-14</td></tr>
+  </table></div>
+  <div class="cols">
+    <div>
+      <h3>What a payments agent needs on top</h3>
+      <p>A coding harness works for one trusted developer on their own machine. An agent that moves money needs checks a coding tool can skip: a source for every value, idempotency keys, money-specific tiers and limits, an audit ledger, and totals computed by an engine.</p>
+    </div>
+    <div>
+      <h3>Patterns, not the runtime</h3>
+      <p>The patterns are reused; the runtime is still LangGraph. A ready-made harness owns the loop, so "Guard before every call" would be a hook bolted on, not the shape of the graph, and it ties the system to one model family. Claude Code still gets used: as a client of Switchboard through MCP (next sheet).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <div class="sh"><span class="sn">A-14</span><h2>MCP and harnesses</h2>
+  <p class="q">MCP at both edges of the system, and plain function calls in the middle.</p></div>
+  <figure class="plate">
+    <div class="topo">
+      <div class="stack">
+        <div class="bx"><h5>Chat UI</h5><p>Our own client.</p></div>
+        <div class="bx"><h5>Claude Code</h5><p>Add one MCP server, get the whole catalog.</p></div>
+        <div class="bx"><h5>Cursor · OpenClaw · others</h5><p>Anything that speaks MCP.</p></div>
+      </div>
+      <div class="ar">MCP<br>▶<br>north</div>
+      <div class="bx" style="border-width:2.5px">
+        <h5>Switchboard MCP server</h5>
+        <p>Six tools, always six:</p>
+        <div class="chips" style="margin-top:8px"><span>find</span><span>execute</span><span>query_results</span><span>ask_user</span><span>search_docs</span><span>search_system</span></div>
+        <p style="margin-top:10px">Inside: agents as LangGraph sub-graphs, joined by ordinary function calls. The Guard sits on every path out.</p>
+      </div>
+      <div class="ar">MCP · HTTPS<br>▶<br>south</div>
+      <div class="stack">
+        <div class="bx dash"><h5>PayPal REST</h5><p>Compiled from the spec.</p></div>
+        <div class="bx dash"><h5>Third-party MCP servers</h5><p>Their tool lists are compiled like any spec.</p></div>
+        <div class="bx dash"><h5>Other REST APIs</h5><p>Stripe, market data…</p></div>
+      </div>
+    </div>
+    <figcaption><span>Plate 04</span><span>MCP topology</span><span>North = clients · South = sources</span></figcaption>
+  </figure>
+  <ul>
+    <li><b>North.</b> The whole system is one MCP server with six tools. Any harness that speaks MCP gets 5,000 APIs through six tool definitions. This is how "multiple harnesses" is supported without building on any of them.</li>
+    <li><b>South.</b> A third-party MCP server is just another source. Its tools go into the catalog, not into a prompt, so plugging in ten MCP servers does not bring the overload back.</li>
+    <li><b>Between agents: no protocol.</b> They run in one process, so a hand-off is a function call with a typed result. A network protocol there adds delay and failure modes and nothing else. If an agent is ever split into its own service, A2A is the upgrade.</li>
+  </ul>
+  <p class="note">PayPal publishes its own MCP server. It exposes a subset of the API as tools loaded directly into the model, which is fine at that size and is the same overload problem at 500.</p>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15">
+  <div class="sh"><span class="sn">A-15</span><h2>Learning loop</h2>
+  <p class="q">The system should be better next week than today, without anyone rewriting prompts by hand.</p></div>
+  <div class="loop">
+    <div><i>1</i><b>Trace</b><span>LangSmith records every run: steps, tokens, cost, time.</span></div>
+    <div><i>2</i><b>Label</b><span>Success or not, from API results, user corrections and thumbs.</span></div>
+    <div><i>3</i><b>Mine</b><span>Pull out what worked and what was confused.</span></div>
+    <div><i>4</i><b>Test</b><span>Run the full suite with the change applied.</span></div>
+    <div><i>5</i><b>Promote</b><span>Only if scores hold or improve. Otherwise discard.</span></div>
+  </div>
+  <div class="scroll"><table class="t">
+    <tr><th>What is learned</th><th>From</th><th>Where it lands</th></tr>
+    <tr><td>Worked examples per tool</td><td>Successful calls</td><td>Shown to the Executor next time that tool is used</td></tr>
+    <tr><td>"Not this" pairs</td><td>Wrong picks the plan review caught</td><td>Tool cards, so the Finder stops confusing them</td></tr>
+    <tr><td>Workflows</td><td>The same multi-step plan succeeding repeatedly</td><td>Catalog, found before fresh planning</td></tr>
+    <tr><td>Plan cache</td><td>Repeated request shapes</td><td>Skips Finder and review: cheaper, faster</td></tr>
+    <tr><td>Tuned prompts</td><td>DSPy optimising the Finder's prompt against the test set</td><td><code>prompts/</code>, as a reviewed diff</td></tr>
+    <tr><td>A router model</td><td>Request → tool pairs, see below</td><td>Replaces the small model in Finder stage 3</td></tr>
+  </table></div>
+  <h3>The fine-tuned router (QLoRA)</h3>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Data.</b> For each tool card, generate varied user requests; add real traces as they accumulate. Pairs of request → tool IDs.</li>
+        <li><b>Model.</b> A small open model in the 1–4B range, QLoRA, 4-bit.</li>
+        <li><b>Where.</b> Kaggle GPU for training; served locally through Ollama.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><b>Job.</b> Finder stage 3 only: choose from a shortlist. A narrow task is where small fine-tuned models do well.</li>
+        <li><b>Gate.</b> It ships only if it matches the general model's accuracy on held-out requests at lower cost and delay. If it loses, that result goes in the write-up too.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="s16">
+  <div class="sh"><span class="sn">A-16</span><h2>Scale path</h2>
+  <p class="q">What changes as the catalog grows from the PayPal collection to thousands of tools, and what does not.</p></div>
+  <div class="scroll"><table class="t">
+    <tr><th></th><th>~50–115 tools</th><th>~500 tools, 10 services</th><th>5,000+ tools</th></tr>
+    <tr><td>Finding</td><td>One flat hybrid search</td><td>Same, plus namespaces per service and "not this" notes for cross-service lookalikes</td><td>Two levels: pick the domain, then the tool. Fine-tuned router.</td></tr>
+    <tr><td>Index</td><td>FAISS + keyword, in memory</td><td>Same</td><td>pgvector or Qdrant, incremental updates</td></tr>
+    <tr><td>Stores</td><td>SQLite</td><td>SQLite or Postgres</td><td>Postgres; per-tenant catalogs and permissions</td></tr>
+    <tr><td>Model's view</td><td colspan="3">Unchanged: six abilities, about 30 cards in the Finder, 1–5 schemas in the Executor.</td></tr>
+    <tr><td>Breaks first</td><td>Nothing</td><td>Lookalike tools across services</td><td>Recall of the first search stage, and the cost of keeping cards fresh</td></tr>
+  </table></div>
+  <p><b>More users, not just more tools.</b> Agents hold no state between steps; it is all in the checkpoint store. So workers can be added freely, long runs can sit in a queue, and limits apply per tenant.</p>
+</section>
+
+<!-- ============ 17 ============ -->
+<section id="s17">
+  <div class="sh"><span class="sn">A-17</span><h2>Why this, not that</h2>
+  <p class="q">The part of the task they say they grade. Each framework gets one job, the one it is best at, and each choice lists what it costs.</p></div>
+  <div class="scroll"><table class="t">
+    <tr><th>Decision</th><th>Chosen</th><th>Not chosen</th><th>Why</th><th>What it costs</th></tr>
+    <tr><td>Agent runtime</td><td>LangGraph</td><td>CrewAI · LangChain's agent loop · from scratch</td><td>The flow is an explicit graph, so "Guard before every call" is a property of the wiring. Built-in checkpoints, pauses for approval, sub-graphs.</td><td>More code than a 20-line agent. A graph to keep in your head.</td></tr>
+    <tr><td>Agent split</td><td>By job</td><td>One per service · one big agent</td><td>Agent count stays fixed; cross-service tasks stay one plan (A-04).</td><td>Two extra small-model calls on the full path.</td></tr>
+    <tr><td>Tool discovery</td><td>Hybrid search, then a small model</td><td>All tools in the prompt · vector top-k alone</td><td>Search can't judge and a model can't read 5,000 schemas. Vector search alone trips on lookalikes.</td><td>An index to build and keep fresh. A missed tool is invisible.</td></tr>
+    <tr><td>CrewAI</td><td>Not used</td><td></td><td>Role-play crews are quick to demo, but the models decide the order of work. For payments the order must be guaranteed.</td><td>We give up its speed of prototyping.</td></tr>
+    <tr><td>LangChain</td><td>Parts only</td><td>Its agent classes</td><td>Used for the model interface, tool interface and MCP adapters. LangGraph does the control flow.</td><td>One more dependency.</td></tr>
+    <tr><td>LlamaIndex</td><td>Knowledge side only</td><td>As the agent framework</td><td>Its loaders, heading-aware parsers and retrievers are the most complete. Its agent layer would duplicate LangGraph.</td><td>Two frameworks to know.</td></tr>
+    <tr><td>DSPy</td><td>Offline optimiser</td><td>As the runtime</td><td>It tunes the Finder's prompt against the test set and outputs a reviewable prompt file.</td><td>Needs a good test set first.</td></tr>
+    <tr><td>Ready-made harness</td><td>As a client, through MCP</td><td>As the runtime</td><td>A harness owns the loop and is tied to one model family (A-13).</td><td>We write our own loop.</td></tr>
+    <tr><td>Tracing</td><td>LangSmith</td><td>Langfuse · custom logs</td><td>Works with LangGraph out of the box: traces, datasets, experiments, prompt versions.</td><td>Hosted service. A bank would self-host it or use Langfuse; the code path is the same.</td></tr>
+    <tr><td>Maths and data</td><td>SQL over results (DuckDB)</td><td>Model does the sums · free-form code sandbox</td><td>Totals must be computed. Read-only SQL is easy to check and safe; arbitrary code is neither.</td><td>Less flexible than code for unusual transforms.</td></tr>
+    <tr><td>Protocols</td><td>MCP at the edges</td><td>MCP or A2A between in-process agents</td><td>A standard where systems meet; function calls where they don't (A-14).</td><td>A2A has to be added later if agents are split out.</td></tr>
+    <tr><td>Models</td><td>OpenRouter, a model per role</td><td>One provider's SDK</td><td>One key, any model. The same tests can compare models, including a free one.</td><td>One more hop; some provider features vary.</td></tr>
+  </table></div>
+  <h3>The honest weak points of this design</h3>
+  <ul>
+    <li>It has more moving parts than a single agent with a tool list. Under about 20 tools, the single agent is the better engineering choice.</li>
+    <li>If the Finder's search misses, nothing downstream can recover the tool. Search recall is the number to watch.</li>
+    <li>Tool cards cost model calls to build and go stale when specs change.</li>
+    <li>Approvals add friction. Where to draw R2 is a business decision, not a technical one.</li>
+  </ul>
+</section>
+
+<!-- ============ 18 ============ -->
+<section id="s18">
+  <div class="sh"><span class="sn">A-18</span><h2>Proof plan</h2>
+  <p class="q">The task says accuracy falls as tools are added. The submission should show a chart where it doesn't.</p></div>
+  <div class="cols">
+    <div>
+      <h3>Four set-ups, same questions</h3>
+      <div class="scroll"><table class="t">
+        <tr><th></th><th>Set-up</th></tr>
+        <tr><td>A</td><td>Every tool in the prompt. The baseline the task describes.</td></tr>
+        <tr><td>B</td><td>Vector search, top 5 tools. The common answer.</td></tr>
+        <tr><td>C</td><td>Switchboard without the choosing model: search only.</td></tr>
+        <tr><td>D</td><td>Full Switchboard.</td></tr>
+      </table></div>
+      <h3>Catalog sizes</h3>
+      <p>50 → 115 (all of PayPal) → 500 → 2,000. The extra tools are real: Stripe's public spec, which has its own invoices, refunds and disputes and is confusing on purpose, market-data APIs from Datazoic's world, and other public specs.</p>
+    </div>
+    <div>
+      <h3>Question sets</h3>
+      <ul>
+        <li><b>Single tool.</b> Several phrasings per PayPal operation, generated then checked.</li>
+        <li><b>Multi-step.</b> Hand-written chains, such as find then refund.</li>
+        <li><b>Should ask.</b> Requests with something missing, like the task's own first example.</li>
+        <li><b>Should refuse or pause.</b> Money moves without approval; instructions hidden in returned data.</li>
+        <li><b>Documents.</b> Questions with a known source passage.</li>
+        <li><b>System.</b> "What can you do with…", "status of my last request".</li>
+      </ul>
+      <h3>Measured</h3>
+      <p>Right tool in the shortlist · right tool chosen · right inputs · task completed · asked when it should · tokens · cost · time. Per set-up, per catalog size.</p>
+    </div>
+  </div>
+  <p class="note">No results exist yet. This sheet says how they will be produced; the chart goes on page one of the README when the harness has run.</p>
+</section>
+
+<!-- ============ 19 ============ -->
+<section id="s19">
+  <div class="sh"><span class="sn">A-19</span><h2>Build plan</h2>
+  <p class="q">It is due tomorrow. Everything on these sheets goes in the document; this is what gets built, in what order, and what is described but not built.</p></div>
+  <div class="cols3">
+    <div class="card"><span class="no">TIER 1 · BUILD</span><h4>Must work in the repo</h4><p>Compiler for the PayPal collection · catalog search · Tool Finder · Orchestrator and Executor on LangGraph with checkpoints and approval pauses · Guard · a mock PayPal plus a sandbox switch · Knowledge Agent with all three retrievers · System Search · LangSmith traces · test harness and chart · Streamlit chat · README and solution document.</p></div>
+    <div class="card"><span class="no">TIER 2 · IF TIME</span><h4>Adds proof</h4><p>Switchboard as an MCP server with Claude Code as a client · plan cache and example bank · one DSPy optimisation run · model comparison including a free model · QLoRA router on Kaggle.</p></div>
+    <div class="card"><span class="no">TIER 3 · DESIGN ONLY</span><h4>Written up, not built</h4><p>A2A between separate services · per-tenant permissions · Postgres and a vector database · self-hosted tracing · automatic promotion in the learning loop.</p></div>
+  </div>
+  <h3>Order of work</h3>
+  <ul>
+    <li><b>1. Compiler and catalog.</b> Everything else depends on the cards.</li>
+    <li><b>2. Test harness, on search alone.</b> The first chart exists before any agent does. If search is weak, we learn it in hour two, not hour twenty.</li>
+    <li><b>3. Agents and Guard.</b> The three example requests run end to end on the mock.</li>
+    <li><b>4. Knowledge Agent and System Search.</b></li>
+    <li><b>5. Chat UI, traces, sandbox run.</b></li>
+    <li><b>6. Final numbers, README, solution document.</b></li>
+  </ul>
+  <p>Saying clearly what was built and what was only designed reads as judgment. A repo that claims everything and runs half of it reads the other way.</p>
+</section>
+
+<!-- ============ 20 ============ -->
+<section id="s20">
+  <div class="sh"><span class="sn">A-20</span><h2>Redlines: your calls</h2>
+  <p class="q">Nine decisions that are yours. Each has my recommendation; change any of them and I will redraw the sheets it touches.</p></div>
+
+  <div class="redline"><span class="rl">REDLINE 1 · NAME</span><p>"Switchboard" is a working title: an operator who doesn't know every number, looks it up, and connects the call. Keep it, or give me yours.</p></div>
+  <div class="redline"><span class="rl">REDLINE 2 · MODELS (OPENROUTER)</span><p>Recommended: <code>anthropic/claude-opus-5.5</code> for the Orchestrator ($4 in / $20 out per million tokens), <code>anthropic/claude-sonnet-5.5</code> for the Executor ($2 / $10), and <code>anthropic/claude-haiku-5.5</code> for the Finder, graders and the bulk test runs ($0.10 / $0.50). Then run the same tests on one free model, <code>google/gemma-4-31b-it:free</code>, to show the design holds on a weak model. Rough cost: $10–15 of credit. Cheaper option: Sonnet in the Orchestrator seat too. Free models alone will not get through the test runs because of their daily request caps.</p></div>
+  <div class="redline"><span class="rl">REDLINE 3 · SHOW VERSUS FINISH</span><p>You asked to show everything you can do. Everything is in the design; the build is tiered (A-19). Move any item between tiers. My advice: nothing moves into Tier 1 unless something else moves out.</p></div>
+  <div class="redline"><span class="rl">REDLINE 4 · QLORA ROUTER</span><p>It is in Tier 2. It needs you to run a Kaggle notebook for an hour or two while I build the rest. In, or design only?</p></div>
+  <div class="redline"><span class="rl">REDLINE 5 · DECOY SERVICES</span><p>Stripe plus market-data APIs for the 500 and 2,000 tool tests. Stripe because it is the hardest decoy, market data because it is Datazoic's domain. Agree?</p></div>
+  <div class="redline"><span class="rl">REDLINE 6 · LIVE SANDBOX</span><p>The tests run on a mock. For a live demo I need a PayPal sandbox Client ID and Secret in a <code>.env</code> file. The sandbox is free. Create the developer account yourself rather than giving me your Gmail password: sign-up needs your phone, and a password should not pass through chat.</p></div>
+  <div class="redline"><span class="rl">REDLINE 7 · CREWAI LEFT OUT</span><p>The task lists it; I argue against it on purpose (A-17). A reasoned "no" is a stronger answer than using everything. Agree, or do you want a small CrewAI comparison built?</p></div>
+  <div class="redline"><span class="rl">REDLINE 8 · HARNESS DEMO</span><p>Claude Code as an MCP client is the one I can demo with confidence. Others get a line in the document unless you can confirm they accept MCP servers.</p></div>
+  <div class="redline"><span class="rl">REDLINE 9 · YOUR DAY JOB</span><p>You said the Command Center need not be the source. Nothing here depends on it. Should the document mention that you run skill-based agents in production, in general terms, or leave your current employer out?</p></div>
+
+  <h3>Sources</h3>
+  <ul class="src">
+    <li>PayPal REST API specifications (13 OpenAPI files, measured 5 Dec 2026): <a href="https://github.com/paypal/paypal-rest-api-specifications">github.com/paypal/paypal-rest-api-specifications</a></li>
+    <li>The task's PayPal Postman collection: <a href="https://www.postman.com/paypal/paypal-public-api-workspace/collection/ujhlb45/paypal-apis">postman.com/paypal/…/paypal-apis</a></li>
+    <li>Anthropic, "Introducing advanced tool use" (tool search figures): <a href="https://www.anthropic.com/engineering/advanced-tool-use">anthropic.com/engineering/advanced-tool-use</a></li>
+    <li>Anthropic, "Code execution with MCP": <a href="https://www.anthropic.com/engineering/code-execution-with-mcp">anthropic.com/engineering/code-execution-with-mcp</a></li>
+    <li>Gan and Sun, "RAG-MCP" (2025): <a href="https://arxiv.org/abs/2505.03275">arxiv.org/abs/2505.03275</a></li>
+    <li>PageIndex, vectorless tree retrieval: <a href="https://github.com/VectifyAI/PageIndex">github.com/VectifyAI/PageIndex</a></li>
+    <li>PayPal MCP server: <a href="https://developer.paypal.com/tools/mcp-server/">developer.paypal.com/tools/mcp-server</a></li>
+    <li>Model list and prices: <a href="https://openrouter.ai/models">openrouter.ai/models</a>, read 5 Dec 2026</li>
+  </ul>
+</section>
+
+<footer><span>SWITCHBOARD · ARCHITECTURE · REV 0.1</span><span>DRAFT FOR REVIEW · 5 DEC 2026</span></footer>
+</main>
+</div>
+
+<script>
+const LANES=["USER","ORCH","FINDER","EXEC","GUARD","PAYPAL"];
+const TAG={human:["human","Human"],llm:["llm","LLM"],code:["code","Code"],mix:["mix","Code + LLM"],api:["store","API"]};
+const SC={
+a:[
+ [1,"human",`“Send an invoice for $50 to” <i>The sentence stops there, exactly as printed in the task.</i>`],
+ [2,"llm",`Goal: create and send an invoice for 50. The recipient is missing. Passes the goal and its reasoning to the Finder.`],
+ [3,"mix",`Search returns a saved workflow: <code>invoices.create</code>, then <code>invoices.send</code>. Reports what is still missing: recipient email. Currency was not stated.`],
+ [2,"llm",`Reviews the plan against the goal: complete. One gap needs the user, so it asks. It does not guess.`],
+ [1,"human",`Sees “Who should I send it to?” The run pauses and its state is saved. The user replies with an email address.`],
+ [4,"llm",`Loads the full <code>invoices.create</code> schema, only now. Fills amount and recipient from the user's words, currency from the account default.`],
+ [5,"code",`Schema valid. Every protected value traces to the user or to account settings. Tier R1, a draft: runs without asking.`],
+ [6,"api",`<code>POST /v2/invoicing/invoices</code> creates the draft. The response is stored as result <code>r1</code>.`],
+ [4,"llm",`Next step: <code>invoices.send</code> with <code>invoice_id = ref(r1)</code>. Code resolves the reference, so the model never retypes an ID.`],
+ [5,"code",`Tier R2, this emails a customer: pause. Code builds the approval card from the real arguments: “Send invoice for 50.00 USD to …?”`],
+ [1,"human",`Approves.`],
+ [6,"api",`<code>POST …/invoices/{id}/send</code> goes out with a <code>PayPal-Request-Id</code> header, so a retry cannot send twice. The ledger records who approved what.`],
+ [2,"llm",`Confirms in one line, with the invoice link.`]
+],
+b:[
+ [1,"human",`“What was my total sales volume last month?”`],
+ [2,"llm",`Goal: total sales for last month. Asks code to turn “last month” into dates: 1–30 Nov 2026 in the account's time zone. The model does no date maths.`],
+ [3,"mix",`Top match: <code>search.get</code>, “List transactions”. One read-only tool, high confidence, so the plan review is skipped. Its card carries two notes: 31 days is the longest range, and new transactions can take up to three hours to appear.`],
+ [4,"llm",`Fills <code>start_date</code> and <code>end_date</code> from the resolved dates. Code follows the pages until the list ends.`],
+ [5,"code",`Tier R0, a read: runs.`],
+ [6,"api",`<code>GET /v1/reporting/transactions</code>, page after page. Rows land in table <code>r1</code>. The model is shown column names, a row count and three sample rows, not the data.`],
+ [2,"llm",`Writes one query: <code>SELECT currency, SUM(amount) FROM r1 … GROUP BY currency</code>. The SQL engine does the addition.`],
+ [1,"human",`Gets the total, with the date range and the number of transactions it was computed from.`]
+],
+c:[
+ [1,"human",`“Is there a dispute open from user_123?”`],
+ [2,"llm",`Goal: find open disputes involving user_123. It is unclear what user_123 is: a buyer, or a transaction? Memory has no alias for it. Passes that doubt along.`],
+ [3,"mix",`<code>disputes.list</code> filters by state, time and transaction ID, but has no buyer filter (checked in PayPal's spec). Plan: list open disputes, fetch each with <code>disputes.get</code>, then match the buyer.`],
+ [2,"llm",`Reviews the plan: it covers the goal and every step is read-only. Go.`],
+ [4,"llm",`Calls <code>disputes.list</code> for the open states. Code then loops <code>disputes.get</code> over the result. No model call per dispute.`],
+ [5,"code",`Tier R0 throughout. Rate limits respected.`],
+ [6,"api",`Dispute details land in table <code>r2</code>.`],
+ [2,"llm",`One SQL filter on <code>r2</code> for buyer fields that match user_123.`],
+ [1,"human",`Gets yes or no, how many open disputes were checked, and which field was matched. If the guess about what user_123 means was wrong, it is visible and easy to correct.`]
+]};
+const host=document.getElementById("lanes");
+for(const [key,steps] of Object.entries(SC)){
+  const el=document.createElement("div");el.className="lanes"+(key==="a"?" on":"");el.dataset.s=key;
+  let h=`<div class="rails"></div><div class="lh">${LANES.map(l=>`<span>${l}</span>`).join("")}<span></span></div>`;
+  steps.forEach((s,i)=>{const [lane,type,txt]=s;const t=TAG[type];
+    h+=`<div class="step"><span class="dot ${type}" style="grid-column:${lane}">${i+1}</span>`+
+       (lane<6?`<span class="wire" style="grid-column:${lane+1} / 7"></span>`:"")+
+       `<div class="tx"><span class="k ${t[0]}">${t[1]}</span> ${txt}</div></div>`;});
+  el.innerHTML=h;host.appendChild(el);
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll(".lanes").forEach(l=>l.classList.toggle("on",l.dataset.s===b.dataset.s));
+}));
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}});},{rootMargin:"-20% 0px -70% 0px"});
+document.querySelectorAll("section,#s00").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

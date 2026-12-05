@@ -1,0 +1,2098 @@
+{
+ "alpaca.addAssetToWatchlist": {
+  "watchlist_id": [
+   "alpaca.getWatchlists",
+   "alpaca.postWatchlist"
+  ]
+ },
+ "alpaca.deleteOrderByOrderID": {
+  "order_id": [
+   "alpaca.getAllOrders",
+   "alpaca.postOrder"
+  ]
+ },
+ "alpaca.deleteWatchlistById": {
+  "watchlist_id": [
+   "alpaca.getWatchlists",
+   "alpaca.postWatchlist"
+  ]
+ },
+ "alpaca.getOrderByOrderID": {
+  "order_id": [
+   "alpaca.getAllOrders",
+   "alpaca.postOrder"
+  ]
+ },
+ "alpaca.getWatchlistById": {
+  "watchlist_id": [
+   "alpaca.getWatchlists",
+   "alpaca.postWatchlist"
+  ]
+ },
+ "alpaca.patchOrderByOrderId": {
+  "order_id": [
+   "alpaca.getAllOrders",
+   "alpaca.postOrder"
+  ]
+ },
+ "alpaca.removeAssetFromWatchlist": {
+  "watchlist_id": [
+   "alpaca.getWatchlists",
+   "alpaca.postWatchlist"
+  ]
+ },
+ "alpaca.updateWatchlistById": {
+  "watchlist_id": [
+   "alpaca.getWatchlists",
+   "alpaca.postWatchlist"
+  ]
+ },
+ "paypal.catalog.products.get": {
+  "product_id": [
+   "paypal.catalog.products.list",
+   "paypal.catalog.products.create"
+  ]
+ },
+ "paypal.catalog.products.patch": {
+  "product_id": [
+   "paypal.catalog.products.list",
+   "paypal.catalog.products.create"
+  ]
+ },
+ "paypal.checkout.orders.authorize": {
+  "order_id": [
+   "paypal.checkout.orders.create"
+  ]
+ },
+ "paypal.checkout.orders.capture": {
+  "order_id": [
+   "paypal.checkout.orders.create"
+  ]
+ },
+ "paypal.checkout.orders.confirm": {
+  "order_id": [
+   "paypal.checkout.orders.create"
+  ]
+ },
+ "paypal.checkout.orders.get": {
+  "order_id": [
+   "paypal.checkout.orders.create"
+  ]
+ },
+ "paypal.checkout.orders.patch": {
+  "order_id": [
+   "paypal.checkout.orders.create"
+  ]
+ },
+ "paypal.checkout.orders.track.create": {
+  "order_id": [
+   "paypal.checkout.orders.create"
+  ]
+ },
+ "paypal.checkout.orders.trackers.patch": {
+  "order_id": [
+   "paypal.checkout.orders.create"
+  ],
+  "tracker_id": [
+   "paypal.tracking.trackers-batch.get",
+   "paypal.tracking.trackers.post"
+  ]
+ },
+ "paypal.disputes.disputes.accept-claim": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.accept-offer": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.acknowledge-return-item": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.adjudicate": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.appeal": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.deny-offer": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.escalate": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.get": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.make-offer": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.patch": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.provide-evidence": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.provide-supporting-info": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.require-evidence": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.disputes.disputes.send-message": {
+  "dispute_id": [
+   "paypal.disputes.disputes.list"
+  ]
+ },
+ "paypal.invoicing.invoice_connection_details.get": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ]
+ },
+ "paypal.invoicing.invoices.cancel": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ]
+ },
+ "paypal.invoicing.invoices.delete": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ]
+ },
+ "paypal.invoicing.invoices.generate-qr-code": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ]
+ },
+ "paypal.invoicing.invoices.get": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ]
+ },
+ "paypal.invoicing.invoices.payments": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ]
+ },
+ "paypal.invoicing.invoices.payments-delete": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ],
+  "transaction_id": [
+   "paypal.reporting.search.get",
+   "paypal.subscriptions.subscriptions.transactions"
+  ]
+ },
+ "paypal.invoicing.invoices.refunds": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ]
+ },
+ "paypal.invoicing.invoices.refunds-delete": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ],
+  "transaction_id": [
+   "paypal.reporting.search.get",
+   "paypal.subscriptions.subscriptions.transactions"
+  ]
+ },
+ "paypal.invoicing.invoices.remind": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ]
+ },
+ "paypal.invoicing.invoices.send": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ]
+ },
+ "paypal.invoicing.invoices.update": {
+  "invoice_id": [
+   "paypal.invoicing.invoices.list",
+   "paypal.invoicing.invoices.search-invoices",
+   "paypal.invoicing.invoices.create"
+  ]
+ },
+ "paypal.invoicing.templates.delete": {
+  "template_id": [
+   "paypal.invoicing.templates.list",
+   "paypal.invoicing.templates.create"
+  ]
+ },
+ "paypal.invoicing.templates.get": {
+  "template_id": [
+   "paypal.invoicing.templates.list",
+   "paypal.invoicing.templates.create"
+  ]
+ },
+ "paypal.invoicing.templates.update": {
+  "template_id": [
+   "paypal.invoicing.templates.list",
+   "paypal.invoicing.templates.create"
+  ]
+ },
+ "paypal.notifications.event-types.list": {
+  "webhook_id": [
+   "paypal.notifications.webhooks.list",
+   "paypal.notifications.webhooks.post"
+  ]
+ },
+ "paypal.notifications.webhooks-events.get": {
+  "event_id": [
+   "paypal.notifications.webhooks-events.list",
+   "paypal.notifications.simulate-event.post"
+  ]
+ },
+ "paypal.notifications.webhooks-events.resend": {
+  "event_id": [
+   "paypal.notifications.webhooks-events.list",
+   "paypal.notifications.simulate-event.post"
+  ]
+ },
+ "paypal.notifications.webhooks.delete": {
+  "webhook_id": [
+   "paypal.notifications.webhooks.list",
+   "paypal.notifications.webhooks.post"
+  ]
+ },
+ "paypal.notifications.webhooks.get": {
+  "webhook_id": [
+   "paypal.notifications.webhooks.list",
+   "paypal.notifications.webhooks.post"
+  ]
+ },
+ "paypal.notifications.webhooks.update": {
+  "webhook_id": [
+   "paypal.notifications.webhooks.list",
+   "paypal.notifications.webhooks.post"
+  ]
+ },
+ "paypal.payments.authorizations.capture": {
+  "authorization_id": [
+   "paypal.checkout.orders.authorize",
+   "paypal.payments.authorizations.reauthorize"
+  ]
+ },
+ "paypal.payments.authorizations.get": {
+  "authorization_id": [
+   "paypal.checkout.orders.authorize",
+   "paypal.payments.authorizations.reauthorize"
+  ]
+ },
+ "paypal.payments.authorizations.reauthorize": {
+  "authorization_id": [
+   "paypal.checkout.orders.authorize"
+  ]
+ },
+ "paypal.payments.authorizations.void": {
+  "authorization_id": [
+   "paypal.checkout.orders.authorize",
+   "paypal.payments.authorizations.reauthorize"
+  ]
+ },
+ "paypal.payments.captures.get": {
+  "capture_id": [
+   "paypal.reporting.search.get",
+   "paypal.checkout.orders.capture",
+   "paypal.payments.authorizations.capture"
+  ]
+ },
+ "paypal.payments.captures.refund": {
+  "capture_id": [
+   "paypal.reporting.search.get",
+   "paypal.checkout.orders.capture",
+   "paypal.payments.authorizations.capture"
+  ]
+ },
+ "paypal.payouts.payouts.get": {
+  "payout_id": [
+   "paypal.payouts.payouts.post"
+  ]
+ },
+ "paypal.subscriptions.plans.activate": {
+  "plan_id": [
+   "paypal.subscriptions.plans.list",
+   "paypal.subscriptions.plans.create"
+  ]
+ },
+ "paypal.subscriptions.plans.deactivate": {
+  "plan_id": [
+   "paypal.subscriptions.plans.list",
+   "paypal.subscriptions.plans.create"
+  ]
+ },
+ "paypal.subscriptions.plans.get": {
+  "plan_id": [
+   "paypal.subscriptions.plans.list",
+   "paypal.subscriptions.plans.create"
+  ]
+ },
+ "paypal.subscriptions.plans.patch": {
+  "plan_id": [
+   "paypal.subscriptions.plans.list",
+   "paypal.subscriptions.plans.create"
+  ]
+ },
+ "paypal.subscriptions.plans.update-pricing-schemes": {
+  "plan_id": [
+   "paypal.subscriptions.plans.list",
+   "paypal.subscriptions.plans.create"
+  ]
+ },
+ "paypal.subscriptions.subscriptions.activate": {
+  "subscription_id": [
+   "paypal.subscriptions.subscriptions.create"
+  ]
+ },
+ "paypal.subscriptions.subscriptions.cancel": {
+  "subscription_id": [
+   "paypal.subscriptions.subscriptions.create"
+  ]
+ },
+ "paypal.subscriptions.subscriptions.capture": {
+  "subscription_id": [
+   "paypal.subscriptions.subscriptions.create"
+  ]
+ },
+ "paypal.subscriptions.subscriptions.get": {
+  "subscription_id": [
+   "paypal.subscriptions.subscriptions.create"
+  ]
+ },
+ "paypal.subscriptions.subscriptions.patch": {
+  "subscription_id": [
+   "paypal.subscriptions.subscriptions.create"
+  ]
+ },
+ "paypal.subscriptions.subscriptions.revise": {
+  "subscription_id": [
+   "paypal.subscriptions.subscriptions.create"
+  ]
+ },
+ "paypal.subscriptions.subscriptions.suspend": {
+  "subscription_id": [
+   "paypal.subscriptions.subscriptions.create"
+  ]
+ },
+ "paypal.subscriptions.subscriptions.transactions": {
+  "subscription_id": [
+   "paypal.subscriptions.subscriptions.create"
+  ]
+ },
+ "paypal.tracking.trackers.get": {
+  "tracker_id": [
+   "paypal.tracking.trackers-batch.get",
+   "paypal.tracking.trackers.post"
+  ]
+ },
+ "paypal.tracking.trackers.put": {
+  "tracker_id": [
+   "paypal.tracking.trackers-batch.get",
+   "paypal.tracking.trackers.post"
+  ]
+ },
+ "plaid.fdxConsentsGet": {
+  "consent_id": [
+   "plaid.fdxConsentsList"
+  ]
+ },
+ "plaid.fdxConsentsRevocationGet": {
+  "consent_id": [
+   "plaid.fdxConsentsList"
+  ]
+ },
+ "plaid.fdxConsentsRevoke": {
+  "consent_id": [
+   "plaid.fdxConsentsList"
+  ]
+ },
+ "plaid.getRecipient": {
+  "recipient_id": [
+   "plaid.getRecipients"
+  ]
+ },
+ "polygon.GetEvents": {
+  "ticker_id": [
+   "polygon.GetCryptoSnapshotTickers",
+   "polygon.GetForexSnapshotTickers",
+   "polygon.GetStocksSnapshotTickers"
+  ]
+ },
+ "polygon.GetFiling": {
+  "filing_id": [
+   "polygon.ListFilings"
+  ]
+ },
+ "polygon.GetFilingFile": {
+  "file_id": [
+   "polygon.ListFilingFiles"
+  ],
+  "filing_id": [
+   "polygon.ListFilings"
+  ]
+ },
+ "polygon.ListFilingFiles": {
+  "filing_id": [
+   "polygon.ListFilings"
+  ]
+ },
+ "square.AcceptDispute": {
+  "dispute_id": [
+   "square.ListDisputes"
+  ]
+ },
+ "square.AccumulateLoyaltyPoints": {
+  "account_id": [
+   "square.CreateBankAccount",
+   "square.CreateLoyaltyAccount",
+   "square.ListBankAccounts"
+  ]
+ },
+ "square.AddGroupToCustomer": {
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ],
+  "group_id": [
+   "square.CreateCustomerGroup",
+   "square.ListCustomerGroups"
+  ]
+ },
+ "square.AdjustLoyaltyPoints": {
+  "account_id": [
+   "square.CreateBankAccount",
+   "square.CreateLoyaltyAccount",
+   "square.ListBankAccounts"
+  ]
+ },
+ "square.CalculateLoyaltyPoints": {
+  "program_id": [
+   "square.ListLoyaltyPrograms"
+  ]
+ },
+ "square.CancelBooking": {
+  "booking_id": [
+   "square.CreateBooking",
+   "square.ListBookings"
+  ]
+ },
+ "square.CancelInvoice": {
+  "invoice_id": [
+   "square.CreateInvoice",
+   "square.ListInvoices"
+  ]
+ },
+ "square.CancelLoyaltyPromotion": {
+  "program_id": [
+   "square.ListLoyaltyPrograms"
+  ],
+  "promotion_id": [
+   "square.CreateLoyaltyPromotion",
+   "square.ListLoyaltyPromotions"
+  ]
+ },
+ "square.CancelPayment": {
+  "payment_id": [
+   "square.CreatePayment",
+   "square.ListPayments"
+  ]
+ },
+ "square.CancelSubscription": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.CancelTerminalAction": {
+  "action_id": [
+   "square.CreateTerminalAction"
+  ]
+ },
+ "square.CancelTerminalCheckout": {
+  "checkout_id": [
+   "square.CreateCheckout",
+   "square.CreateTerminalCheckout"
+  ]
+ },
+ "square.ChangeBillingAnchorDate": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.CompletePayment": {
+  "payment_id": [
+   "square.CreatePayment",
+   "square.ListPayments"
+  ]
+ },
+ "square.CreateCheckout": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.CreateCustomerCard": {
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ]
+ },
+ "square.CreateDisputeEvidenceFile": {
+  "dispute_id": [
+   "square.ListDisputes"
+  ]
+ },
+ "square.CreateDisputeEvidenceText": {
+  "dispute_id": [
+   "square.ListDisputes"
+  ]
+ },
+ "square.CreateInvoiceAttachment": {
+  "invoice_id": [
+   "square.CreateInvoice",
+   "square.ListInvoices"
+  ]
+ },
+ "square.CreateLoyaltyPromotion": {
+  "program_id": [
+   "square.ListLoyaltyPrograms"
+  ]
+ },
+ "square.DeleteBookingCustomAttribute": {
+  "booking_id": [
+   "square.CreateBooking",
+   "square.ListBookings"
+  ]
+ },
+ "square.DeleteCatalogObject": {
+  "object_id": [
+   "square.UpsertCatalogObject"
+  ]
+ },
+ "square.DeleteCustomer": {
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ]
+ },
+ "square.DeleteCustomerCard": {
+  "card_id": [
+   "square.CreateCard",
+   "square.CreateCustomerCard",
+   "square.CreateGiftCard"
+  ],
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ]
+ },
+ "square.DeleteCustomerCustomAttribute": {
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ]
+ },
+ "square.DeleteCustomerGroup": {
+  "group_id": [
+   "square.CreateCustomerGroup",
+   "square.ListCustomerGroups"
+  ]
+ },
+ "square.DeleteDisputeEvidence": {
+  "dispute_id": [
+   "square.ListDisputes"
+  ],
+  "evidence_id": [
+   "square.ListDisputeEvidence",
+   "square.SubmitEvidence"
+  ]
+ },
+ "square.DeleteInvoice": {
+  "invoice_id": [
+   "square.CreateInvoice",
+   "square.ListInvoices"
+  ]
+ },
+ "square.DeleteInvoiceAttachment": {
+  "attachment_id": [
+   "square.CreateInvoiceAttachment"
+  ],
+  "invoice_id": [
+   "square.CreateInvoice",
+   "square.ListInvoices"
+  ]
+ },
+ "square.DeleteLocationCustomAttribute": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.DeleteLoyaltyReward": {
+  "reward_id": [
+   "square.CreateLoyaltyReward"
+  ]
+ },
+ "square.DeleteMerchantCustomAttribute": {
+  "merchant_id": [
+   "square.ListMerchants"
+  ]
+ },
+ "square.DeleteOrderCustomAttribute": {
+  "order_id": [
+   "square.CreateOrder",
+   "square.CreateTransferOrder",
+   "square.V1ListOrders"
+  ]
+ },
+ "square.DeleteShift": {
+  "shift_id": [
+   "square.CreateScheduledShift",
+   "square.CreateShift",
+   "square.ListCashDrawerShifts"
+  ]
+ },
+ "square.DeleteSnippet": {
+  "site_id": [
+   "square.ListSites"
+  ]
+ },
+ "square.DeleteSubscriptionAction": {
+  "action_id": [
+   "square.CreateTerminalAction"
+  ],
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.DeleteTimecard": {
+  "timecard_id": [
+   "square.CreateTimecard"
+  ]
+ },
+ "square.DeleteWebhookSubscription": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.DisableCard": {
+  "card_id": [
+   "square.CreateCard",
+   "square.CreateCustomerCard",
+   "square.CreateGiftCard"
+  ]
+ },
+ "square.DismissTerminalAction": {
+  "action_id": [
+   "square.CreateTerminalAction"
+  ]
+ },
+ "square.DismissTerminalCheckout": {
+  "checkout_id": [
+   "square.CreateCheckout",
+   "square.CreateTerminalCheckout"
+  ]
+ },
+ "square.GetDevice": {
+  "device_id": [
+   "square.ListDevices"
+  ]
+ },
+ "square.GetDeviceCode": {
+  "code_id": [
+   "square.CreateDeviceCode",
+   "square.ListDeviceCodes"
+  ]
+ },
+ "square.GetInvoice": {
+  "invoice_id": [
+   "square.CreateInvoice",
+   "square.ListInvoices"
+  ]
+ },
+ "square.GetPayment": {
+  "payment_id": [
+   "square.CreatePayment",
+   "square.ListPayments"
+  ]
+ },
+ "square.GetPaymentRefund": {
+  "refund_id": [
+   "square.CreateTerminalRefund",
+   "square.ListPaymentRefunds"
+  ]
+ },
+ "square.GetPayout": {
+  "payout_id": [
+   "square.ListPayouts"
+  ]
+ },
+ "square.GetShift": {
+  "shift_id": [
+   "square.CreateScheduledShift",
+   "square.CreateShift",
+   "square.ListCashDrawerShifts"
+  ]
+ },
+ "square.GetTerminalAction": {
+  "action_id": [
+   "square.CreateTerminalAction"
+  ]
+ },
+ "square.GetTerminalCheckout": {
+  "checkout_id": [
+   "square.CreateCheckout",
+   "square.CreateTerminalCheckout"
+  ]
+ },
+ "square.ListBookingCustomAttributes": {
+  "booking_id": [
+   "square.CreateBooking",
+   "square.ListBookings"
+  ]
+ },
+ "square.ListCashDrawerShiftEvents": {
+  "shift_id": [
+   "square.CreateScheduledShift",
+   "square.CreateShift",
+   "square.ListCashDrawerShifts"
+  ]
+ },
+ "square.ListCustomerCustomAttributes": {
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ]
+ },
+ "square.ListDisputeEvidence": {
+  "dispute_id": [
+   "square.ListDisputes"
+  ]
+ },
+ "square.ListLocationCustomAttributes": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.ListLoyaltyPromotions": {
+  "program_id": [
+   "square.ListLoyaltyPrograms"
+  ]
+ },
+ "square.ListMerchantCustomAttributes": {
+  "merchant_id": [
+   "square.ListMerchants"
+  ]
+ },
+ "square.ListOrderCustomAttributes": {
+  "order_id": [
+   "square.CreateOrder",
+   "square.CreateTransferOrder",
+   "square.V1ListOrders"
+  ]
+ },
+ "square.ListPayoutEntries": {
+  "payout_id": [
+   "square.ListPayouts"
+  ]
+ },
+ "square.ListSubscriptionEvents": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.ListTransactions": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.PauseSubscription": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.PayOrder": {
+  "order_id": [
+   "square.CreateOrder",
+   "square.CreateTransferOrder",
+   "square.V1ListOrders"
+  ]
+ },
+ "square.PublishInvoice": {
+  "invoice_id": [
+   "square.CreateInvoice",
+   "square.ListInvoices"
+  ]
+ },
+ "square.RedeemLoyaltyReward": {
+  "reward_id": [
+   "square.CreateLoyaltyReward"
+  ]
+ },
+ "square.RemoveGroupFromCustomer": {
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ],
+  "group_id": [
+   "square.CreateCustomerGroup",
+   "square.ListCustomerGroups"
+  ]
+ },
+ "square.ResumeSubscription": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.RetrieveBooking": {
+  "booking_id": [
+   "square.CreateBooking",
+   "square.ListBookings"
+  ]
+ },
+ "square.RetrieveBookingCustomAttribute": {
+  "booking_id": [
+   "square.CreateBooking",
+   "square.ListBookings"
+  ]
+ },
+ "square.RetrieveCard": {
+  "card_id": [
+   "square.CreateCard",
+   "square.CreateCustomerCard",
+   "square.CreateGiftCard"
+  ]
+ },
+ "square.RetrieveCashDrawerShift": {
+  "shift_id": [
+   "square.CreateScheduledShift",
+   "square.CreateShift",
+   "square.ListCashDrawerShifts"
+  ]
+ },
+ "square.RetrieveCatalogObject": {
+  "object_id": [
+   "square.UpsertCatalogObject"
+  ]
+ },
+ "square.RetrieveChannel": {
+  "channel_id": [
+   "square.ListChannels"
+  ]
+ },
+ "square.RetrieveCustomer": {
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ]
+ },
+ "square.RetrieveCustomerCustomAttribute": {
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ]
+ },
+ "square.RetrieveCustomerGroup": {
+  "group_id": [
+   "square.CreateCustomerGroup",
+   "square.ListCustomerGroups"
+  ]
+ },
+ "square.RetrieveCustomerSegment": {
+  "segment_id": [
+   "square.ListCustomerSegments"
+  ]
+ },
+ "square.RetrieveDispute": {
+  "dispute_id": [
+   "square.ListDisputes"
+  ]
+ },
+ "square.RetrieveDisputeEvidence": {
+  "dispute_id": [
+   "square.ListDisputes"
+  ],
+  "evidence_id": [
+   "square.ListDisputeEvidence",
+   "square.SubmitEvidence"
+  ]
+ },
+ "square.RetrieveEmployee": {
+  "employee_id": [
+   "square.ListEmployees"
+  ]
+ },
+ "square.RetrieveJob": {
+  "job_id": [
+   "square.CreateJob",
+   "square.ListJobs"
+  ]
+ },
+ "square.RetrieveLocation": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.RetrieveLocationBookingProfile": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.RetrieveLocationCustomAttribute": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.RetrieveLocationSettings": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.RetrieveLoyaltyAccount": {
+  "account_id": [
+   "square.CreateBankAccount",
+   "square.CreateLoyaltyAccount",
+   "square.ListBankAccounts"
+  ]
+ },
+ "square.RetrieveLoyaltyProgram": {
+  "program_id": [
+   "square.ListLoyaltyPrograms"
+  ]
+ },
+ "square.RetrieveLoyaltyPromotion": {
+  "program_id": [
+   "square.ListLoyaltyPrograms"
+  ],
+  "promotion_id": [
+   "square.CreateLoyaltyPromotion",
+   "square.ListLoyaltyPromotions"
+  ]
+ },
+ "square.RetrieveLoyaltyReward": {
+  "reward_id": [
+   "square.CreateLoyaltyReward"
+  ]
+ },
+ "square.RetrieveMerchant": {
+  "merchant_id": [
+   "square.ListMerchants"
+  ]
+ },
+ "square.RetrieveMerchantCustomAttribute": {
+  "merchant_id": [
+   "square.ListMerchants"
+  ]
+ },
+ "square.RetrieveOrder": {
+  "order_id": [
+   "square.CreateOrder",
+   "square.CreateTransferOrder",
+   "square.V1ListOrders"
+  ]
+ },
+ "square.RetrieveOrderCustomAttribute": {
+  "order_id": [
+   "square.CreateOrder",
+   "square.CreateTransferOrder",
+   "square.V1ListOrders"
+  ]
+ },
+ "square.RetrieveSnippet": {
+  "site_id": [
+   "square.ListSites"
+  ]
+ },
+ "square.RetrieveSubscription": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.RetrieveTimecard": {
+  "timecard_id": [
+   "square.CreateTimecard"
+  ]
+ },
+ "square.RetrieveTransaction": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ],
+  "transaction_id": [
+   "square.ListTransactions"
+  ]
+ },
+ "square.RetrieveWebhookSubscription": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.SubmitEvidence": {
+  "dispute_id": [
+   "square.ListDisputes"
+  ]
+ },
+ "square.SwapPlan": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.TestWebhookSubscription": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.UpdateBooking": {
+  "booking_id": [
+   "square.CreateBooking",
+   "square.ListBookings"
+  ]
+ },
+ "square.UpdateCatalogImage": {
+  "image_id": [
+   "square.CreateCatalogImage"
+  ]
+ },
+ "square.UpdateCustomer": {
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ]
+ },
+ "square.UpdateCustomerGroup": {
+  "group_id": [
+   "square.CreateCustomerGroup",
+   "square.ListCustomerGroups"
+  ]
+ },
+ "square.UpdateInvoice": {
+  "invoice_id": [
+   "square.CreateInvoice",
+   "square.ListInvoices"
+  ]
+ },
+ "square.UpdateJob": {
+  "job_id": [
+   "square.CreateJob",
+   "square.ListJobs"
+  ]
+ },
+ "square.UpdateLocation": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.UpdateLocationSettings": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.UpdateOrder": {
+  "order_id": [
+   "square.CreateOrder",
+   "square.CreateTransferOrder",
+   "square.V1ListOrders"
+  ]
+ },
+ "square.UpdatePayment": {
+  "payment_id": [
+   "square.CreatePayment",
+   "square.ListPayments"
+  ]
+ },
+ "square.UpdateShift": {
+  "shift_id": [
+   "square.CreateScheduledShift",
+   "square.CreateShift",
+   "square.ListCashDrawerShifts"
+  ]
+ },
+ "square.UpdateSubscription": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.UpdateTimecard": {
+  "timecard_id": [
+   "square.CreateTimecard"
+  ]
+ },
+ "square.UpdateWebhookSubscription": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.UpdateWebhookSubscriptionSignatureKey": {
+  "subscription_id": [
+   "square.CreateSubscription",
+   "square.CreateWebhookSubscription",
+   "square.ListWebhookSubscriptions"
+  ]
+ },
+ "square.UpsertBookingCustomAttribute": {
+  "booking_id": [
+   "square.CreateBooking",
+   "square.ListBookings"
+  ]
+ },
+ "square.UpsertCustomerCustomAttribute": {
+  "customer_id": [
+   "square.CreateCustomer",
+   "square.LinkCustomerToGiftCard",
+   "square.ListCustomers"
+  ]
+ },
+ "square.UpsertLocationCustomAttribute": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.UpsertMerchantCustomAttribute": {
+  "merchant_id": [
+   "square.ListMerchants"
+  ]
+ },
+ "square.UpsertOrderCustomAttribute": {
+  "order_id": [
+   "square.CreateOrder",
+   "square.CreateTransferOrder",
+   "square.V1ListOrders"
+  ]
+ },
+ "square.UpsertSnippet": {
+  "site_id": [
+   "square.ListSites"
+  ]
+ },
+ "square.V1ListOrders": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ]
+ },
+ "square.V1RetrieveOrder": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ],
+  "order_id": [
+   "square.CreateOrder",
+   "square.CreateTransferOrder",
+   "square.V1ListOrders"
+  ]
+ },
+ "square.V1UpdateOrder": {
+  "location_id": [
+   "square.CreateLocation",
+   "square.ListLocations"
+  ],
+  "order_id": [
+   "square.CreateOrder",
+   "square.CreateTransferOrder",
+   "square.V1ListOrders"
+  ]
+ },
+ "stripe.DeleteCustomersCustomerCardsId": {
+  "card_id": [
+   "stripe.GetCustomersCustomerCards",
+   "stripe.GetIssuingCards",
+   "stripe.PostCustomersCustomerCards"
+  ]
+ },
+ "stripe.DeleteCustomersCustomerSourcesId": {
+  "source_id": [
+   "stripe.GetCustomersCustomerSources",
+   "stripe.PostCustomersCustomerSources",
+   "stripe.PostSources"
+  ]
+ },
+ "stripe.DeleteProductsId": {
+  "product_id": [
+   "stripe.GetClimateProducts",
+   "stripe.GetProducts",
+   "stripe.PostProducts"
+  ]
+ },
+ "stripe.DeleteProductsProductFeaturesId": {
+  "feature_id": [
+   "stripe.GetEntitlementsFeatures",
+   "stripe.GetProductsProductFeatures",
+   "stripe.GetTreasuryFinancialAccountsFinancialAccountFeatures"
+  ]
+ },
+ "stripe.GetApplicationFeesFeeRefundsId": {
+  "refund_id": [
+   "stripe.GetApplicationFeesIdRefunds",
+   "stripe.GetChargesChargeRefunds",
+   "stripe.GetRefunds"
+  ]
+ },
+ "stripe.GetAppsInstallsId": {
+  "install_id": [
+   "stripe.GetAppsInstalls",
+   "stripe.PostAppsInstalls"
+  ]
+ },
+ "stripe.GetBalanceHistoryId": {
+  "history_id": [
+   "stripe.GetBalanceHistory"
+  ]
+ },
+ "stripe.GetBillingAlertsId": {
+  "alert_id": [
+   "stripe.GetBillingAlerts",
+   "stripe.PostBillingAlerts"
+  ]
+ },
+ "stripe.GetBillingMetersId": {
+  "meter_id": [
+   "stripe.GetBillingMeters",
+   "stripe.PostBillingMeters"
+  ]
+ },
+ "stripe.GetBillingMetersIdEventSummaries": {
+  "meter_id": [
+   "stripe.GetBillingMeters",
+   "stripe.PostBillingMeters"
+  ]
+ },
+ "stripe.GetCustomersCustomerCardsId": {
+  "card_id": [
+   "stripe.GetCustomersCustomerCards",
+   "stripe.GetIssuingCards",
+   "stripe.PostCustomersCustomerCards"
+  ]
+ },
+ "stripe.GetCustomersCustomerSourcesId": {
+  "source_id": [
+   "stripe.GetCustomersCustomerSources",
+   "stripe.PostCustomersCustomerSources",
+   "stripe.PostSources"
+  ]
+ },
+ "stripe.GetEntitlementsFeaturesId": {
+  "feature_id": [
+   "stripe.GetEntitlementsFeatures",
+   "stripe.GetProductsProductFeatures",
+   "stripe.GetTreasuryFinancialAccountsFinancialAccountFeatures"
+  ]
+ },
+ "stripe.GetEventsId": {
+  "event_id": [
+   "stripe.GetEvents",
+   "stripe.PostBillingMeterEvents"
+  ]
+ },
+ "stripe.GetExchangeRatesRateId": {
+  "rate_id": [
+   "stripe.GetExchangeRates",
+   "stripe.GetShippingRates",
+   "stripe.GetTaxRates"
+  ]
+ },
+ "stripe.GetForwardingRequestsId": {
+  "request_id": [
+   "stripe.GetForwardingRequests",
+   "stripe.PostForwardingRequests"
+  ]
+ },
+ "stripe.GetProductsId": {
+  "product_id": [
+   "stripe.GetClimateProducts",
+   "stripe.GetProducts",
+   "stripe.PostProducts"
+  ]
+ },
+ "stripe.GetProductsProductFeaturesId": {
+  "feature_id": [
+   "stripe.GetEntitlementsFeatures",
+   "stripe.GetProductsProductFeatures",
+   "stripe.GetTreasuryFinancialAccountsFinancialAccountFeatures"
+  ]
+ },
+ "stripe.GetTaxRegistrationsId": {
+  "registration_id": [
+   "stripe.GetTaxRegistrations",
+   "stripe.PostTaxRegistrations"
+  ]
+ },
+ "stripe.GetTransfersIdReversals": {
+  "transfer_id": [
+   "stripe.GetTransfers",
+   "stripe.GetTreasuryInboundTransfers",
+   "stripe.GetTreasuryOutboundTransfers"
+  ]
+ },
+ "stripe.GetTransfersTransferReversalsId": {
+  "reversal_id": [
+   "stripe.GetTransfersIdReversals",
+   "stripe.GetTreasuryCreditReversals",
+   "stripe.GetTreasuryDebitReversals"
+  ]
+ },
+ "stripe.GetTreasuryTransactionsId": {
+  "transaction_id": [
+   "stripe.GetBalanceTransactions",
+   "stripe.GetBillingCreditBalanceTransactions",
+   "stripe.GetCustomersCustomerBalanceTransactions"
+  ]
+ },
+ "stripe.PostApplicationFeesFeeRefundsId": {
+  "refund_id": [
+   "stripe.GetApplicationFeesIdRefunds",
+   "stripe.GetChargesChargeRefunds",
+   "stripe.GetRefunds"
+  ]
+ },
+ "stripe.PostAppsInstallsId": {
+  "install_id": [
+   "stripe.GetAppsInstalls",
+   "stripe.PostAppsInstalls"
+  ]
+ },
+ "stripe.PostAppsInstallsIdUninstall": {
+  "install_id": [
+   "stripe.GetAppsInstalls",
+   "stripe.PostAppsInstalls"
+  ]
+ },
+ "stripe.PostBillingAlertsIdActivate": {
+  "alert_id": [
+   "stripe.GetBillingAlerts",
+   "stripe.PostBillingAlerts"
+  ]
+ },
+ "stripe.PostBillingAlertsIdArchive": {
+  "alert_id": [
+   "stripe.GetBillingAlerts",
+   "stripe.PostBillingAlerts"
+  ]
+ },
+ "stripe.PostBillingAlertsIdDeactivate": {
+  "alert_id": [
+   "stripe.GetBillingAlerts",
+   "stripe.PostBillingAlerts"
+  ]
+ },
+ "stripe.PostBillingMetersId": {
+  "meter_id": [
+   "stripe.GetBillingMeters",
+   "stripe.PostBillingMeters"
+  ]
+ },
+ "stripe.PostBillingMetersIdDeactivate": {
+  "meter_id": [
+   "stripe.GetBillingMeters",
+   "stripe.PostBillingMeters"
+  ]
+ },
+ "stripe.PostBillingMetersIdReactivate": {
+  "meter_id": [
+   "stripe.GetBillingMeters",
+   "stripe.PostBillingMeters"
+  ]
+ },
+ "stripe.PostCustomersCustomerCardsId": {
+  "card_id": [
+   "stripe.GetCustomersCustomerCards",
+   "stripe.GetIssuingCards",
+   "stripe.PostCustomersCustomerCards"
+  ]
+ },
+ "stripe.PostCustomersCustomerSourcesId": {
+  "source_id": [
+   "stripe.GetCustomersCustomerSources",
+   "stripe.PostCustomersCustomerSources",
+   "stripe.PostSources"
+  ]
+ },
+ "stripe.PostCustomersCustomerSourcesIdVerify": {
+  "source_id": [
+   "stripe.GetCustomersCustomerSources",
+   "stripe.PostCustomersCustomerSources",
+   "stripe.PostSources"
+  ]
+ },
+ "stripe.PostEntitlementsFeaturesId": {
+  "feature_id": [
+   "stripe.GetEntitlementsFeatures",
+   "stripe.GetProductsProductFeatures",
+   "stripe.GetTreasuryFinancialAccountsFinancialAccountFeatures"
+  ]
+ },
+ "stripe.PostProductsId": {
+  "product_id": [
+   "stripe.GetClimateProducts",
+   "stripe.GetProducts",
+   "stripe.PostProducts"
+  ]
+ },
+ "stripe.PostTaxRegistrationsId": {
+  "registration_id": [
+   "stripe.GetTaxRegistrations",
+   "stripe.PostTaxRegistrations"
+  ]
+ },
+ "stripe.PostTransfersIdReversals": {
+  "transfer_id": [
+   "stripe.GetTransfers",
+   "stripe.GetTreasuryInboundTransfers",
+   "stripe.GetTreasuryOutboundTransfers"
+  ]
+ },
+ "stripe.PostTransfersTransferReversalsId": {
+  "reversal_id": [
+   "stripe.GetTransfersIdReversals",
+   "stripe.GetTreasuryCreditReversals",
+   "stripe.GetTreasuryDebitReversals"
+  ]
+ },
+ "xero.createAccountAttachmentByFileName": {
+  "account_id": [
+   "xero.createAccount",
+   "xero.getAccounts"
+  ]
+ },
+ "xero.createContactAttachmentByFileName": {
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.createContactHistory": {
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.createInvoiceAttachmentByFileName": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.createInvoiceHistory": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.createItemHistory": {
+  "item_id": [
+   "xero.createItems",
+   "xero.getItems",
+   "xero.updateOrCreateItems"
+  ]
+ },
+ "xero.createOverpaymentAllocations": {
+  "overpayment_id": [
+   "xero.getOverpayments"
+  ]
+ },
+ "xero.createOverpaymentHistory": {
+  "overpayment_id": [
+   "xero.getOverpayments"
+  ]
+ },
+ "xero.createPaymentHistory": {
+  "payment_id": [
+   "xero.createBatchPayment",
+   "xero.createPayment",
+   "xero.createPayments"
+  ]
+ },
+ "xero.createPrepaymentAllocations": {
+  "prepayment_id": [
+   "xero.getPrepayments"
+  ]
+ },
+ "xero.createPrepaymentHistory": {
+  "prepayment_id": [
+   "xero.getPrepayments"
+  ]
+ },
+ "xero.createQuoteAttachmentByFileName": {
+  "quote_id": [
+   "xero.createQuotes",
+   "xero.getQuotes",
+   "xero.updateOrCreateQuotes"
+  ]
+ },
+ "xero.createQuoteHistory": {
+  "quote_id": [
+   "xero.createQuotes",
+   "xero.getQuotes",
+   "xero.updateOrCreateQuotes"
+  ]
+ },
+ "xero.createReceiptAttachmentByFileName": {
+  "receipt_id": [
+   "xero.createReceipt",
+   "xero.getReceipts"
+  ]
+ },
+ "xero.createReceiptHistory": {
+  "receipt_id": [
+   "xero.createReceipt",
+   "xero.getReceipts"
+  ]
+ },
+ "xero.deleteAccount": {
+  "account_id": [
+   "xero.createAccount",
+   "xero.getAccounts"
+  ]
+ },
+ "xero.deleteContactGroupContact": {
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.deleteCreditNoteAllocations": {
+  "allocation_id": [
+   "xero.createCreditNoteAllocation",
+   "xero.createOverpaymentAllocations",
+   "xero.createPrepaymentAllocations"
+  ]
+ },
+ "xero.deleteItem": {
+  "item_id": [
+   "xero.createItems",
+   "xero.getItems",
+   "xero.updateOrCreateItems"
+  ]
+ },
+ "xero.deleteOverpaymentAllocations": {
+  "allocation_id": [
+   "xero.createCreditNoteAllocation",
+   "xero.createOverpaymentAllocations",
+   "xero.createPrepaymentAllocations"
+  ],
+  "overpayment_id": [
+   "xero.getOverpayments"
+  ]
+ },
+ "xero.deletePayment": {
+  "payment_id": [
+   "xero.createBatchPayment",
+   "xero.createPayment",
+   "xero.createPayments"
+  ]
+ },
+ "xero.deletePrepaymentAllocations": {
+  "allocation_id": [
+   "xero.createCreditNoteAllocation",
+   "xero.createOverpaymentAllocations",
+   "xero.createPrepaymentAllocations"
+  ],
+  "prepayment_id": [
+   "xero.getPrepayments"
+  ]
+ },
+ "xero.emailInvoice": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.getAccount": {
+  "account_id": [
+   "xero.createAccount",
+   "xero.getAccounts"
+  ]
+ },
+ "xero.getAccountAttachmentByFileName": {
+  "account_id": [
+   "xero.createAccount",
+   "xero.getAccounts"
+  ]
+ },
+ "xero.getAccountAttachmentById": {
+  "account_id": [
+   "xero.createAccount",
+   "xero.getAccounts"
+  ],
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ]
+ },
+ "xero.getAccountAttachments": {
+  "account_id": [
+   "xero.createAccount",
+   "xero.getAccounts"
+  ]
+ },
+ "xero.getBankTransactionAttachmentById": {
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ]
+ },
+ "xero.getBankTransferAttachmentById": {
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ]
+ },
+ "xero.getBudget": {
+  "budget_id": [
+   "xero.getBudgets"
+  ]
+ },
+ "xero.getContact": {
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.getContactAttachmentByFileName": {
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.getContactAttachmentById": {
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ],
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.getContactAttachments": {
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.getContactCISSettings": {
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.getContactHistory": {
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.getCreditNoteAttachmentById": {
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ]
+ },
+ "xero.getInvoice": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.getInvoiceAsPdf": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.getInvoiceAttachmentByFileName": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.getInvoiceAttachmentById": {
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ],
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.getInvoiceAttachments": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.getInvoiceHistory": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.getItem": {
+  "item_id": [
+   "xero.createItems",
+   "xero.getItems",
+   "xero.updateOrCreateItems"
+  ]
+ },
+ "xero.getItemHistory": {
+  "item_id": [
+   "xero.createItems",
+   "xero.getItems",
+   "xero.updateOrCreateItems"
+  ]
+ },
+ "xero.getJournal": {
+  "journal_id": [
+   "xero.createManualJournals",
+   "xero.getJournals",
+   "xero.getManualJournals"
+  ]
+ },
+ "xero.getManualJournalAttachmentById": {
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ]
+ },
+ "xero.getOnlineInvoice": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.getOrganisationCISSettings": {
+  "organisation_id": [
+   "xero.getOrganisations"
+  ]
+ },
+ "xero.getOverpayment": {
+  "overpayment_id": [
+   "xero.getOverpayments"
+  ]
+ },
+ "xero.getOverpaymentHistory": {
+  "overpayment_id": [
+   "xero.getOverpayments"
+  ]
+ },
+ "xero.getPayment": {
+  "payment_id": [
+   "xero.createBatchPayment",
+   "xero.createPayment",
+   "xero.createPayments"
+  ]
+ },
+ "xero.getPaymentHistory": {
+  "payment_id": [
+   "xero.createBatchPayment",
+   "xero.createPayment",
+   "xero.createPayments"
+  ]
+ },
+ "xero.getPrepayment": {
+  "prepayment_id": [
+   "xero.getPrepayments"
+  ]
+ },
+ "xero.getPrepaymentHistory": {
+  "prepayment_id": [
+   "xero.getPrepayments"
+  ]
+ },
+ "xero.getPurchaseOrderAttachmentById": {
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ]
+ },
+ "xero.getQuote": {
+  "quote_id": [
+   "xero.createQuotes",
+   "xero.getQuotes",
+   "xero.updateOrCreateQuotes"
+  ]
+ },
+ "xero.getQuoteAsPdf": {
+  "quote_id": [
+   "xero.createQuotes",
+   "xero.getQuotes",
+   "xero.updateOrCreateQuotes"
+  ]
+ },
+ "xero.getQuoteAttachmentByFileName": {
+  "quote_id": [
+   "xero.createQuotes",
+   "xero.getQuotes",
+   "xero.updateOrCreateQuotes"
+  ]
+ },
+ "xero.getQuoteAttachmentById": {
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ],
+  "quote_id": [
+   "xero.createQuotes",
+   "xero.getQuotes",
+   "xero.updateOrCreateQuotes"
+  ]
+ },
+ "xero.getQuoteAttachments": {
+  "quote_id": [
+   "xero.createQuotes",
+   "xero.getQuotes",
+   "xero.updateOrCreateQuotes"
+  ]
+ },
+ "xero.getQuoteHistory": {
+  "quote_id": [
+   "xero.createQuotes",
+   "xero.getQuotes",
+   "xero.updateOrCreateQuotes"
+  ]
+ },
+ "xero.getReceipt": {
+  "receipt_id": [
+   "xero.createReceipt",
+   "xero.getReceipts"
+  ]
+ },
+ "xero.getReceiptAttachmentByFileName": {
+  "receipt_id": [
+   "xero.createReceipt",
+   "xero.getReceipts"
+  ]
+ },
+ "xero.getReceiptAttachmentById": {
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ],
+  "receipt_id": [
+   "xero.createReceipt",
+   "xero.getReceipts"
+  ]
+ },
+ "xero.getReceiptAttachments": {
+  "receipt_id": [
+   "xero.createReceipt",
+   "xero.getReceipts"
+  ]
+ },
+ "xero.getReceiptHistory": {
+  "receipt_id": [
+   "xero.createReceipt",
+   "xero.getReceipts"
+  ]
+ },
+ "xero.getRepeatingInvoiceAttachmentById": {
+  "attachment_id": [
+   "xero.getAccountAttachments",
+   "xero.getBankTransactionAttachments",
+   "xero.getBankTransferAttachments"
+  ]
+ },
+ "xero.getReportFromId": {
+  "report_id": [
+   "xero.getReportsList"
+  ]
+ },
+ "xero.getUser": {
+  "user_id": [
+   "xero.getUsers"
+  ]
+ },
+ "xero.updateAccount": {
+  "account_id": [
+   "xero.createAccount",
+   "xero.getAccounts"
+  ]
+ },
+ "xero.updateAccountAttachmentByFileName": {
+  "account_id": [
+   "xero.createAccount",
+   "xero.getAccounts"
+  ]
+ },
+ "xero.updateContact": {
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.updateContactAttachmentByFileName": {
+  "contact_id": [
+   "xero.createContactGroupContacts",
+   "xero.createContacts",
+   "xero.getContacts"
+  ]
+ },
+ "xero.updateInvoice": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.updateInvoiceAttachmentByFileName": {
+  "invoice_id": [
+   "xero.createInvoices",
+   "xero.createRepeatingInvoices",
+   "xero.getInvoices"
+  ]
+ },
+ "xero.updateItem": {
+  "item_id": [
+   "xero.createItems",
+   "xero.getItems",
+   "xero.updateOrCreateItems"
+  ]
+ },
+ "xero.updateQuote": {
+  "quote_id": [
+   "xero.createQuotes",
+   "xero.getQuotes",
+   "xero.updateOrCreateQuotes"
+  ]
+ },
+ "xero.updateQuoteAttachmentByFileName": {
+  "quote_id": [
+   "xero.createQuotes",
+   "xero.getQuotes",
+   "xero.updateOrCreateQuotes"
+  ]
+ },
+ "xero.updateReceipt": {
+  "receipt_id": [
+   "xero.createReceipt",
+   "xero.getReceipts"
+  ]
+ },
+ "xero.updateReceiptAttachmentByFileName": {
+  "receipt_id": [
+   "xero.createReceipt",
+   "xero.getReceipts"
+  ]
+ }
+}

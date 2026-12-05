@@ -1,0 +1,166 @@
+{
+ "id": "paypal.checkout.orders.trackers.patch",
+ "method": "PATCH",
+ "path": "/v2/checkout/orders/{id}/trackers/{tracker_id}",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the order that the tracking information is associated with."
+  },
+  {
+   "name": "tracker_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The order tracking ID."
+  },
+  {
+   "name": "PayPal-Auth-Assertion",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+  }
+ ],
+ "body": {
+  "title": "Patch Request",
+  "description": "An array of JSON patch objects to apply partial updates to resources.",
+  "type": "array",
+  "minItems": 0,
+  "maxItems": 32767,
+  "items": {
+   "allOf": [
+    {
+     "title": "Patch",
+     "description": "The JSON patch object to apply partial updates to resources.",
+     "type": "object",
+     "required": [
+      "op"
+     ],
+     "properties": {
+      "op": {
+       "description": "The operation.",
+       "type": "string",
+       "enum": [
+        "add",
+        "remove",
+        "replace",
+        "move",
+        "copy",
+        "test"
+       ]
+      },
+      "path": {
+       "description": "The <a href=\"https://tools.ietf.org/html/rfc6901\">JSON Pointer</a> to the target document location at which to complete the operation.",
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 2147483647,
+       "pattern": "^[\\S\\s]*$"
+      },
+      "value": {
+       "title": "Patch Value",
+       "description": "The value to apply. The <code>remove</code>, <code>copy</code>, and <code>move</code> operations do not require a value. Since <a href=\"https://www.rfc-editor.org/rfc/rfc6902\">JSON Patch</a> allows any type for <code>value</code>, the <code>type</code> property is not specified."
+      },
+      "from": {
+       "description": "The <a href=\"https://tools.ietf.org/html/rfc6901\">JSON Pointer</a> to the target document location from which to move the value. Required for the <code>move</code> operation.",
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 2147483647,
+       "pattern": "^[\\S\\s]*$"
+      }
+     }
+    },
+    {
+     "title": "patch"
+    }
+   ]
+  }
+ },
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__checkout__orders__trackers__patch",
+   "description": "Update or cancel tracking information for an order Updates or cancels the tracking information for a PayPal order, by ID. Updatable attributes or objects: Attribute Op Notes items replace Using replace op for items will replace the entire items object with the value sent in request. notify_payer replace, add status replace Only patching status to CANCELLED is currently supported.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the order that the tracking information is associated with."
+     },
+     "tracker_id": {
+      "type": "string",
+      "description": "The order tracking ID."
+     },
+     "PayPal-Auth-Assertion": {
+      "type": "string",
+      "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+     },
+     "body": {
+      "title": "Patch Request",
+      "description": "An array of JSON patch objects to apply partial updates to resources.",
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 32767,
+      "items": {
+       "allOf": [
+        {
+         "title": "Patch",
+         "description": "The JSON patch object to apply partial updates to resources.",
+         "type": "object",
+         "required": [
+          "op"
+         ],
+         "properties": {
+          "op": {
+           "description": "The operation.",
+           "type": "string",
+           "enum": [
+            "add",
+            "remove",
+            "replace",
+            "move",
+            "copy",
+            "test"
+           ]
+          },
+          "path": {
+           "description": "The <a href=\"https://tools.ietf.org/html/rfc6901\">JSON Pointer</a> to the target document location at which to complete the operation.",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "value": {
+           "title": "Patch Value",
+           "description": "The value to apply. The <code>remove</code>, <code>copy</code>, and <code>move</code> operations do not require a value. Since <a href=\"https://www.rfc-editor.org/rfc/rfc6902\">JSON Patch</a> allows any type for <code>value</code>, the <code>type</code> property is not specified."
+          },
+          "from": {
+           "description": "The <a href=\"https://tools.ietf.org/html/rfc6901\">JSON Pointer</a> to the target document location from which to move the value. Required for the <code>move</code> operation.",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$"
+          }
+         }
+        },
+        {
+         "title": "patch"
+        }
+       ]
+      }
+     }
+    },
+    "required": [
+     "id",
+     "tracker_id",
+     "body"
+    ]
+   }
+  }
+ }
+}

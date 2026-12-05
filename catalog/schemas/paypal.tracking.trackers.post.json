@@ -1,0 +1,79 @@
+{
+ "id": "paypal.tracking.trackers.post",
+ "method": "POST",
+ "path": "/v1/shipping/trackers",
+ "params": [],
+ "body": {
+  "type": "object",
+  "title": "Tracker Collection",
+  "description": "The add tracking information for one or more transactions response details.",
+  "properties": {
+   "trackers": {
+    "type": "object",
+    "description": "(nested schema trimmed)"
+   },
+   "links": {
+    "type": "object",
+    "description": "(nested schema trimmed)"
+   }
+  }
+ },
+ "response": {
+  "type": "object",
+  "title": "Tracker Identifier Collection",
+  "description": "The add tracking information for a PayPal transaction response details.",
+  "properties": {
+   "tracker_identifiers": {
+    "type": "array",
+    "description": "An array of tracking IDs.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 1,
+    "maxItems": 100
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 1,
+    "maxItems": 1
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__tracking__trackers__post",
+   "description": "Add tracking information for PayPal transaction Adds tracking information for a PayPal transaction.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "title": "Tracker Collection",
+      "description": "The add tracking information for one or more transactions response details.",
+      "properties": {
+       "trackers": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "links": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

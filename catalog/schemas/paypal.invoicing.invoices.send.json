@@ -1,0 +1,149 @@
+{
+ "id": "paypal.invoicing.invoices.send",
+ "method": "POST",
+ "path": "/v2/invoicing/invoices/{invoice_id}/send",
+ "params": [
+  {
+   "name": "invoice_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the draft invoice to delete."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "title": "Notification",
+  "description": "The email or SMS notification to send to the invoicer or payer on sending an invoice.",
+  "properties": {
+   "subject": {
+    "type": "string",
+    "description": "The subject of the email that is sent as a notification to the recipient.<blockquote><strong>Note:</strong> User-provided values for this field will not be honored and the subject will always be defaulted to a system-defined value.</blockquote>",
+    "pattern": "^[\\S\\s]*$",
+    "minLength": 0,
+    "maxLength": 4000
+   },
+   "note": {
+    "type": "string",
+    "description": "A note to the payer.<blockquote><strong>Note:</strong> User-provided values for this field will not be honored and the note will always be defaulted to a system-defined value.</blockquote>",
+    "pattern": "^[\\S\\s]*$",
+    "minLength": 0,
+    "maxLength": 4000
+   },
+   "send_to_invoicer": {
+    "type": "boolean",
+    "description": "Indicates whether to send a copy of the email to the merchant.",
+    "default": false
+   },
+   "send_to_recipient": {
+    "type": "boolean",
+    "description": "Indicates whether to send a copy of the email to the recipient.",
+    "default": true
+   },
+   "additional_recipients": {
+    "type": "array",
+    "minItems": 0,
+    "maxItems": 100,
+    "description": "An array of one or more CC: emails to which notifications are sent. If you omit this parameter, a notification is sent to all CC: email addresses that are part of the invoice.<blockquote><strong>Note:</strong> Valid values are email addresses in the `additional_recipients` value associated with the invoice.</blockquote>",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "response": {
+  "type": "object",
+  "title": "Link Description",
+  "description": "The request-related [HATEOAS link](/api/rest/responses/#hateoas-links) information.",
+  "required": [
+   "href",
+   "rel"
+  ],
+  "properties": {
+   "href": {
+    "type": "string",
+    "description": "The complete target URL. To make the related call, combine the method with this [URI Template-formatted](https://tools.ietf.org/html/rfc6570) link. For pre-processing, include the `$`, `(`, and `)` characters. The `href` is the key HATEOAS component that links a completed call with a subsequent call."
+   },
+   "rel": {
+    "type": "string",
+    "description": "The [link relation type](https://tools.ietf.org/html/rfc5988#section-4), which serves as an ID for a link that unambiguously describes the semantics of the link. See [Link Relations](https://www.iana.org/assignments/link-relations/link-relations.xhtml)."
+   },
+   "method": {
+    "type": "string",
+    "description": "The HTTP method required to make the related call.",
+    "enum": [
+     "GET",
+     "POST",
+     "PUT",
+     "DELETE",
+     "HEAD",
+     "CONNECT",
+     "OPTIONS",
+     "PATCH"
+    ]
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__invoices__send",
+   "description": "Send invoice Sends or schedules an invoice, by ID, to be sent to a customer. The action depends on the invoice issue date: If the invoice issue date is current or in the past, sends the invoice immediately. If the invoice issue date is in the future, schedules the invoice to be sent on that date. To suppress the merchant's email notification, set the `send_to_invoicer` body parameter to `false`. To send the invoice through a share link and not through PayPal, set the send_to_recipient parameter to false in the notification object. The send_to_recipient parameter does not apply to a future issue date becaus",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "The ID of the draft invoice to delete."
+     },
+     "body": {
+      "type": "object",
+      "title": "Notification",
+      "description": "The email or SMS notification to send to the invoicer or payer on sending an invoice.",
+      "properties": {
+       "subject": {
+        "type": "string",
+        "description": "The subject of the email that is sent as a notification to the recipient.<blockquote><strong>Note:</strong> User-provided values for this field will not be honored and the subject will always be defaulted to a system-defined value.</blockquote>",
+        "pattern": "^[\\S\\s]*$",
+        "minLength": 0,
+        "maxLength": 4000
+       },
+       "note": {
+        "type": "string",
+        "description": "A note to the payer.<blockquote><strong>Note:</strong> User-provided values for this field will not be honored and the note will always be defaulted to a system-defined value.</blockquote>",
+        "pattern": "^[\\S\\s]*$",
+        "minLength": 0,
+        "maxLength": 4000
+       },
+       "send_to_invoicer": {
+        "type": "boolean",
+        "description": "Indicates whether to send a copy of the email to the merchant.",
+        "default": false
+       },
+       "send_to_recipient": {
+        "type": "boolean",
+        "description": "Indicates whether to send a copy of the email to the recipient.",
+        "default": true
+       },
+       "additional_recipients": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 100,
+        "description": "An array of one or more CC: emails to which notifications are sent. If you omit this parameter, a notification is sent to all CC: email addresses that are part of the invoice.<blockquote><strong>Note:</strong> Valid values are email addresses in the `additional_recipients` value associated with the invoice.</blockquote>",
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "invoice_id",
+     "body"
+    ]
+   }
+  }
+ }
+}

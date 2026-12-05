@@ -1,0 +1,286 @@
+{
+ "id": "paypal.payouts.payouts-item.get",
+ "method": "GET",
+ "path": "/v1/payments/payouts-item/{payout_item_id}",
+ "params": [
+  {
+   "name": "payout_item_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the payout item to cancel."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Payout Item",
+  "description": "The payout item status and other details. A <code>payout_item_id</code> helps you identify denied payments. If a payment is denied, you can use the <code>payout_item_id</code> to identify the payment even if it lacks a <code>transaction_id</code>.",
+  "properties": {
+   "payout_item_id": {
+    "type": "string",
+    "description": "The ID for the payout item. Visible when you show details for a payout.",
+    "minLength": 0,
+    "maxLength": 30,
+    "pattern": "^.*$"
+   },
+   "transaction_id": {
+    "type": "string",
+    "description": "The PayPal-generated ID for the transaction.",
+    "minLength": 0,
+    "maxLength": 30,
+    "pattern": "^.*$"
+   },
+   "activity_id": {
+    "type": "string",
+    "description": "The unique PayPal-generated common ID that links the sender- and receiver-side transactions. Used for tracking.",
+    "minLength": 0,
+    "maxLength": 30,
+    "pattern": "^.*$"
+   },
+   "transaction_status": {
+    "title": "Transaction status",
+    "description": "The item transaction status.<blockquote><strong>Note:</strong> For <code>POST/v1/payments/payouts-item/{payout_item_id}/cancel</code>, the only possible <code>transaction_status</code> value is <code>RETURNED</code>.</blockquote>",
+    "type": "string",
+    "x-enumDescriptions": [
+     {
+      "value": "SUCCESS",
+      "description": "Funds have been credited to the recipient\u2019s account."
+     },
+     {
+      "value": "FAILED",
+      "description": "This payout request has failed, so funds were not deducted from the sender\u2019s account."
+     },
+     {
+      "value": "PENDING",
+      "description": "Payout request has been submitted and is being processed. Recipient will get the funds once the request is processed successfully, else the funds will be returned to you."
+     },
+     {
+      "value": "UNCLAIMED",
+      "description": "The recipient for this payout does not have a PayPal account. A link to sign up for a PayPal account was sent to the recipient. However, if the recipient does not claim this payout within 30 days, the funds are returned to your account."
+     },
+     {
+      "value": "RETURNED",
+      "description": "Funds have been returned to your account. This can be because the recipient has not claimed this payout, or you have cancelled the payout."
+     },
+     {
+      "value": "ONHOLD",
+      "description": "This payout request is being reviewed and is on hold."
+     },
+     {
+      "value": "BLOCKED",
+      "description": "This payout request has been blocked."
+     },
+     {
+      "value": "REFUNDED",
+      "description": "Funds have been refunded back to your account. This is  because the recipient(PayPal Business verified account) has issued a refund for the payout initiated by you."
+     },
+     {
+      "value": "REVERSED",
+      "description": "This payout request was reversed. This status is specific to web uploads."
+     }
+    ],
+    "minLength": 1,
+    "maxLength": 36,
+    "pattern": "^[0-9A-Z_]+$",
+    "enum": [
+     "SUCCESS",
+     "FAILED",
+     "PENDING",
+     "UNCLAIMED",
+     "RETURNED",
+     "ONHOLD",
+     "BLOCKED",
+     "REFUNDED",
+     "REVERSED"
+    ]
+   },
+   "payout_item_fee": {
+    "type": "object",
+    "title": "Currency",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency": {
+      "type": "string",
+      "description": "The [three-character ISO-4217 currency code](/docs/integration/direct/rest/currency-codes/)."
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency codes - ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)."
+     }
+    },
+    "required": [
+     "currency",
+     "value"
+    ]
+   },
+   "payout_batch_id": {
+    "type": "string",
+    "description": "The PayPal-generated ID for the payout batch.",
+    "minLength": 0,
+    "maxLength": 30,
+    "pattern": "^.*$"
+   },
+   "sender_batch_id": {
+    "type": "string",
+    "description": "A sender-specified ID. Tracks the payout in an accounting system. Should be unique within 30 days.",
+    "minLength": 0,
+    "maxLength": 256,
+    "pattern": "^.*$"
+   },
+   "payout_item": {
+    "type": "object",
+    "title": "Payout Item Detail",
+    "description": "The details for a sender-created payout to a single recipient.",
+    "properties": {
+     "recipient_type": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "note": {
+      "type": "string",
+      "description": "The sender-specified note for notifications. Supports up to 4000 ASCII characters and 1000 non-ASCII characters.",
+      "minLength": 0,
+      "maxLength": 4000,
+      "pattern": "^.*$"
+     },
+     "receiver": {
+      "type": "string",
+      "description": "The receiver of the payment. Corresponds to the `recipient_type` value in the request.",
+      "minLength": 0,
+      "maxLength": 127,
+      "pattern": "^.*$"
+     },
+     "sender_item_id": {
+      "type": "string",
+      "description": "A sender-specified ID number. Tracks the payout in an accounting system.",
+      "minLength": 0,
+      "maxLength": 63,
+      "pattern": "^.*$"
+     },
+     "recipient_name": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "recipient_wallet": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "purpose": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "amount",
+     "receiver"
+    ]
+   },
+   "currency_conversion": {
+    "type": "object",
+    "title": "Currency conversion resource",
+    "description": "The currency conversion resource.",
+    "properties": {
+     "from_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "to_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "exchange_rate": {
+      "type": "string",
+      "description": "The exchange rate that is applied for this payout.",
+      "pattern": "^.*$",
+      "minLength": 0,
+      "maxLength": 30
+     }
+    }
+   },
+   "time_processed": {
+    "type": "string",
+    "format": "date-time",
+    "description": "The date and time when this item was last processed, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6).",
+    "minLength": 1,
+    "maxLength": 100
+   },
+   "errors": {
+    "type": "object",
+    "title": "Error",
+    "description": "The error details.",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The human-readable, unique name of the error."
+     },
+     "message": {
+      "type": "string",
+      "description": "The message that describes the error."
+     },
+     "debug_id": {
+      "type": "string",
+      "description": "The PayPal internal ID. Used for correlation purposes."
+     },
+     "information_link": {
+      "type": "string",
+      "description": "The information link, or URI, that shows detailed information about this error for the developer.",
+      "readOnly": true
+     },
+     "details": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "links": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "name",
+     "message",
+     "debug_id"
+    ]
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/api/rest/responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 15000
+   }
+  },
+  "required": [
+   "payout_item_id",
+   "payout_batch_id",
+   "payout_item"
+  ]
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__payouts__payouts-item__get",
+   "description": "Show payout item details Shows details for a payout item, by ID. A payout_item_id helps you identify denied payments. If a payment is denied, you can use the payout_item_id to identify the payment even if it lacks a transaction_id .",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "payout_item_id": {
+      "type": "string",
+      "description": "The ID of the payout item to cancel."
+     }
+    },
+    "required": [
+     "payout_item_id"
+    ]
+   }
+  }
+ }
+}

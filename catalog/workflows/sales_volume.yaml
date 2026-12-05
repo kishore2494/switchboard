@@ -1,0 +1,8 @@
+id: workflow.sales_volume
+does: Total sales volume for a period, computed by SQL over the transaction list.
+ask_like: ["what was my total sales volume last month", "how much did I sell in November", "revenue this month"]
+steps:
+  - tool: paypal.reporting.search.get
+    inputs: {start_date: resolved_by_code, end_date: resolved_by_code, transaction_status: S}
+  - sql: "SELECT currency, SUM(amount) ... WHERE amount > 0 GROUP BY currency"
+needs_from_user: []

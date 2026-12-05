@@ -1,0 +1,303 @@
+{
+ "id": "paypal.subscriptions.subscriptions.capture",
+ "method": "POST",
+ "path": "/v1/billing/subscriptions/{id}/capture",
+ "params": [
+  {
+   "name": "PayPal-Request-Id",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "The server stores keys for 72 hours."
+  },
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the subscription."
+  }
+ ],
+ "body": {
+  "title": "Charge Amount from Subscriber",
+  "description": "The charge amount from the subscriber.",
+  "type": "object",
+  "properties": {
+   "note": {
+    "type": "string",
+    "description": "The reason or note for the subscription charge.",
+    "minLength": 1,
+    "maxLength": 128,
+    "pattern": "^.*$"
+   },
+   "capture_type": {
+    "type": "string",
+    "description": "The type of capture.",
+    "minLength": 1,
+    "maxLength": 24,
+    "pattern": "^[A-Z_]+$",
+    "x-enumDescriptions": [
+     {
+      "value": "OUTSTANDING_BALANCE",
+      "description": "The outstanding balance that the subscriber must clear."
+     }
+    ],
+    "enum": [
+     "OUTSTANDING_BALANCE"
+    ]
+   },
+   "amount": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   }
+  },
+  "required": [
+   "note",
+   "capture_type",
+   "amount"
+  ]
+ },
+ "response": {
+  "type": "object",
+  "title": "Transaction Details",
+  "description": "The transaction details.",
+  "properties": {
+   "status": {
+    "title": "Capture Status",
+    "description": "The status of the captured payment.",
+    "type": "string",
+    "x-enumDescriptions": [
+     {
+      "value": "COMPLETED",
+      "description": "The funds for this captured payment were credited to the payee's PayPal account."
+     },
+     {
+      "value": "DECLINED",
+      "description": "The funds could not be captured."
+     },
+     {
+      "value": "PARTIALLY_REFUNDED",
+      "description": "An amount less than this captured payment's amount was partially refunded to the payer."
+     },
+     {
+      "value": "PENDING",
+      "description": "The funds for this captured payment was not yet credited to the payee's PayPal account. For more information, see <code>status.details</code>."
+     },
+     {
+      "value": "REFUNDED",
+      "description": "An amount greater than or equal to this captured payment's amount was refunded to the payer."
+     },
+     {
+      "value": "FAILED",
+      "description": "There was an error while capturing payment."
+     }
+    ],
+    "readOnly": true,
+    "enum": [
+     "COMPLETED",
+     "DECLINED",
+     "PARTIALLY_REFUNDED",
+     "PENDING",
+     "REFUNDED",
+     "FAILED"
+    ]
+   },
+   "id": {
+    "type": "string",
+    "description": "The PayPal-generated transaction ID.",
+    "minLength": 3,
+    "maxLength": 50,
+    "readOnly": true
+   },
+   "amount_with_breakdown": {
+    "type": "object",
+    "title": "Amount with Breakdown",
+    "description": "The breakdown details for the amount. Includes the gross, tax, fee, and shipping amounts.",
+    "properties": {
+     "gross_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "total_item_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "fee_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "shipping_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "tax_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "net_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "gross_amount"
+    ]
+   },
+   "payer_name": {
+    "type": "object",
+    "title": "Name",
+    "description": "The name of the party.",
+    "properties": {
+     "prefix": {
+      "type": "string",
+      "description": "The prefix, or title, to the party's name.",
+      "maxLength": 140
+     },
+     "given_name": {
+      "type": "string",
+      "description": "When the party is a person, the party's given, or first, name.",
+      "maxLength": 140
+     },
+     "surname": {
+      "type": "string",
+      "description": "When the party is a person, the party's surname or family name. Also known as the last name. Required when the party is a person. Use also to store multiple surnames including the matronymic, or mother's, surname.",
+      "maxLength": 140
+     },
+     "middle_name": {
+      "type": "string",
+      "description": "When the party is a person, the party's middle name. Use also to store multiple middle names including the patronymic, or father's, middle name.",
+      "maxLength": 140
+     },
+     "suffix": {
+      "type": "string",
+      "description": "The suffix for the party's name.",
+      "maxLength": 140
+     },
+     "full_name": {
+      "type": "string",
+      "description": "When the party is a person, the party's full name.",
+      "maxLength": 300
+     }
+    }
+   },
+   "payer_email": {
+    "type": "string",
+    "description": "The internationalized email address.<blockquote><strong>Note:</strong> Up to 64 characters are allowed before and 255 characters are allowed after the <code>@</code> sign. However, the generally accepted maximum length for an email address is 254 characters. The pattern verifies that an unquoted <code>@</code> sign exists.</blockquote>",
+    "format": "ppaas_common_email_address_v2",
+    "minLength": 3,
+    "maxLength": 254,
+    "pattern": "^(?:[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[A-Za-z0-9-]*[A-Za-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)\\])$"
+   },
+   "time": {
+    "type": "string",
+    "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+    "format": "ppaas_date_time_v3",
+    "minLength": 20,
+    "maxLength": 64,
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+   }
+  },
+  "required": [
+   "id",
+   "amount_with_breakdown",
+   "time"
+  ]
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__subscriptions__subscriptions__capture",
+   "description": "Capture authorized payment on subscription Captures an authorized payment from the subscriber on the subscription.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "PayPal-Request-Id": {
+      "type": "string",
+      "description": "The server stores keys for 72 hours."
+     },
+     "id": {
+      "type": "string",
+      "description": "The ID of the subscription."
+     },
+     "body": {
+      "title": "Charge Amount from Subscriber",
+      "description": "The charge amount from the subscriber.",
+      "type": "object",
+      "properties": {
+       "note": {
+        "type": "string",
+        "description": "The reason or note for the subscription charge.",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^.*$"
+       },
+       "capture_type": {
+        "type": "string",
+        "description": "The type of capture.",
+        "minLength": 1,
+        "maxLength": 24,
+        "pattern": "^[A-Z_]+$",
+        "x-enumDescriptions": [
+         {
+          "value": "OUTSTANDING_BALANCE",
+          "description": "The outstanding balance that the subscriber must clear."
+         }
+        ],
+        "enum": [
+         "OUTSTANDING_BALANCE"
+        ]
+       },
+       "amount": {
+        "type": "object",
+        "title": "Money",
+        "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+        "properties": {
+         "currency_code": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "value": {
+          "type": "string",
+          "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+          "maxLength": 32,
+          "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+         }
+        },
+        "required": [
+         "currency_code",
+         "value"
+        ]
+       }
+      },
+      "required": [
+       "note",
+       "capture_type",
+       "amount"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "id": "paypal.experience.web-profile.update",
+ "method": "PUT",
+ "path": "/v1/payment-experience/web-profiles/{id}",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the profile to delete."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "description": "A payment web experience profile.",
+  "title": "Web Profile",
+  "required": [
+   "name"
+  ],
+  "properties": {
+   "id": {
+    "type": "string",
+    "readOnly": true,
+    "minLength": 22,
+    "maxLength": 22,
+    "description": "The ID of the web experience profile."
+   },
+   "name": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 50,
+    "description": "The web experience profile name. Must be unique for a set of profiles for a merchant."
+   },
+   "temporary": {
+    "type": "boolean",
+    "description": "Indicates whether the profile persists for three hours or permanently. To persist the profile permanently, set to `false`. To persist the profile for three hours, set to `true`."
+   },
+   "flow_config": {
+    "type": "object",
+    "description": "(nested schema trimmed)"
+   },
+   "input_fields": {
+    "type": "object",
+    "description": "(nested schema trimmed)"
+   },
+   "presentation": {
+    "type": "object",
+    "description": "(nested schema trimmed)"
+   }
+  }
+ },
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__experience__web-profile__update",
+   "description": "Update web experience profile Updates a web experience profile, by ID. In the JSON request body, specify the profile details. If your request omits any profile parameters, any previously set values for those parameters are removed.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the profile to delete."
+     },
+     "body": {
+      "type": "object",
+      "description": "A payment web experience profile.",
+      "title": "Web Profile",
+      "required": [
+       "name"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "readOnly": true,
+        "minLength": 22,
+        "maxLength": 22,
+        "description": "The ID of the web experience profile."
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 50,
+        "description": "The web experience profile name. Must be unique for a set of profiles for a merchant."
+       },
+       "temporary": {
+        "type": "boolean",
+        "description": "Indicates whether the profile persists for three hours or permanently. To persist the profile permanently, set to `false`. To persist the profile for three hours, set to `true`."
+       },
+       "flow_config": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "input_fields": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "presentation": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

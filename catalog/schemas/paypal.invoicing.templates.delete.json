@@ -1,0 +1,35 @@
+{
+ "id": "paypal.invoicing.templates.delete",
+ "method": "DELETE",
+ "path": "/v2/invoicing/templates/{template_id}",
+ "params": [
+  {
+   "name": "template_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the template to delete."
+  }
+ ],
+ "body": null,
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__templates__delete",
+   "description": "Delete template Deletes a template, by ID.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "The ID of the template to delete."
+     }
+    },
+    "required": [
+     "template_id"
+    ]
+   }
+  }
+ }
+}

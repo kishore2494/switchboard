@@ -1,0 +1,155 @@
+{
+ "id": "paypal.notifications.simulate-event.post",
+ "method": "POST",
+ "path": "/v1/notifications/simulate-event",
+ "params": [],
+ "body": {
+  "type": "object",
+  "title": "Simulate Event",
+  "description": "Simulates a mock webhook event.",
+  "properties": {
+   "webhook_id": {
+    "type": "string",
+    "description": "The ID of the webhook. If omitted, the URL is required.",
+    "readOnly": false,
+    "pattern": "^[a-zA-Z0-9]+$",
+    "maxLength": 50
+   },
+   "url": {
+    "type": "string",
+    "format": "uri",
+    "description": "The URL for the webhook endpoint. If omitted, the webhook ID is required.",
+    "readOnly": false,
+    "maxLength": 2048
+   },
+   "event_type": {
+    "type": "string",
+    "description": "The event name. Specify one of the subscribed events. For each request, provide only one event.",
+    "readOnly": false,
+    "maxLength": 50,
+    "pattern": "^[a-zA-Z0-9.]+$"
+   },
+   "resource_version": {
+    "type": "string",
+    "description": "The identifier for event type ex: 1.0/2.0 etc.",
+    "readOnly": false
+   }
+  },
+  "required": [
+   "event_type"
+  ]
+ },
+ "response": {
+  "type": "object",
+  "title": "Event",
+  "description": "A webhook event notification.",
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The ID of the webhook event notification.",
+    "readOnly": true
+   },
+   "create_time": {
+    "type": "string",
+    "format": "date-time",
+    "description": "The date and time when the webhook event notification was created, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6).",
+    "readOnly": true
+   },
+   "resource_type": {
+    "type": "string",
+    "description": "The name of the resource related to the webhook notification event.",
+    "readOnly": true
+   },
+   "event_version": {
+    "type": "string",
+    "title": "Event Version",
+    "description": "The event version in the webhook notification.",
+    "deprecated": true,
+    "pattern": "^([0-9]+.[0-9]+)$"
+   },
+   "event_type": {
+    "type": "string",
+    "description": "The event that triggered the webhook event notification.",
+    "readOnly": true
+   },
+   "summary": {
+    "type": "string",
+    "description": "A summary description for the event notification.",
+    "readOnly": true
+   },
+   "resource_version": {
+    "title": "Resource Version",
+    "description": "The resource version in the webhook notification.",
+    "type": "string",
+    "pattern": "^([0-9]+.[0-9]+)$"
+   },
+   "resource": {
+    "type": "object",
+    "title": "Resource",
+    "description": "The resource that triggered the webhook event notification.",
+    "readOnly": true,
+    "additionalProperties": true
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__notifications__simulate-event__post",
+   "description": "Simulate webhook event Simulates a webhook event. In the JSON request body, specify a sample payload. You need to subscribe to the following webhook events for Pay upon Invoice: Event Trigger PAYMENT.CAPTURE.COMPLETED A payment capture completes. PAYMENT.CAPTURE.DENIED A payment capture is denied. CHECKOUT.PAYMENT-APPROVAL.REVERSED PayPal reverses a payment capture.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "title": "Simulate Event",
+      "description": "Simulates a mock webhook event.",
+      "properties": {
+       "webhook_id": {
+        "type": "string",
+        "description": "The ID of the webhook. If omitted, the URL is required.",
+        "readOnly": false,
+        "pattern": "^[a-zA-Z0-9]+$",
+        "maxLength": 50
+       },
+       "url": {
+        "type": "string",
+        "format": "uri",
+        "description": "The URL for the webhook endpoint. If omitted, the webhook ID is required.",
+        "readOnly": false,
+        "maxLength": 2048
+       },
+       "event_type": {
+        "type": "string",
+        "description": "The event name. Specify one of the subscribed events. For each request, provide only one event.",
+        "readOnly": false,
+        "maxLength": 50,
+        "pattern": "^[a-zA-Z0-9.]+$"
+       },
+       "resource_version": {
+        "type": "string",
+        "description": "The identifier for event type ex: 1.0/2.0 etc.",
+        "readOnly": false
+       }
+      },
+      "required": [
+       "event_type"
+      ]
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

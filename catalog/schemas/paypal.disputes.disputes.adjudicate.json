@@ -1,0 +1,114 @@
+{
+ "id": "paypal.disputes.disputes.adjudicate",
+ "method": "POST",
+ "path": "/v1/customer/disputes/{id}/adjudicate",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the dispute for which to provide the supporting information."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "title": "Settle Request",
+  "description": "A request to settle a dispute in either the customer's or merchant's favor.",
+  "properties": {
+   "adjudication_outcome": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 255,
+    "pattern": "^[0-9A-Z_]+$",
+    "description": "The outcome of the adjudication.",
+    "x-enumDescriptions": [
+     {
+      "value": "BUYER_FAVOR",
+      "description": "Resolves the case in the customer's favor. Outcome is set to <code>RESOLVED_BUYER_FAVOR</code>."
+     },
+     {
+      "value": "SELLER_FAVOR",
+      "description": "Resolves the case in the merchant's favor. Outcome is set to <code>RESOLVED_SELLER_FAVOR</code>."
+     }
+    ],
+    "enum": [
+     "BUYER_FAVOR",
+     "SELLER_FAVOR"
+    ]
+   }
+  },
+  "required": [
+   "adjudication_outcome"
+  ]
+ },
+ "response": {
+  "title": "Subsequent Action",
+  "type": "object",
+  "description": "The subsequent action.",
+  "properties": {
+   "links": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 10,
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__disputes__disputes__adjudicate",
+   "description": "Settle dispute Important: This method is for sandbox use only. Settles a dispute in either the customer's or merchant's favor. Merchants can make this call in the sandbox to complete end-to-end dispute resolution testing, which mimics the dispute resolution that PayPal agents normally complete. To make this call, the dispute status must be UNDER_REVIEW and adjudicate link should be available in the HATEOAS links of the show dispute details response.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the dispute for which to provide the supporting information."
+     },
+     "body": {
+      "type": "object",
+      "title": "Settle Request",
+      "description": "A request to settle a dispute in either the customer's or merchant's favor.",
+      "properties": {
+       "adjudication_outcome": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "pattern": "^[0-9A-Z_]+$",
+        "description": "The outcome of the adjudication.",
+        "x-enumDescriptions": [
+         {
+          "value": "BUYER_FAVOR",
+          "description": "Resolves the case in the customer's favor. Outcome is set to <code>RESOLVED_BUYER_FAVOR</code>."
+         },
+         {
+          "value": "SELLER_FAVOR",
+          "description": "Resolves the case in the merchant's favor. Outcome is set to <code>RESOLVED_SELLER_FAVOR</code>."
+         }
+        ],
+        "enum": [
+         "BUYER_FAVOR",
+         "SELLER_FAVOR"
+        ]
+       }
+      },
+      "required": [
+       "adjudication_outcome"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "paypal.subscriptions.subscriptions.patch",
+ "method": "PATCH",
+ "path": "/v1/billing/subscriptions/{id}",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the subscription."
+  }
+ ],
+ "body": {
+  "type": "array",
+  "title": "Patch Request",
+  "description": "An array of JSON patch objects to apply partial updates to resources.",
+  "items": {
+   "type": "object",
+   "description": "(nested schema trimmed)"
+  }
+ },
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__subscriptions__subscriptions__patch",
+   "description": "Update subscription Updates a subscription which could be in ACTIVE or SUSPENDED status. You can override plan level default attributes by providing customised values for plan path in the patch request. You cannot update attributes that have already completed (Example - trial cycles can\u2019t be updated if completed). Once overridden, changes to plan resource will not impact subscription. Any price update will not impact billing cycles within next 10 days (Applicable only for subscriptions funded by PayPal account). Following are the fields eligible for patch. Attribute or object Operations billing_info.outstanding_b",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the subscription."
+     },
+     "body": {
+      "type": "array",
+      "title": "Patch Request",
+      "description": "An array of JSON patch objects to apply partial updates to resources.",
+      "items": {
+       "type": "object",
+       "description": "(nested schema trimmed)"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

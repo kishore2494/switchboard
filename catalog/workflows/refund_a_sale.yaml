@@ -1,0 +1,9 @@
+id: workflow.refund_a_sale
+does: Find a completed sale and refund it in full or in part.
+ask_like: ["refund the payment from priya", "give the customer their money back", "refund transaction 5TY0..."]
+steps:
+  - tool: paypal.reporting.search.get
+    inputs: {start_date: resolved_by_code, end_date: resolved_by_code}
+  - tool: paypal.payments.captures.refund
+    inputs: {capture_id: ref(step1).transaction_id, amount: from_user_or_full}
+needs_from_user: [which sale]

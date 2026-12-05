@@ -1,0 +1,47 @@
+{
+ "id": "paypal.notifications.webhooks-lookup.post",
+ "method": "POST",
+ "path": "/v1/notifications/webhooks-lookup",
+ "params": [],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Webhook Lookup",
+  "description": "The webhook lookup details.",
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The ID of the webhook lookup.",
+    "readOnly": true
+   },
+   "client_id": {
+    "type": "string",
+    "pattern": "^(?!\\d+$)\\w+\\S+",
+    "maxLength": 128,
+    "description": "The application client ID.",
+    "readOnly": true
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__notifications__webhooks-lookup__post",
+   "description": "Create webhook lookup Creates a webhook lookup. A webhook lookup ties the API caller's REST API app to the subject account (or, if no subject is specified, to the API caller's account). If a webhook event is generated for an event that is tied to the account but not to a particular REST API app (for example, payments initiated with the NVP/SOAP APIs or through the user interface on PayPal.com), those webhook events will treated as if they were intended for the REST API app registered in the webhook lookup instead. Webhook events will then be delivered to any webhooks registered to that REST API app.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ }
+}

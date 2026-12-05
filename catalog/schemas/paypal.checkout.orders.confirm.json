@@ -1,0 +1,1068 @@
+{
+ "id": "paypal.checkout.orders.confirm",
+ "method": "POST",
+ "path": "/v2/checkout/orders/{id}/confirm-payment-source",
+ "params": [
+  {
+   "name": "PayPal-Client-Metadata-Id",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "A GUID value originating from Fraudnet and Dyson passed from external API clients via HTTP header. The value is used by Risk decisions to correlate calls which, in turn, might result in lower decline rates.."
+  },
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the order for which the payer confirms their intent to pay."
+  },
+  {
+   "name": "PayPal-Auth-Assertion",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+  },
+  {
+   "name": "Prefer",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "The preferred server response upon successful completion of the request. Value is: return=minimal . The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id , "
+  }
+ ],
+ "body": {
+  "title": "confirm_order_request",
+  "description": "Payer confirms the intent to pay for the Order using the provided payment source.",
+  "type": "object",
+  "required": [
+   "payment_source"
+  ],
+  "properties": {
+   "payment_source": {
+    "title": "payment_source",
+    "description": "The payment source definition.",
+    "type": "object",
+    "properties": {
+     "card": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "token": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "paypal": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "description": "Indicates that PayPal Wallet is the payment source. Main use of this selection is to provide additional instructions associated with this choice like vaulting."
+       }
+      ]
+     },
+     "bancontact": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "bancontact",
+        "description": "Bancontact is the most popular online payment in Belgium. [More Details](https://www.bancontact.com/)."
+       }
+      ]
+     },
+     "blik": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "blik",
+        "description": "BLIK is a mobile payment system, created by Polish Payment Standard in order to allow millions of users to pay in shops, payout cash in ATMs and make online purchases and payments. [More Details](https://blikmobile.pl/)."
+       }
+      ]
+     },
+     "eps": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "eps",
+        "description": "The eps transfer is an online payment method developed by many Austrian banks. [More Details](https://www.eps-ueberweisung.at/)."
+       }
+      ]
+     },
+     "giropay": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "giropay",
+        "description": "Giropay is an Internet payment System in Germany, based on online banking. [More Details](https://giropay.de/)."
+       }
+      ]
+     },
+     "ideal": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "ideal",
+        "description": "The Dutch payment method iDEAL is an online payment method that enables consumers to pay online through their own bank. [More Details](https://www.ideal.nl/)."
+       }
+      ]
+     },
+     "mybank": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "mybank",
+        "description": "MyBank is an e-authorisation solution which enables safe digital payments and identity authentication through a consumer\u2019s own online banking portal or mobile application. [More Details](https://www.mybank.eu/)."
+       }
+      ]
+     },
+     "p24": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "p24",
+        "description": "P24 (Przelewy24) is a secure and fast online bank transfer service linked to all the major banks in Poland. [More Details](https://www.przelewy24.pl/)."
+       }
+      ]
+     },
+     "sofort": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "sofort",
+        "description": "SOFORT Banking is a real-time bank transfer payment method that buyers use to transfer funds directly to merchants from their bank accounts. [More Details](https://www.klarna.com/sofort/)."
+       }
+      ]
+     },
+     "trustly": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "trustly",
+        "description": "Trustly is a payment method that allows customers to shop and pay from their bank account. [More Details](https://www.trustly.net/)."
+       }
+      ]
+     },
+     "apple_pay": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "applepay",
+        "description": "ApplePay payment source, allows buyer to pay using ApplePay, both on Web as well as on Native."
+       }
+      ]
+     },
+     "google_pay": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "googlepay",
+        "description": "Google Pay payment source, allows buyer to pay using Google Pay."
+       }
+      ]
+     },
+     "venmo": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "venmo",
+        "description": "Information needed to indicate that Venmo is being used to fund the payment."
+       }
+      ]
+     },
+     "crypto": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "title": "crypto",
+        "description": "Indicates that Crypto Wallet is the payment source."
+       }
+      ]
+     }
+    }
+   },
+   "application_context": {
+    "title": "Order Confirm Application Context",
+    "description": "Customizes the payer confirmation experience.",
+    "type": "object",
+    "properties": {
+     "brand_name": {
+      "description": "Label to present to your payer as part of the PayPal hosted web experience.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 127,
+      "pattern": "^[\\S\\s]*$"
+     },
+     "locale": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "description": "The BCP 47-formatted locale of pages that the PayPal payment experience shows. PayPal supports a five-character code. For example, `da-DK`, `he-IL`, `id-ID`, `ja-JP`, `no-NO`, `pt-BR`, `ru-RU`, `sv-SE`, `th-TH`, `zh-CN`, `zh-HK`, or `zh-TW`."
+       }
+      ]
+     },
+     "return_url": {
+      "description": "The URL where the customer is redirected after the customer approves the payment.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 4000,
+      "format": "uri"
+     },
+     "cancel_url": {
+      "description": "The URL where the customer is redirected after the customer cancels the payment.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 4000,
+      "format": "uri"
+     },
+     "stored_payment_source": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "title": "Order",
+  "description": "The order details.",
+  "type": "object",
+  "allOf": [
+   {
+    "allOf": [
+     {
+      "title": "activity_timestamps",
+      "description": "The date and time stamps that are common to authorized payment, captured payment, and refund transactions.",
+      "type": "object",
+      "properties": {
+       "create_time": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "The date and time when the transaction occurred, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6).",
+          "readOnly": true
+         }
+        ]
+       },
+       "update_time": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "The date and time when the transaction was last updated, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6).",
+          "readOnly": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "title": "activity_timestamps"
+     }
+    ]
+   },
+   {
+    "type": "object",
+    "title": "Order",
+    "description": "The order details.",
+    "properties": {
+     "id": {
+      "description": "The ID of the order.",
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 2147483647,
+      "pattern": "^[\\S\\s]*$",
+      "readOnly": true
+     },
+     "payment_source": {
+      "allOf": [
+       {
+        "title": "payment_source_response",
+        "description": "The payment source used to fund the payment.",
+        "type": "object",
+        "properties": {
+         "card": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "paypal": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "bancontact": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "blik": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "eps": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "giropay": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "ideal": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "mybank": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "p24": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "sofort": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "trustly": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "apple_pay": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "google_pay": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "venmo": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "crypto": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       }
+      ]
+     },
+     "intent": {
+      "allOf": [
+       {
+        "title": "checkout_payment_intent",
+        "description": "The intent to either capture payment immediately or authorize a payment for an order after order creation.",
+        "type": "string",
+        "enum": [
+         "CAPTURE",
+         "AUTHORIZE"
+        ]
+       }
+      ]
+     },
+     "payer": {
+      "allOf": [
+       {
+        "title": "payer",
+        "description": "The customer who approves and pays for the order. The customer is also known as the payer.",
+        "type": "object",
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "name": {
+            "allOf": [
+             {
+              "type": "object",
+              "description": "(nested schema trimmed)"
+             },
+             {
+              "description": "The name of the payer. Supports only the `given_name` and `surname` properties.",
+              "not": {
+               "anyOf": [
+                {
+                 "required": [
+                  "prefix"
+                 ]
+                },
+                {
+                 "required": [
+                  "middle_name"
+                 ]
+                },
+                {
+                 "required": [
+                  "suffix"
+                 ]
+                },
+                {
+                 "required": [
+                  "alternate_full_name"
+                 ]
+                },
+                {
+                 "required": [
+                  "full_name"
+                 ]
+                }
+               ]
+              }
+             }
+            ]
+           },
+           "phone": {
+            "allOf": [
+             {
+              "type": "object",
+              "description": "(nested schema trimmed)"
+             },
+             {
+              "description": "The phone number of the customer. Available only when you enable the **Contact Telephone Number** option in the <a href=\"https://www.paypal.com/cgi-bin/customerprofileweb?cmd=_profile-website-payments\">**Profile & Settings**</a> for the merchant's PayPal account. The `phone.phone_number` supports only `national_number`."
+             }
+            ]
+           },
+           "birth_date": {
+            "allOf": [
+             {
+              "type": "object",
+              "description": "(nested schema trimmed)"
+             },
+             {
+              "description": "The birth date of the payer in `YYYY-MM-DD` format."
+             }
+            ]
+           },
+           "tax_info": {
+            "allOf": [
+             {
+              "type": "object",
+              "description": "(nested schema trimmed)"
+             },
+             {
+              "description": "The tax information of the payer. Required only for Brazilian payer's. Both `tax_id` and `tax_id_type` are required."
+             }
+            ]
+           },
+           "address": {
+            "allOf": [
+             {
+              "type": "object",
+              "description": "(nested schema trimmed)"
+             },
+             {
+              "description": "The address of the payer. Supports only the `address_line_1`, `address_line_2`, `admin_area_1`, `admin_area_2`, `postal_code`, and `country_code` properties. Also referred to as the billing address of the customer.",
+              "not": {
+               "anyOf": [
+                {
+                 "required": [
+                  "address_line_3"
+                 ]
+                },
+                {
+                 "required": [
+                  "admin_area_3"
+                 ]
+                },
+                {
+                 "required": [
+                  "admin_area_4"
+                 ]
+                },
+                {
+                 "required": [
+                  "address_details"
+                 ]
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         }
+        ]
+       },
+       {
+        "description": "DEPRECATED. The customer is also known as the payer. The Payer object was intended to only be used with the `payment_source.paypal` object. In order to make this design more clear, the details in the `payer` object are now available under `payment_source.paypal`. Please use `payment_source.paypal`. <b>DEPRECATED</b><br><table><tr><th>See</th><th>Since Version</th></tr><tr><td>payment_source.paypal</td><td>2.9</td></tr></table>",
+        "deprecated": true
+       }
+      ]
+     },
+     "purchase_units": {
+      "description": "An array of purchase units. Each purchase unit establishes a contract between a customer and merchant. Each purchase unit represents either a full or partial order that the customer intends to purchase from the merchant.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+       "allOf": [
+        {
+         "title": "Purchase Unit",
+         "description": "The purchase unit details. Used to capture required information for the payment contract.",
+         "type": "object",
+         "properties": {
+          "reference_id": {
+           "description": "The API caller-provided external ID for the purchase unit. Required for multiple purchase units when you must update the order through `PATCH`. If you omit this value and the order contains only one purchase unit, PayPal sets this value to `default`. <blockquote><strong>Note:</strong> If there are multiple purchase units, <code>reference_id</code> is required for each purchase unit.</blockquote>",
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 256,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "amount": {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          "payee": {
+           "allOf": [
+            {
+             "type": "object",
+             "description": "(nested schema trimmed)"
+            },
+            {
+             "description": "The merchant who receives payment for this transaction."
+            }
+           ]
+          },
+          "payment_instruction": {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          "description": {
+           "description": "The purchase description.",
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 127,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "custom_id": {
+           "description": "The API caller-provided external ID. Used to reconcile API caller-initiated transactions with PayPal transactions. Appears in transaction and settlement reports.",
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 255,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "invoice_id": {
+           "description": "The API caller-provided external invoice ID for this order.",
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 127,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "id": {
+           "description": "The PayPal-generated ID for the purchase unit. This ID appears in both the payer's transaction history and the emails that the payer receives. In addition, this ID is available in transaction and settlement reports that merchants and API callers can use to reconcile transactions. This ID is only available when an order is saved by calling <code>v2/checkout/orders/id/save</code>.",
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 19,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "soft_descriptor": {
+           "description": "The payment descriptor on account transactions on the customer's credit card statement, that PayPal sends to processors. The maximum length of the soft descriptor information that you can pass in the API field is 22 characters, in the following format:<code>22 - len(PAYPAL * (8)) - len(<var>Descriptor in Payment Receiving Preferences of Merchant account</var> + 1)</code>The PAYPAL prefix uses 8 characters.<br/><br/>The soft descriptor supports the following ASCII characters:<ul><li>Alphanumeric characters</li><li>Dashes</li><li>Asterisks</li><li>Periods (.)</li><li>Spaces</li></ul>For Wallet payments marketplace integrations:<ul><li>The merchant descriptor in the Payment Receiving Preferences must be the marketplace name.</li><li>You can't use the remaining space to show the customer service number.</li><li>The remaining spaces can be a combination of seller name and country.</li></ul><br/>For unbranded payments (Direct Card) marketplace integrations, use a combination of the seller name and phone number.",
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 22,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "items": {
+           "description": "An array of items that the customer purchases from the merchant.",
+           "type": "array",
+           "minItems": 0,
+           "maxItems": 32767,
+           "items": {
+            "allOf": [
+             {
+              "type": "object",
+              "description": "(nested schema trimmed)"
+             },
+             {
+              "title": "item",
+              "description": "An item."
+             }
+            ]
+           }
+          },
+          "shipping": {
+           "allOf": [
+            {
+             "type": "object",
+             "description": "(nested schema trimmed)"
+            },
+            {
+             "description": "The shipping address and method."
+            }
+           ]
+          },
+          "supplementary_data": {
+           "allOf": [
+            {
+             "type": "object",
+             "description": "(nested schema trimmed)"
+            },
+            {
+             "description": "Supplementary data about this payment. Merchants and partners can add Level 2 and 3 data to payments to reduce risk and payment processing costs. For more information about processing payments, see <a href=\"https://developer.paypal.com/docs/checkout/advanced/processing/\">checkout</a> or <a href=\"https://developer.paypal.com/docs/multiparty/checkout/advanced/processing/\">multiparty checkout</a>."
+            }
+           ]
+          },
+          "payments": {
+           "allOf": [
+            {
+             "type": "object",
+             "description": "(nested schema trimmed)"
+            },
+            {
+             "description": "The comprehensive history of payments for the purchase unit.",
+             "readOnly": true
+            }
+           ]
+          }
+         }
+        },
+        {
+         "title": "purchase_unit",
+         "description": "A purchase unit. Establishes a contract between a customer and merchant."
+        }
+       ]
+      }
+     },
+     "status": {
+      "allOf": [
+       {
+        "title": "Order Status",
+        "description": "The order status.",
+        "type": "string",
+        "enum": [
+         "CREATED",
+         "SAVED",
+         "APPROVED",
+         "VOIDED",
+         "COMPLETED",
+         "PAYER_ACTION_REQUIRED"
+        ]
+       },
+       {
+        "readOnly": true
+       }
+      ]
+     },
+     "links": {
+      "description": "An array of request-related HATEOAS links. To complete payer approval, use the `approve` link to redirect the payer. The API caller has 6 hours (default setting, this which can be changed by your account manager to 24/48/72 hours to accommodate your use case) from the time the order is created, to redirect your payer. Once redirected, the API caller has 6 hours for the payer to approve the order and either authorize or capture the order. If you are not using the PayPal JavaScript SDK to initiate PayPal Checkout (in context) ensure that you include `application_context.return_url` is specified or you will get \"We're sorry, Things don't appear to be working at the moment\" after the payer approves the payment.",
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 32767,
+      "readOnly": true,
+      "items": {
+       "allOf": [
+        {
+         "title": "Link Description",
+         "description": "The request-related [HATEOAS link](/api/rest/responses/#hateoas-links) information.",
+         "type": "object",
+         "required": [
+          "href",
+          "rel"
+         ],
+         "properties": {
+          "href": {
+           "description": "The complete target URL. To make the related call, combine the method with this [URI Template-formatted](https://tools.ietf.org/html/rfc6570) link. For pre-processing, include the `$`, `(`, and `)` characters. The `href` is the key HATEOAS component that links a completed call with a subsequent call.",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "rel": {
+           "description": "The [link relation type](https://tools.ietf.org/html/rfc5988#section-4), which serves as an ID for a link that unambiguously describes the semantics of the link. See [Link Relations](https://www.iana.org/assignments/link-relations/link-relations.xhtml).",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "method": {
+           "description": "The HTTP method required to make the related call.",
+           "type": "string",
+           "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "HEAD",
+            "CONNECT",
+            "OPTIONS",
+            "PATCH"
+           ]
+          },
+          "title": {
+           "description": "The link title.",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "mediaType": {
+           "title": "media_type",
+           "description": "The media type, as defined by [RFC 2046](https://www.ietf.org/rfc/rfc2046.txt). Describes the link target.",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$"
+          },
+          "encType": {
+           "title": "enc_type",
+           "description": "The media type in which to submit the request data.",
+           "type": "string",
+           "minLength": 0,
+           "maxLength": 2147483647,
+           "pattern": "^[\\S\\s]*$",
+           "default": "application/json"
+          },
+          "schema": {
+           "allOf": [
+            {
+             "type": "object",
+             "description": "(nested schema trimmed)"
+            },
+            {
+             "description": "The schema that describes the request data."
+            }
+           ]
+          },
+          "targetSchema": {
+           "allOf": [
+            {
+             "type": "object",
+             "description": "(nested schema trimmed)"
+            },
+            {
+             "title": "target_schema",
+             "description": "The schema that describes the link target."
+            }
+           ]
+          }
+         }
+        },
+        {
+         "title": "link_description",
+         "description": "A request-related [HATEOAS link](/api/rest/responses/#hateoas-links). To complete payer approval, use the `approve` link with the `GET` method."
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__checkout__orders__confirm",
+   "description": "Confirm the Order Payer confirms their intent to pay for the the Order with the given payment source.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "PayPal-Client-Metadata-Id": {
+      "type": "string",
+      "description": "A GUID value originating from Fraudnet and Dyson passed from external API clients via HTTP header. The value is used by Risk decisions to correlate calls which, in turn, might result in lower decline rates.."
+     },
+     "id": {
+      "type": "string",
+      "description": "The ID of the order for which the payer confirms their intent to pay."
+     },
+     "PayPal-Auth-Assertion": {
+      "type": "string",
+      "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+     },
+     "Prefer": {
+      "type": "string",
+      "description": "The preferred server response upon successful completion of the request. Value is: return=minimal . The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id , "
+     },
+     "body": {
+      "title": "confirm_order_request",
+      "description": "Payer confirms the intent to pay for the Order using the provided payment source.",
+      "type": "object",
+      "required": [
+       "payment_source"
+      ],
+      "properties": {
+       "payment_source": {
+        "title": "payment_source",
+        "description": "The payment source definition.",
+        "type": "object",
+        "properties": {
+         "card": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "token": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "paypal": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "description": "Indicates that PayPal Wallet is the payment source. Main use of this selection is to provide additional instructions associated with this choice like vaulting."
+           }
+          ]
+         },
+         "bancontact": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "bancontact",
+            "description": "Bancontact is the most popular online payment in Belgium. [More Details](https://www.bancontact.com/)."
+           }
+          ]
+         },
+         "blik": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "blik",
+            "description": "BLIK is a mobile payment system, created by Polish Payment Standard in order to allow millions of users to pay in shops, payout cash in ATMs and make online purchases and payments. [More Details](https://blikmobile.pl/)."
+           }
+          ]
+         },
+         "eps": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "eps",
+            "description": "The eps transfer is an online payment method developed by many Austrian banks. [More Details](https://www.eps-ueberweisung.at/)."
+           }
+          ]
+         },
+         "giropay": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "giropay",
+            "description": "Giropay is an Internet payment System in Germany, based on online banking. [More Details](https://giropay.de/)."
+           }
+          ]
+         },
+         "ideal": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "ideal",
+            "description": "The Dutch payment method iDEAL is an online payment method that enables consumers to pay online through their own bank. [More Details](https://www.ideal.nl/)."
+           }
+          ]
+         },
+         "mybank": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "mybank",
+            "description": "MyBank is an e-authorisation solution which enables safe digital payments and identity authentication through a consumer\u2019s own online banking portal or mobile application. [More Details](https://www.mybank.eu/)."
+           }
+          ]
+         },
+         "p24": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "p24",
+            "description": "P24 (Przelewy24) is a secure and fast online bank transfer service linked to all the major banks in Poland. [More Details](https://www.przelewy24.pl/)."
+           }
+          ]
+         },
+         "sofort": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "sofort",
+            "description": "SOFORT Banking is a real-time bank transfer payment method that buyers use to transfer funds directly to merchants from their bank accounts. [More Details](https://www.klarna.com/sofort/)."
+           }
+          ]
+         },
+         "trustly": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "trustly",
+            "description": "Trustly is a payment method that allows customers to shop and pay from their bank account. [More Details](https://www.trustly.net/)."
+           }
+          ]
+         },
+         "apple_pay": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "applepay",
+            "description": "ApplePay payment source, allows buyer to pay using ApplePay, both on Web as well as on Native."
+           }
+          ]
+         },
+         "google_pay": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "googlepay",
+            "description": "Google Pay payment source, allows buyer to pay using Google Pay."
+           }
+          ]
+         },
+         "venmo": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "venmo",
+            "description": "Information needed to indicate that Venmo is being used to fund the payment."
+           }
+          ]
+         },
+         "crypto": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "title": "crypto",
+            "description": "Indicates that Crypto Wallet is the payment source."
+           }
+          ]
+         }
+        }
+       },
+       "application_context": {
+        "title": "Order Confirm Application Context",
+        "description": "Customizes the payer confirmation experience.",
+        "type": "object",
+        "properties": {
+         "brand_name": {
+          "description": "Label to present to your payer as part of the PayPal hosted web experience.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 127,
+          "pattern": "^[\\S\\s]*$"
+         },
+         "locale": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "description": "The BCP 47-formatted locale of pages that the PayPal payment experience shows. PayPal supports a five-character code. For example, `da-DK`, `he-IL`, `id-ID`, `ja-JP`, `no-NO`, `pt-BR`, `ru-RU`, `sv-SE`, `th-TH`, `zh-CN`, `zh-HK`, or `zh-TW`."
+           }
+          ]
+         },
+         "return_url": {
+          "description": "The URL where the customer is redirected after the customer approves the payment.",
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000,
+          "format": "uri"
+         },
+         "cancel_url": {
+          "description": "The URL where the customer is redirected after the customer cancels the payment.",
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000,
+          "format": "uri"
+         },
+         "stored_payment_source": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

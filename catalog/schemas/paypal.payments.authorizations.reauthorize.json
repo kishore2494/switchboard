@@ -1,0 +1,316 @@
+{
+ "id": "paypal.payments.authorizations.reauthorize",
+ "method": "POST",
+ "path": "/v2/payments/authorizations/{authorization_id}/reauthorize",
+ "params": [
+  {
+   "name": "authorization_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The PayPal-generated ID for the authorized payment to reauthorize."
+  },
+  {
+   "name": "PayPal-Request-Id",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "A unique ID identifying the request header for idempotency purposes."
+  },
+  {
+   "name": "Prefer",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "The preferred server response upon successful completion of the request. Value is: return=minimal . The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id , "
+  },
+  {
+   "name": "PayPal-Auth-Assertion",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+  }
+ ],
+ "body": {
+  "title": "Reauthorize Request",
+  "description": "Reauthorizes an authorized PayPal account payment, by ID. To ensure that funds are still available, reauthorize a payment after its initial three-day honor period expires. You can reauthorize a payment only once from days four to 29.<br/><br/>If 30 days have transpired since the date of the original authorization, you must create an authorized payment instead of reauthorizing the original authorized payment.<br/><br/>A reauthorized payment itself has a new honor period of three days.<br/><br/>You can reauthorize an authorized payment once. The allowed amount depends on context and geography, for example in US it is up to 115% of the original authorized amount, not to exceed an increase of $75 USD.<br/><br/>Supports only the `amount` request parameter.",
+  "type": "object",
+  "properties": {
+   "amount": {
+    "allOf": [
+     {
+      "title": "Money",
+      "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+      "type": "object",
+      "required": [
+       "currency_code",
+       "value"
+      ],
+      "properties": {
+       "currency_code": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "value": {
+        "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 32,
+        "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+       }
+      }
+     },
+     {
+      "description": "The amount to reauthorize for an authorized payment."
+     }
+    ]
+   }
+  }
+ },
+ "response": {
+  "title": "Authorization",
+  "description": "The authorized payment transaction.",
+  "type": "object",
+  "allOf": [
+   {
+    "title": "authorization",
+    "description": "The authorized payment transaction.",
+    "type": "object",
+    "allOf": [
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "description": "The PayPal-generated ID for the authorized payment.",
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2147483647,
+        "pattern": "^[\\S\\s]*$",
+        "readOnly": true
+       },
+       "amount": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "The amount for this authorized payment.",
+          "readOnly": true
+         }
+        ]
+       },
+       "invoice_id": {
+        "description": "The API caller-provided external invoice number for this order. Appears in both the payer's transaction history and the emails that the payer receives.",
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2147483647,
+        "pattern": "^[\\S\\s]*$",
+        "readOnly": true
+       },
+       "custom_id": {
+        "description": "The API caller-provided external ID. Used to reconcile API caller-initiated transactions with PayPal transactions. Appears in transaction and settlement reports.",
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 255,
+        "pattern": "^[\\S\\s]*$"
+       },
+       "network_transaction_reference": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        ]
+       },
+       "seller_protection": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "readOnly": true
+         }
+        ]
+       },
+       "expiration_time": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "The date and time when the authorized payment expires, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6).",
+          "readOnly": true
+         }
+        ]
+       },
+       "links": {
+        "description": "An array of related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 32767,
+        "readOnly": true,
+        "items": {
+         "allOf": [
+          {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          {
+           "title": "link_description"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    ]
+   },
+   {
+    "type": "object",
+    "properties": {
+     "supplementary_data": {
+      "allOf": [
+       {
+        "title": "Payment Supplementary Data",
+        "description": "The supplementary data.",
+        "type": "object",
+        "properties": {
+         "related_ids": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "readOnly": true
+           }
+          ]
+         }
+        }
+       },
+       {
+        "readOnly": true
+       }
+      ]
+     },
+     "payee": {
+      "allOf": [
+       {
+        "title": "payee_base",
+        "description": "The details for the merchant who receives the funds and fulfills the order. The merchant is also known as the payee.",
+        "type": "object",
+        "properties": {
+         "email_address": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "description": "The email address of merchant."
+           }
+          ]
+         },
+         "merchant_id": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "description": "The encrypted PayPal account ID of the merchant."
+           }
+          ]
+         }
+        }
+       },
+       {
+        "readOnly": true
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__payments__authorizations__reauthorize",
+   "description": "Reauthorize authorized payment Reauthorizes an authorized PayPal account payment, by ID. To ensure that funds are still available, reauthorize a payment after its initial three-day honor period expires. Within the 29-day authorization period, you can issue multiple re-authorizations after the honor period expires. If 30 days have transpired since the date of the original authorization, you must create an authorized payment instead of reauthorizing the original authorized payment. A reauthorized payment itself has a new honor period of three days. You can reauthorize an authorized payment from 4 to 29 days after the 3-day ho",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "authorization_id": {
+      "type": "string",
+      "description": "The PayPal-generated ID for the authorized payment to reauthorize."
+     },
+     "PayPal-Request-Id": {
+      "type": "string",
+      "description": "A unique ID identifying the request header for idempotency purposes."
+     },
+     "Prefer": {
+      "type": "string",
+      "description": "The preferred server response upon successful completion of the request. Value is: return=minimal . The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id , "
+     },
+     "PayPal-Auth-Assertion": {
+      "type": "string",
+      "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+     },
+     "body": {
+      "title": "Reauthorize Request",
+      "description": "Reauthorizes an authorized PayPal account payment, by ID. To ensure that funds are still available, reauthorize a payment after its initial three-day honor period expires. You can reauthorize a payment only once from days four to 29.<br/><br/>If 30 days have transpired since the date of the original authorization, you must create an authorized payment instead of reauthorizing the original authorized payment.<br/><br/>A reauthorized payment itself has a new honor period of three days.<br/><br/>You can reauthorize an authorized payment once. The allowed amount depends on context and geography, for example in US it is up to 115% of the original authorized amount, not to exceed an increase of $75 USD.<br/><br/>Supports only the `amount` request parameter.",
+      "type": "object",
+      "properties": {
+       "amount": {
+        "allOf": [
+         {
+          "title": "Money",
+          "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+          "type": "object",
+          "required": [
+           "currency_code",
+           "value"
+          ],
+          "properties": {
+           "currency_code": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "value": {
+            "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32,
+            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+           }
+          }
+         },
+         {
+          "description": "The amount to reauthorize for an authorized payment."
+         }
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "authorization_id",
+     "body"
+    ]
+   }
+  }
+ }
+}

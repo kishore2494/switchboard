@@ -1,0 +1,255 @@
+{
+ "id": "paypal.reporting.search.get",
+ "method": "GET",
+ "path": "/v1/reporting/transactions",
+ "params": [
+  {
+   "name": "transaction_id",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the transactions in the response by a PayPal transaction ID. A valid transaction ID is 17 characters long, except for an order ID , which is 19 characters long. Note: A transaction ID is not unique in the reporting system. The respo"
+  },
+  {
+   "name": "transaction_type",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the transactions in the response by a PayPal transaction event code. See Transaction event codes."
+  },
+  {
+   "name": "transaction_status",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the transactions in the response by a PayPal transaction status code. Value is: Status&nbsp;code Description D PayPal or merchant rules denied the transaction. P The transaction is pending. The transaction was created but waits for "
+  },
+  {
+   "name": "transaction_amount",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the transactions in the response by a gross transaction amount range. Specify the range as ` TO `, where ` ` is the lower limit of the gross PayPal transaction amount and ` ` is the upper limit of the gross transaction amount. Speci"
+  },
+  {
+   "name": "transaction_currency",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the transactions in the response by a three-character ISO-4217 currency code for the PayPal transaction currency."
+  },
+  {
+   "name": "start_date",
+   "in": "query",
+   "required": true,
+   "type": "string",
+   "description": "Filters the transactions in the response by a start date and time, in Internet date and time format. Seconds are required. Fractional seconds are optional."
+  },
+  {
+   "name": "end_date",
+   "in": "query",
+   "required": true,
+   "type": "string",
+   "description": "Filters the transactions in the response by an end date and time, in Internet date and time format. Seconds are required. Fractional seconds are optional. The maximum supported range is 31 days."
+  },
+  {
+   "name": "payment_instrument_type",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the transactions in the response by a payment instrument type. Value is either: CREDITCARD . Returns a direct credit card transaction with a corresponding value. DEBITCARD . Returns a debit card transaction with a corresponding valu"
+  },
+  {
+   "name": "store_id",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the transactions in the response by a store ID."
+  },
+  {
+   "name": "terminal_id",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the transactions in the response by a terminal ID."
+  },
+  {
+   "name": "fields",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Indicates which fields appear in the response. Value is a single field or a comma-separated list of fields. The transaction_info value returns only the transaction details in the response. To include all fields in the response, specify fiel"
+  },
+  {
+   "name": "balance_affecting_records_only",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Indicates whether the response includes only balance-impacting transactions or all transactions. Value is either: Y . The default. The response includes only balance transactions. N . The response includes all transactions."
+  },
+  {
+   "name": "page_size",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The number of items to return in the response. So, the combination of `page=1` and `page_size=20` returns the first 20 items. The combination of `page=2` and `page_size=20` returns the next 20 items."
+  },
+  {
+   "name": "page",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The zero-relative start index of the entire list of items that are returned in the response. So, the combination of `page=1` and `page_size=20` returns the first 20 items."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Search Response",
+  "description": "The search response information.",
+  "properties": {
+   "transaction_details": {
+    "type": "array",
+    "maxItems": 2147483647,
+    "minItems": 1,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "description": "An array of transaction detail objects."
+   },
+   "account_number": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 255,
+    "pattern": "^[a-zA-Z0-9]*$",
+    "description": "The merchant account number."
+   },
+   "start_date": {
+    "type": "string",
+    "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+    "format": "ppaas_date_time_v3",
+    "minLength": 20,
+    "maxLength": 64,
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+   },
+   "end_date": {
+    "type": "string",
+    "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+    "format": "ppaas_date_time_v3",
+    "minLength": 20,
+    "maxLength": 64,
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+   },
+   "last_refreshed_datetime": {
+    "type": "string",
+    "description": "The date and time, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). Seconds are required while fractional seconds are optional.<blockquote><strong>Note:</strong> The regular expression provides guidance but does not reject all invalid dates.</blockquote>",
+    "format": "ppaas_date_time_v3",
+    "minLength": 20,
+    "maxLength": 64,
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])[T,t]([0-1][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+   },
+   "page": {
+    "type": "integer",
+    "description": "A zero-relative index of transactions.",
+    "maximum": 2147483647,
+    "minimum": 0
+   },
+   "total_items": {
+    "type": "integer",
+    "description": "The total number of transactions as an integer beginning with the specified `page` in the full result and not just in this response.",
+    "maximum": 2147483647,
+    "minimum": 0
+   },
+   "total_pages": {
+    "type": "integer",
+    "description": "The total number of pages, as an `integer`, when the `total_items` is divided into pages of the specified `page_size`.",
+    "maximum": 2147483647,
+    "minimum": 0
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/api/rest/responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "maxItems": 32767,
+    "minItems": 1
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__reporting__search__get",
+   "description": "List transactions Lists transactions. Specify one or more query parameters to filter the transaction that appear in the response. Notes: If you specify one or more optional query parameters, the ending_balance response field is empty. It takes a maximum of three hours for executed transactions to appear in the list transactions call. This call lists transaction for the previous three years.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "transaction_id": {
+      "type": "string",
+      "description": "Filters the transactions in the response by a PayPal transaction ID. A valid transaction ID is 17 characters long, except for an order ID , which is 19 characters long. Note: A transaction ID is not unique in the reporting system. The respo"
+     },
+     "transaction_type": {
+      "type": "string",
+      "description": "Filters the transactions in the response by a PayPal transaction event code. See Transaction event codes."
+     },
+     "transaction_status": {
+      "type": "string",
+      "description": "Filters the transactions in the response by a PayPal transaction status code. Value is: Status&nbsp;code Description D PayPal or merchant rules denied the transaction. P The transaction is pending. The transaction was created but waits for "
+     },
+     "transaction_amount": {
+      "type": "string",
+      "description": "Filters the transactions in the response by a gross transaction amount range. Specify the range as ` TO `, where ` ` is the lower limit of the gross PayPal transaction amount and ` ` is the upper limit of the gross transaction amount. Speci"
+     },
+     "transaction_currency": {
+      "type": "string",
+      "description": "Filters the transactions in the response by a three-character ISO-4217 currency code for the PayPal transaction currency."
+     },
+     "start_date": {
+      "type": "string",
+      "description": "Filters the transactions in the response by a start date and time, in Internet date and time format. Seconds are required. Fractional seconds are optional."
+     },
+     "end_date": {
+      "type": "string",
+      "description": "Filters the transactions in the response by an end date and time, in Internet date and time format. Seconds are required. Fractional seconds are optional. The maximum supported range is 31 days."
+     },
+     "payment_instrument_type": {
+      "type": "string",
+      "description": "Filters the transactions in the response by a payment instrument type. Value is either: CREDITCARD . Returns a direct credit card transaction with a corresponding value. DEBITCARD . Returns a debit card transaction with a corresponding valu"
+     },
+     "store_id": {
+      "type": "string",
+      "description": "Filters the transactions in the response by a store ID."
+     },
+     "terminal_id": {
+      "type": "string",
+      "description": "Filters the transactions in the response by a terminal ID."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Indicates which fields appear in the response. Value is a single field or a comma-separated list of fields. The transaction_info value returns only the transaction details in the response. To include all fields in the response, specify fiel"
+     },
+     "balance_affecting_records_only": {
+      "type": "string",
+      "description": "Indicates whether the response includes only balance-impacting transactions or all transactions. Value is either: Y . The default. The response includes only balance transactions. N . The response includes all transactions."
+     },
+     "page_size": {
+      "type": "integer",
+      "description": "The number of items to return in the response. So, the combination of `page=1` and `page_size=20` returns the first 20 items. The combination of `page=2` and `page_size=20` returns the next 20 items."
+     },
+     "page": {
+      "type": "integer",
+      "description": "The zero-relative start index of the entire list of items that are returned in the response. So, the combination of `page=1` and `page_size=20` returns the first 20 items."
+     }
+    },
+    "required": [
+     "start_date",
+     "end_date"
+    ]
+   }
+  }
+ }
+}

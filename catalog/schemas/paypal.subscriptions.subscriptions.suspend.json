@@ -1,0 +1,69 @@
+{
+ "id": "paypal.subscriptions.subscriptions.suspend",
+ "method": "POST",
+ "path": "/v1/billing/subscriptions/{id}/suspend",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the subscription."
+  }
+ ],
+ "body": {
+  "title": "Suspend Subscription",
+  "description": "The suspend subscription request details.",
+  "type": "object",
+  "properties": {
+   "reason": {
+    "type": "string",
+    "description": "The reason for suspension of the Subscription.",
+    "minLength": 1,
+    "maxLength": 128,
+    "pattern": "^.*$"
+   }
+  },
+  "required": [
+   "reason"
+  ]
+ },
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__subscriptions__subscriptions__suspend",
+   "description": "Suspend subscription Suspends the subscription.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the subscription."
+     },
+     "body": {
+      "title": "Suspend Subscription",
+      "description": "The suspend subscription request details.",
+      "type": "object",
+      "properties": {
+       "reason": {
+        "type": "string",
+        "description": "The reason for suspension of the Subscription.",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^.*$"
+       }
+      },
+      "required": [
+       "reason"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

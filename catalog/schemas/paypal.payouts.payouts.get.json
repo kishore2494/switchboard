@@ -1,0 +1,178 @@
+{
+ "id": "paypal.payouts.payouts.get",
+ "method": "GET",
+ "path": "/v1/payments/payouts/{id}",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the payout for which to show details."
+  },
+  {
+   "name": "fields",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Shows details for only the specified fields."
+  },
+  {
+   "name": "page",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "A non-zero integer representing the page of the results."
+  },
+  {
+   "name": "page_size",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The maximum number of results to return at one time. Value is a non-negative, non-zero integer. If the user chooses pagination, the maximum page is `1000`."
+  },
+  {
+   "name": "total_required",
+   "in": "query",
+   "required": false,
+   "type": "boolean",
+   "description": "Indicates whether to show the total items and total pages count in the response."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Payout Batch",
+  "description": "The PayPal-generated batch status.",
+  "properties": {
+   "total_items": {
+    "description": "The total number of items in the full result list.",
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 15000
+   },
+   "total_pages": {
+    "description": "The total number of pages.",
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 1000
+   },
+   "batch_header": {
+    "type": "object",
+    "title": "Payout Batch Header",
+    "description": "The payout header that is returned in response to a payout header request. Shows details for an entire payout request.",
+    "properties": {
+     "payout_batch_id": {
+      "type": "string",
+      "description": "The PayPal-generated ID for a payout.",
+      "minLength": 0,
+      "maxLength": 30,
+      "pattern": "^.*$"
+     },
+     "batch_status": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "time_created": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 0,
+      "maxLength": 100,
+      "description": "The date and time when processing for the payout began, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6)."
+     },
+     "time_completed": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The date and time when processing for the payout was completed, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6).",
+      "minLength": 0,
+      "maxLength": 100
+     },
+     "time_closed": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The date and time when the payout was closed, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). A payout is considered closed when all items in a batch are processed and the available balance from the temporary hold is released.",
+      "minLength": 0,
+      "maxLength": 100
+     },
+     "sender_batch_header": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "funding_source": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "fees": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "payout_batch_id",
+     "batch_status",
+     "sender_batch_header"
+    ]
+   },
+   "items": {
+    "type": "array",
+    "description": "An array of individual items.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 15000
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/api/rest/responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 15000
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__payouts__payouts__get",
+   "description": "Show payout batch details Shows the latest status of a batch payout. Includes the transaction status and other data for individual payout items.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the payout for which to show details."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Shows details for only the specified fields."
+     },
+     "page": {
+      "type": "integer",
+      "description": "A non-zero integer representing the page of the results."
+     },
+     "page_size": {
+      "type": "integer",
+      "description": "The maximum number of results to return at one time. Value is a non-negative, non-zero integer. If the user chooses pagination, the maximum page is `1000`."
+     },
+     "total_required": {
+      "type": "boolean",
+      "description": "Indicates whether to show the total items and total pages count in the response."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   }
+  }
+ }
+}

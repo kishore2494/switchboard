@@ -1,0 +1,72 @@
+{
+ "id": "paypal.disputes.disputes.appeal",
+ "method": "POST",
+ "path": "/v1/customer/disputes/{id}/appeal",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the dispute for which to provide the supporting information."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "properties": {
+   "evidence-file": {
+    "description": "A file with evidence.",
+    "type": "string",
+    "format": "binary"
+   }
+  }
+ },
+ "response": {
+  "title": "Subsequent Action",
+  "type": "object",
+  "description": "The subsequent action.",
+  "properties": {
+   "links": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 10,
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__disputes__disputes__appeal",
+   "description": "Appeal dispute Appeals a dispute, by ID. To appeal a dispute, use the appeal link in the HATEOAS links from the show dispute details response. If this link does not appear, you cannot appeal the dispute. Submit new evidence as a document or notes in the JSON request body. For constraints and rules regarding documents, see documents . To make this request, specify the dispute ID in the URI and specify the evidence in the JSON request body. For information about dispute reasons, see dispute reasons .",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the dispute for which to provide the supporting information."
+     },
+     "body": {
+      "type": "object",
+      "properties": {
+       "evidence-file": {
+        "description": "A file with evidence.",
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

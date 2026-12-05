@@ -1,0 +1,712 @@
+{
+ "id": "paypal.subscriptions.subscriptions.revise",
+ "method": "POST",
+ "path": "/v1/billing/subscriptions/{id}/revise",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the subscription."
+  }
+ ],
+ "body": {
+  "title": "Subscription Modify Plan Request",
+  "description": "The request to update the quantity of the product or service in a subscription. You can also use this method to switch the plan and update the `shipping_amount` and `shipping_address` values for the subscription. This type of update requires the buyer's consent.",
+  "type": "object",
+  "properties": {
+   "plan_id": {
+    "type": "string",
+    "description": "The unique PayPal-generated ID for the plan.",
+    "minLength": 26,
+    "maxLength": 26,
+    "pattern": "^P-[A-Z0-9]*$"
+   },
+   "quantity": {
+    "type": "string",
+    "description": "The quantity of the product or service in the subscription.",
+    "pattern": "^([0-9]+|([0-9]+)?[.][0-9]+)$",
+    "minLength": 1,
+    "maxLength": 32
+   },
+   "shipping_amount": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   },
+   "shipping_address": {
+    "type": "object",
+    "description": "The shipping details.",
+    "title": "Shipping Details",
+    "properties": {
+     "name": {
+      "description": "The name of the party.",
+      "type": "object",
+      "title": "Name",
+      "properties": {
+       "full_name": {
+        "type": "string",
+        "description": "When the party is a person, the party's full name.",
+        "maxLength": 300
+       }
+      }
+     },
+     "type": {
+      "title": "Fullfillment Type",
+      "description": "A classification for the method of purchase fulfillment (e.g shipping, in-store pickup, etc). Either `type` or `options` may be present, but not both.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[0-9A-Z_]+$",
+      "x-enumDescriptions": [
+       {
+        "value": "SHIPPING",
+        "description": "The payer intends to receive the items at a specified address.",
+        "default": true
+       },
+       {
+        "value": "PICKUP_IN_PERSON",
+        "description": "DEPRECATED. Please use \"PICKUP_FROM_PERSON\" instead."
+       },
+       {
+        "value": "PICKUP_IN_STORE",
+        "description": "The payer intends to pick up the item(s) from the payee's physical store. Also termed as BOPIS, \"Buy Online, Pick-up in Store\". Seller protection is provided with this option."
+       },
+       {
+        "value": "PICKUP_FROM_PERSON",
+        "description": "The payer intends to pick up the item(s) from the payee in person. Also termed as BOPIP, \"Buy Online, Pick-up in Person\". Seller protection is not available, since the payer is receiving the item from the payee in person, and can validate the item prior to payment."
+       }
+      ],
+      "enum": [
+       "SHIPPING",
+       "PICKUP_IN_PERSON",
+       "PICKUP_IN_STORE",
+       "PICKUP_FROM_PERSON"
+      ]
+     },
+     "options": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "address": {
+      "description": "The portable international postal address. Maps to [AddressValidationMetadata](https://github.com/googlei18n/libaddressinput/wiki/AddressValidationMetadata) and HTML 5.1 [Autofilling form controls: the autocomplete attribute](https://www.w3.org/TR/html51/sec-forms.html#autofilling-form-controls-the-autocomplete-attribute).",
+      "type": "object",
+      "title": "Portable Postal Address (Medium-Grained)",
+      "properties": {
+       "address_line_1": {
+        "type": "string",
+        "description": "The first line of the address, such as number and street, for example, `173 Drury Lane`. Needed for data entry, and Compliance and Risk checks. This field needs to pass the full address.",
+        "maxLength": 300
+       },
+       "address_line_2": {
+        "type": "string",
+        "description": "The second line of the address, for example, a suite or apartment number.",
+        "maxLength": 300
+       },
+       "admin_area_2": {
+        "type": "string",
+        "description": "A city, town, or village. Smaller than `admin_area_level_1`.",
+        "maxLength": 120
+       },
+       "admin_area_1": {
+        "type": "string",
+        "description": "The highest-level sub-division in a country, which is usually a province, state, or ISO-3166-2 subdivision. This data is formatted for postal delivery, for example, `CA` and not `California`. Value, by country, is:<ul><li>UK. A county.</li><li>US. A state.</li><li>Canada. A province.</li><li>Japan. A prefecture.</li><li>Switzerland. A *kanton*.</li></ul>",
+        "maxLength": 300
+       },
+       "postal_code": {
+        "type": "string",
+        "description": "The postal code, which is the ZIP code or equivalent. Typically required for countries with a postal code or an equivalent. See [postal code](https://en.wikipedia.org/wiki/Postal_code).",
+        "maxLength": 60
+       },
+       "country_code": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      },
+      "required": [
+       "country_code"
+      ]
+     }
+    }
+   },
+   "application_context": {
+    "title": "Application Context",
+    "description": "The application context, which customizes the payer experience during the subscription approval process with PayPal.",
+    "type": "object",
+    "properties": {
+     "brand_name": {
+      "type": "string",
+      "description": "The label that overrides the business name in the PayPal account on the PayPal site.",
+      "minLength": 1,
+      "maxLength": 127,
+      "pattern": "^.*$"
+     },
+     "locale": {
+      "type": "string",
+      "description": "The [language tag](https://tools.ietf.org/html/bcp47#section-2) for the language in which to localize the error-related strings, such as messages, issues, and suggested actions. The tag is made up of the [ISO 639-2 language code](https://www.loc.gov/standards/iso639-2/php/code_list.php), the optional [ISO-15924 script tag](https://www.unicode.org/iso15924/codelists.html), and the [ISO-3166 alpha-2 country code](/api/rest/reference/country-codes/) or [M49 region code](https://unstats.un.org/unsd/methodology/m49/).",
+      "format": "ppaas_common_language_v3",
+      "maxLength": 10,
+      "minLength": 2,
+      "pattern": "^[a-z]{2}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?$"
+     },
+     "shipping_preference": {
+      "type": "string",
+      "description": "The location from which the shipping address is derived.",
+      "minLength": 1,
+      "maxLength": 24,
+      "pattern": "^[A-Z_]+$",
+      "default": "GET_FROM_FILE",
+      "x-enumDescriptions": [
+       {
+        "value": "GET_FROM_FILE",
+        "description": "Get the customer-provided shipping address on the PayPal site.",
+        "default": true
+       },
+       {
+        "value": "NO_SHIPPING",
+        "description": "Redacts the shipping address from the PayPal site. Recommended for digital goods."
+       },
+       {
+        "value": "SET_PROVIDED_ADDRESS",
+        "description": "Get the merchant-provided address. The customer cannot change this address on the PayPal site. If merchant does not pass an address, customer can choose the address on PayPal pages."
+       }
+      ],
+      "enum": [
+       "GET_FROM_FILE",
+       "NO_SHIPPING",
+       "SET_PROVIDED_ADDRESS"
+      ]
+     },
+     "payment_method": {
+      "description": "The customer and merchant payment preferences.",
+      "type": "object",
+      "title": "Payment Method",
+      "properties": {
+       "payee_preferred": {
+        "type": "string",
+        "description": "The merchant-preferred payment methods.",
+        "minLength": 1,
+        "maxLength": 255,
+        "pattern": "^[0-9A-Z_]+$",
+        "default": "UNRESTRICTED",
+        "x-enumDescriptions": [
+         {
+          "value": "UNRESTRICTED",
+          "description": "Accepts any type of payment from the customer.",
+          "default": true
+         },
+         {
+          "value": "IMMEDIATE_PAYMENT_REQUIRED",
+          "description": "Accepts only immediate payment from the customer. For example, credit card, PayPal balance, or instant ACH. Ensures that at the time of capture, the payment does not have the `pending` status."
+         }
+        ],
+        "enum": [
+         "UNRESTRICTED",
+         "IMMEDIATE_PAYMENT_REQUIRED"
+        ]
+       }
+      }
+     },
+     "return_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "The URL where the customer is redirected after the customer approves the payment.",
+      "minLength": 10,
+      "maxLength": 4000
+     },
+     "cancel_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "The URL where the customer is redirected after the customer cancels the payment.",
+      "minLength": 10,
+      "maxLength": 4000
+     }
+    },
+    "required": [
+     "return_url",
+     "cancel_url"
+    ]
+   },
+   "plan": {
+    "title": "Plan Override",
+    "description": "An inline plan object to customise the subscription. You can override plan level default attributes by providing customised values for the subscription in this object.",
+    "type": "object",
+    "properties": {
+     "billing_cycles": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "payment_preferences": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "taxes": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "title": "Update Product Quantity in Subscription Response",
+  "description": "The response to a request to update the quantity of the product or service in a subscription. You can also use this method to switch the plan and update the `shipping_amount` and `shipping_address` values for the subscription. This type of update requires the buyer's consent.",
+  "type": "object",
+  "properties": {
+   "plan_id": {
+    "type": "string",
+    "description": "The unique PayPal-generated ID for the plan.",
+    "minLength": 26,
+    "maxLength": 26,
+    "pattern": "^P-[A-Z0-9]*$"
+   },
+   "quantity": {
+    "type": "string",
+    "description": "The quantity of the product or service in the subscription.",
+    "pattern": "^([0-9]+|([0-9]+)?[.][0-9]+)$",
+    "minLength": 1,
+    "maxLength": 32
+   },
+   "shipping_amount": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   },
+   "shipping_address": {
+    "type": "object",
+    "description": "The shipping details.",
+    "title": "Shipping Details",
+    "properties": {
+     "name": {
+      "description": "The name of the party.",
+      "type": "object",
+      "title": "Name",
+      "properties": {
+       "full_name": {
+        "type": "string",
+        "description": "When the party is a person, the party's full name.",
+        "maxLength": 300
+       }
+      }
+     },
+     "type": {
+      "title": "Fullfillment Type",
+      "description": "A classification for the method of purchase fulfillment (e.g shipping, in-store pickup, etc). Either `type` or `options` may be present, but not both.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[0-9A-Z_]+$",
+      "x-enumDescriptions": [
+       {
+        "value": "SHIPPING",
+        "description": "The payer intends to receive the items at a specified address.",
+        "default": true
+       },
+       {
+        "value": "PICKUP_IN_PERSON",
+        "description": "DEPRECATED. Please use \"PICKUP_FROM_PERSON\" instead."
+       },
+       {
+        "value": "PICKUP_IN_STORE",
+        "description": "The payer intends to pick up the item(s) from the payee's physical store. Also termed as BOPIS, \"Buy Online, Pick-up in Store\". Seller protection is provided with this option."
+       },
+       {
+        "value": "PICKUP_FROM_PERSON",
+        "description": "The payer intends to pick up the item(s) from the payee in person. Also termed as BOPIP, \"Buy Online, Pick-up in Person\". Seller protection is not available, since the payer is receiving the item from the payee in person, and can validate the item prior to payment."
+       }
+      ],
+      "enum": [
+       "SHIPPING",
+       "PICKUP_IN_PERSON",
+       "PICKUP_IN_STORE",
+       "PICKUP_FROM_PERSON"
+      ]
+     },
+     "options": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "address": {
+      "description": "The portable international postal address. Maps to [AddressValidationMetadata](https://github.com/googlei18n/libaddressinput/wiki/AddressValidationMetadata) and HTML 5.1 [Autofilling form controls: the autocomplete attribute](https://www.w3.org/TR/html51/sec-forms.html#autofilling-form-controls-the-autocomplete-attribute).",
+      "type": "object",
+      "title": "Portable Postal Address (Medium-Grained)",
+      "properties": {
+       "address_line_1": {
+        "type": "string",
+        "description": "The first line of the address, such as number and street, for example, `173 Drury Lane`. Needed for data entry, and Compliance and Risk checks. This field needs to pass the full address.",
+        "maxLength": 300
+       },
+       "address_line_2": {
+        "type": "string",
+        "description": "The second line of the address, for example, a suite or apartment number.",
+        "maxLength": 300
+       },
+       "admin_area_2": {
+        "type": "string",
+        "description": "A city, town, or village. Smaller than `admin_area_level_1`.",
+        "maxLength": 120
+       },
+       "admin_area_1": {
+        "type": "string",
+        "description": "The highest-level sub-division in a country, which is usually a province, state, or ISO-3166-2 subdivision. This data is formatted for postal delivery, for example, `CA` and not `California`. Value, by country, is:<ul><li>UK. A county.</li><li>US. A state.</li><li>Canada. A province.</li><li>Japan. A prefecture.</li><li>Switzerland. A *kanton*.</li></ul>",
+        "maxLength": 300
+       },
+       "postal_code": {
+        "type": "string",
+        "description": "The postal code, which is the ZIP code or equivalent. Typically required for countries with a postal code or an equivalent. See [postal code](https://en.wikipedia.org/wiki/Postal_code).",
+        "maxLength": 60
+       },
+       "country_code": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      },
+      "required": [
+       "country_code"
+      ]
+     }
+    }
+   },
+   "plan": {
+    "title": "Plan Override",
+    "description": "An inline plan object to customise the subscription. You can override plan level default attributes by providing customised values for the subscription in this object.",
+    "type": "object",
+    "properties": {
+     "billing_cycles": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "payment_preferences": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "taxes": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "plan_overridden": {
+    "type": "boolean",
+    "description": "Indicates whether the subscription has overridden any plan attributes.",
+    "readOnly": true
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__subscriptions__subscriptions__revise",
+   "description": "Revise plan or quantity of subscription Updates the quantity of the product or service in a subscription. You can also use this method to switch the plan and update the `shipping_amount`, `shipping_address` values for the subscription. This type of update requires the buyer's consent.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the subscription."
+     },
+     "body": {
+      "title": "Subscription Modify Plan Request",
+      "description": "The request to update the quantity of the product or service in a subscription. You can also use this method to switch the plan and update the `shipping_amount` and `shipping_address` values for the subscription. This type of update requires the buyer's consent.",
+      "type": "object",
+      "properties": {
+       "plan_id": {
+        "type": "string",
+        "description": "The unique PayPal-generated ID for the plan.",
+        "minLength": 26,
+        "maxLength": 26,
+        "pattern": "^P-[A-Z0-9]*$"
+       },
+       "quantity": {
+        "type": "string",
+        "description": "The quantity of the product or service in the subscription.",
+        "pattern": "^([0-9]+|([0-9]+)?[.][0-9]+)$",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "shipping_amount": {
+        "type": "object",
+        "title": "Money",
+        "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+        "properties": {
+         "currency_code": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "value": {
+          "type": "string",
+          "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+          "maxLength": 32,
+          "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+         }
+        },
+        "required": [
+         "currency_code",
+         "value"
+        ]
+       },
+       "shipping_address": {
+        "type": "object",
+        "description": "The shipping details.",
+        "title": "Shipping Details",
+        "properties": {
+         "name": {
+          "description": "The name of the party.",
+          "type": "object",
+          "title": "Name",
+          "properties": {
+           "full_name": {
+            "type": "string",
+            "description": "When the party is a person, the party's full name.",
+            "maxLength": 300
+           }
+          }
+         },
+         "type": {
+          "title": "Fullfillment Type",
+          "description": "A classification for the method of purchase fulfillment (e.g shipping, in-store pickup, etc). Either `type` or `options` may be present, but not both.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[0-9A-Z_]+$",
+          "x-enumDescriptions": [
+           {
+            "value": "SHIPPING",
+            "description": "The payer intends to receive the items at a specified address.",
+            "default": true
+           },
+           {
+            "value": "PICKUP_IN_PERSON",
+            "description": "DEPRECATED. Please use \"PICKUP_FROM_PERSON\" instead."
+           },
+           {
+            "value": "PICKUP_IN_STORE",
+            "description": "The payer intends to pick up the item(s) from the payee's physical store. Also termed as BOPIS, \"Buy Online, Pick-up in Store\". Seller protection is provided with this option."
+           },
+           {
+            "value": "PICKUP_FROM_PERSON",
+            "description": "The payer intends to pick up the item(s) from the payee in person. Also termed as BOPIP, \"Buy Online, Pick-up in Person\". Seller protection is not available, since the payer is receiving the item from the payee in person, and can validate the item prior to payment."
+           }
+          ],
+          "enum": [
+           "SHIPPING",
+           "PICKUP_IN_PERSON",
+           "PICKUP_IN_STORE",
+           "PICKUP_FROM_PERSON"
+          ]
+         },
+         "options": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "address": {
+          "description": "The portable international postal address. Maps to [AddressValidationMetadata](https://github.com/googlei18n/libaddressinput/wiki/AddressValidationMetadata) and HTML 5.1 [Autofilling form controls: the autocomplete attribute](https://www.w3.org/TR/html51/sec-forms.html#autofilling-form-controls-the-autocomplete-attribute).",
+          "type": "object",
+          "title": "Portable Postal Address (Medium-Grained)",
+          "properties": {
+           "address_line_1": {
+            "type": "string",
+            "description": "The first line of the address, such as number and street, for example, `173 Drury Lane`. Needed for data entry, and Compliance and Risk checks. This field needs to pass the full address.",
+            "maxLength": 300
+           },
+           "address_line_2": {
+            "type": "string",
+            "description": "The second line of the address, for example, a suite or apartment number.",
+            "maxLength": 300
+           },
+           "admin_area_2": {
+            "type": "string",
+            "description": "A city, town, or village. Smaller than `admin_area_level_1`.",
+            "maxLength": 120
+           },
+           "admin_area_1": {
+            "type": "string",
+            "description": "The highest-level sub-division in a country, which is usually a province, state, or ISO-3166-2 subdivision. This data is formatted for postal delivery, for example, `CA` and not `California`. Value, by country, is:<ul><li>UK. A county.</li><li>US. A state.</li><li>Canada. A province.</li><li>Japan. A prefecture.</li><li>Switzerland. A *kanton*.</li></ul>",
+            "maxLength": 300
+           },
+           "postal_code": {
+            "type": "string",
+            "description": "The postal code, which is the ZIP code or equivalent. Typically required for countries with a postal code or an equivalent. See [postal code](https://en.wikipedia.org/wiki/Postal_code).",
+            "maxLength": 60
+           },
+           "country_code": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           }
+          },
+          "required": [
+           "country_code"
+          ]
+         }
+        }
+       },
+       "application_context": {
+        "title": "Application Context",
+        "description": "The application context, which customizes the payer experience during the subscription approval process with PayPal.",
+        "type": "object",
+        "properties": {
+         "brand_name": {
+          "type": "string",
+          "description": "The label that overrides the business name in the PayPal account on the PayPal site.",
+          "minLength": 1,
+          "maxLength": 127,
+          "pattern": "^.*$"
+         },
+         "locale": {
+          "type": "string",
+          "description": "The [language tag](https://tools.ietf.org/html/bcp47#section-2) for the language in which to localize the error-related strings, such as messages, issues, and suggested actions. The tag is made up of the [ISO 639-2 language code](https://www.loc.gov/standards/iso639-2/php/code_list.php), the optional [ISO-15924 script tag](https://www.unicode.org/iso15924/codelists.html), and the [ISO-3166 alpha-2 country code](/api/rest/reference/country-codes/) or [M49 region code](https://unstats.un.org/unsd/methodology/m49/).",
+          "format": "ppaas_common_language_v3",
+          "maxLength": 10,
+          "minLength": 2,
+          "pattern": "^[a-z]{2}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?$"
+         },
+         "shipping_preference": {
+          "type": "string",
+          "description": "The location from which the shipping address is derived.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[A-Z_]+$",
+          "default": "GET_FROM_FILE",
+          "x-enumDescriptions": [
+           {
+            "value": "GET_FROM_FILE",
+            "description": "Get the customer-provided shipping address on the PayPal site.",
+            "default": true
+           },
+           {
+            "value": "NO_SHIPPING",
+            "description": "Redacts the shipping address from the PayPal site. Recommended for digital goods."
+           },
+           {
+            "value": "SET_PROVIDED_ADDRESS",
+            "description": "Get the merchant-provided address. The customer cannot change this address on the PayPal site. If merchant does not pass an address, customer can choose the address on PayPal pages."
+           }
+          ],
+          "enum": [
+           "GET_FROM_FILE",
+           "NO_SHIPPING",
+           "SET_PROVIDED_ADDRESS"
+          ]
+         },
+         "payment_method": {
+          "description": "The customer and merchant payment preferences.",
+          "type": "object",
+          "title": "Payment Method",
+          "properties": {
+           "payee_preferred": {
+            "type": "string",
+            "description": "The merchant-preferred payment methods.",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[0-9A-Z_]+$",
+            "default": "UNRESTRICTED",
+            "x-enumDescriptions": [
+             {
+              "value": "UNRESTRICTED",
+              "description": "Accepts any type of payment from the customer.",
+              "default": true
+             },
+             {
+              "value": "IMMEDIATE_PAYMENT_REQUIRED",
+              "description": "Accepts only immediate payment from the customer. For example, credit card, PayPal balance, or instant ACH. Ensures that at the time of capture, the payment does not have the `pending` status."
+             }
+            ],
+            "enum": [
+             "UNRESTRICTED",
+             "IMMEDIATE_PAYMENT_REQUIRED"
+            ]
+           }
+          }
+         },
+         "return_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URL where the customer is redirected after the customer approves the payment.",
+          "minLength": 10,
+          "maxLength": 4000
+         },
+         "cancel_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URL where the customer is redirected after the customer cancels the payment.",
+          "minLength": 10,
+          "maxLength": 4000
+         }
+        },
+        "required": [
+         "return_url",
+         "cancel_url"
+        ]
+       },
+       "plan": {
+        "title": "Plan Override",
+        "description": "An inline plan object to customise the subscription. You can override plan level default attributes by providing customised values for the subscription in this object.",
+        "type": "object",
+        "properties": {
+         "billing_cycles": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "payment_preferences": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "taxes": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

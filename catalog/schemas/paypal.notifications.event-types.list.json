@@ -1,0 +1,49 @@
+{
+ "id": "paypal.notifications.event-types.list",
+ "method": "GET",
+ "path": "/v1/notifications/webhooks/{webhook_id}/event-types",
+ "params": [
+  {
+   "name": "webhook_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the webhook for which to list subscriptions."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Event Type List",
+  "description": "A list of webhook events.",
+  "properties": {
+   "event_types": {
+    "type": "array",
+    "description": "An array of webhook events.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__notifications__event-types__list",
+   "description": "List event subscriptions for webhook Lists event subscriptions for a webhook, by ID.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "webhook_id": {
+      "type": "string",
+      "description": "The ID of the webhook for which to list subscriptions."
+     }
+    },
+    "required": [
+     "webhook_id"
+    ]
+   }
+  }
+ }
+}

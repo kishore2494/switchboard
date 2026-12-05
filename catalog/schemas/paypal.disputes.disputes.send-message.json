@@ -1,0 +1,72 @@
+{
+ "id": "paypal.disputes.disputes.send-message",
+ "method": "POST",
+ "path": "/v1/customer/disputes/{id}/send-message",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the dispute for which to provide the supporting information."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "properties": {
+   "message_document": {
+    "description": "A file that contains any additional info about the message posted.",
+    "type": "string",
+    "format": "binary"
+   }
+  }
+ },
+ "response": {
+  "title": "Subsequent Action",
+  "type": "object",
+  "description": "The subsequent action.",
+  "properties": {
+   "links": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 10,
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__disputes__disputes__send-message",
+   "description": "Send message about dispute to other party Sends a message about a dispute, by ID, to the other party in the dispute. Merchants and customers can only send messages if the `dispute_life_cycle_stage` value is `INQUIRY`. For constraints and rules regarding documents that can be attached as part of the message, see documents . To send a message, use the send-message link in the HATEOAS links of the show dispute details response and specify the message in the JSON request body. In case the link is not present in the response you can't send a message on the dispute.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the dispute for which to provide the supporting information."
+     },
+     "body": {
+      "type": "object",
+      "properties": {
+       "message_document": {
+        "description": "A file that contains any additional info about the message posted.",
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

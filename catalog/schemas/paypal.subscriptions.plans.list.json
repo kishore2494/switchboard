@@ -1,0 +1,116 @@
+{
+ "id": "paypal.subscriptions.plans.list",
+ "method": "GET",
+ "path": "/v1/billing/plans",
+ "params": [
+  {
+   "name": "Prefer",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "The preferred server response upon successful completion of the request. Value is: return=minimal . The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id , "
+  },
+  {
+   "name": "product_id",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the response by a Product ID."
+  },
+  {
+   "name": "page_size",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The number of items to return in the response."
+  },
+  {
+   "name": "page",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "A non-zero integer which is the start index of the entire list of items to return in the response. The combination of `page=1` and `page_size=20` returns the first 20 items. The combination of `page=2` and `page_size=20` returns the next 20"
+  },
+  {
+   "name": "total_required",
+   "in": "query",
+   "required": false,
+   "type": "boolean",
+   "description": "Indicates whether to show the total count in the response."
+  }
+ ],
+ "body": null,
+ "response": {
+  "title": "Plan Collection",
+  "description": "The list of plans with details.",
+  "type": "object",
+  "properties": {
+   "plans": {
+    "type": "array",
+    "minItems": 0,
+    "maxItems": 32767,
+    "description": "An array of plans.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "total_items": {
+    "type": "integer",
+    "description": "The total number of items.",
+    "minimum": 0,
+    "maximum": 500000000
+   },
+   "total_pages": {
+    "type": "integer",
+    "description": "The total number of pages.",
+    "minimum": 0,
+    "maximum": 100000000
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "minItems": 1,
+    "maxItems": 10,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__subscriptions__plans__list",
+   "description": "List plans Lists billing plans.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "Prefer": {
+      "type": "string",
+      "description": "The preferred server response upon successful completion of the request. Value is: return=minimal . The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id , "
+     },
+     "product_id": {
+      "type": "string",
+      "description": "Filters the response by a Product ID."
+     },
+     "page_size": {
+      "type": "integer",
+      "description": "The number of items to return in the response."
+     },
+     "page": {
+      "type": "integer",
+      "description": "A non-zero integer which is the start index of the entire list of items to return in the response. The combination of `page=1` and `page_size=20` returns the first 20 items. The combination of `page=2` and `page_size=20` returns the next 20"
+     },
+     "total_required": {
+      "type": "boolean",
+      "description": "Indicates whether to show the total count in the response."
+     }
+    },
+    "required": []
+   }
+  }
+ }
+}

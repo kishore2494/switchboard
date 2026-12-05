@@ -1,0 +1,7 @@
+# Human-reviewed producers the compiler cannot infer from paths alone.
+# need -> tools that can supply it, best first.
+paypal:
+  capture_id: [paypal.reporting.search.get, paypal.checkout.orders.capture]   # a sale's transaction id is its capture id
+  invoice_id: [paypal.invoicing.invoices.search-invoices, paypal.invoicing.invoices.list, paypal.invoicing.invoices.create]
+  dispute_id: [paypal.disputes.disputes.list]
+  webhook_id: [paypal.notifications.webhooks.list]

@@ -1,0 +1,387 @@
+{
+ "id": "paypal.invoicing.templates.create",
+ "method": "POST",
+ "path": "/v2/invoicing/templates",
+ "params": [],
+ "body": {
+  "type": "object",
+  "title": "Template",
+  "description": "The template with invoice details to load with all captured fields.",
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The ID of the template.",
+    "readOnly": true,
+    "maxLength": 30,
+    "minLength": 0,
+    "pattern": "^[\\S\\s]*$"
+   },
+   "name": {
+    "type": "string",
+    "description": "The template name.<blockquote><strong>Note:</strong> The template name must be unique.</blockquote>",
+    "maxLength": 500,
+    "minLength": 1,
+    "pattern": "^[\\S\\s]*$"
+   },
+   "default_template": {
+    "type": "boolean",
+    "description": "Indicates whether this template is the default template. A invoicer can have one default template."
+   },
+   "template_info": {
+    "type": "object",
+    "title": "Template Information",
+    "description": "The template details. Includes invoicer business information, invoice recipients, items, and configuration.",
+    "properties": {
+     "detail": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "invoicer": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "primary_recipients": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "additional_recipients": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "items": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "configuration": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "due_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "settings": {
+    "type": "object",
+    "title": "Template Settings",
+    "description": "The template settings. Sets a template as the default template or edit template.",
+    "properties": {
+     "template_item_settings": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "template_subtotal_settings": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "unit_of_measure": {
+    "type": "string",
+    "description": "The unit of measure for the invoiced item.",
+    "minLength": 0,
+    "maxLength": 2147483647,
+    "pattern": "^[\\S\\s]*$",
+    "x-enumDescriptions": [
+     {
+      "value": "QUANTITY",
+      "description": "The unit of measure is quantity. This invoice template is typically used for physical goods."
+     },
+     {
+      "value": "HOURS",
+      "description": "The unit of measure is hours. This invoice template is typically used for services."
+     },
+     {
+      "value": "AMOUNT",
+      "description": "The unit of measure is amount. This invoice template is typically used when only amount is required."
+     }
+    ],
+    "enum": [
+     "QUANTITY",
+     "HOURS",
+     "AMOUNT"
+    ]
+   },
+   "standard_template": {
+    "type": "boolean",
+    "description": "Indicates whether this template is a invoicer-created custom template. The system generates non-custom templates.",
+    "readOnly": true
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 2147483647
+   }
+  }
+ },
+ "response": {
+  "type": "object",
+  "title": "Template",
+  "description": "The template with invoice details to load with all captured fields.",
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The ID of the template.",
+    "readOnly": true,
+    "maxLength": 30,
+    "minLength": 0,
+    "pattern": "^[\\S\\s]*$"
+   },
+   "name": {
+    "type": "string",
+    "description": "The template name.<blockquote><strong>Note:</strong> The template name must be unique.</blockquote>",
+    "maxLength": 500,
+    "minLength": 1,
+    "pattern": "^[\\S\\s]*$"
+   },
+   "default_template": {
+    "type": "boolean",
+    "description": "Indicates whether this template is the default template. A invoicer can have one default template."
+   },
+   "template_info": {
+    "type": "object",
+    "title": "Template Information",
+    "description": "The template details. Includes invoicer business information, invoice recipients, items, and configuration.",
+    "properties": {
+     "detail": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "invoicer": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "primary_recipients": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "additional_recipients": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "items": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "configuration": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "due_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "settings": {
+    "type": "object",
+    "title": "Template Settings",
+    "description": "The template settings. Sets a template as the default template or edit template.",
+    "properties": {
+     "template_item_settings": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "template_subtotal_settings": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "unit_of_measure": {
+    "type": "string",
+    "description": "The unit of measure for the invoiced item.",
+    "minLength": 0,
+    "maxLength": 2147483647,
+    "pattern": "^[\\S\\s]*$",
+    "x-enumDescriptions": [
+     {
+      "value": "QUANTITY",
+      "description": "The unit of measure is quantity. This invoice template is typically used for physical goods."
+     },
+     {
+      "value": "HOURS",
+      "description": "The unit of measure is hours. This invoice template is typically used for services."
+     },
+     {
+      "value": "AMOUNT",
+      "description": "The unit of measure is amount. This invoice template is typically used when only amount is required."
+     }
+    ],
+    "enum": [
+     "QUANTITY",
+     "HOURS",
+     "AMOUNT"
+    ]
+   },
+   "standard_template": {
+    "type": "boolean",
+    "description": "Indicates whether this template is a invoicer-created custom template. The system generates non-custom templates.",
+    "readOnly": true
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 2147483647
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__templates__create",
+   "description": "Create template Creates an invoice template. You can use details from this template to create an invoice. You can create up to 50 templates. Note: Every merchant starts with three PayPal system templates that are optimized for the unit type billed. The template includes `Quantity`, `Hours`, and `Amount`.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "title": "Template",
+      "description": "The template with invoice details to load with all captured fields.",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "The ID of the template.",
+        "readOnly": true,
+        "maxLength": 30,
+        "minLength": 0,
+        "pattern": "^[\\S\\s]*$"
+       },
+       "name": {
+        "type": "string",
+        "description": "The template name.<blockquote><strong>Note:</strong> The template name must be unique.</blockquote>",
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "^[\\S\\s]*$"
+       },
+       "default_template": {
+        "type": "boolean",
+        "description": "Indicates whether this template is the default template. A invoicer can have one default template."
+       },
+       "template_info": {
+        "type": "object",
+        "title": "Template Information",
+        "description": "The template details. Includes invoicer business information, invoice recipients, items, and configuration.",
+        "properties": {
+         "detail": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "invoicer": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "primary_recipients": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "additional_recipients": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "items": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "configuration": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "amount": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "due_amount": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       },
+       "settings": {
+        "type": "object",
+        "title": "Template Settings",
+        "description": "The template settings. Sets a template as the default template or edit template.",
+        "properties": {
+         "template_item_settings": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "template_subtotal_settings": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       },
+       "unit_of_measure": {
+        "type": "string",
+        "description": "The unit of measure for the invoiced item.",
+        "minLength": 0,
+        "maxLength": 2147483647,
+        "pattern": "^[\\S\\s]*$",
+        "x-enumDescriptions": [
+         {
+          "value": "QUANTITY",
+          "description": "The unit of measure is quantity. This invoice template is typically used for physical goods."
+         },
+         {
+          "value": "HOURS",
+          "description": "The unit of measure is hours. This invoice template is typically used for services."
+         },
+         {
+          "value": "AMOUNT",
+          "description": "The unit of measure is amount. This invoice template is typically used when only amount is required."
+         }
+        ],
+        "enum": [
+         "QUANTITY",
+         "HOURS",
+         "AMOUNT"
+        ]
+       },
+       "standard_template": {
+        "type": "boolean",
+        "description": "Indicates whether this template is a invoicer-created custom template. The system generates non-custom templates.",
+        "readOnly": true
+       },
+       "links": {
+        "type": "array",
+        "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+        "readOnly": true,
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        },
+        "minItems": 0,
+        "maxItems": 2147483647
+       }
+      }
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

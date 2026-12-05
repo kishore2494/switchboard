@@ -1,0 +1,65 @@
+{
+ "id": "paypal.experience.web-profile.get-list",
+ "method": "GET",
+ "path": "/v1/payment-experience/web-profiles",
+ "params": [],
+ "body": null,
+ "response": {
+  "type": "array",
+  "title": "Web Profile List",
+  "description": "An array of web profiles.",
+  "minItems": 1,
+  "maxItems": 20,
+  "items": {
+   "type": "object",
+   "description": "A payment web experience profile.",
+   "title": "Web Profile",
+   "required": [
+    "name"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "readOnly": true,
+     "minLength": 22,
+     "maxLength": 22,
+     "description": "The ID of the web experience profile."
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 50,
+     "description": "The web experience profile name. Must be unique for a set of profiles for a merchant."
+    },
+    "temporary": {
+     "type": "boolean",
+     "description": "Indicates whether the profile persists for three hours or permanently. To persist the profile permanently, set to `false`. To persist the profile for three hours, set to `true`."
+    },
+    "flow_config": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "input_fields": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "presentation": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__experience__web-profile__get-list",
+   "description": "List web experience profiles Lists the latest 20 web experience profiles for a merchant or subject. To show details for these or additional profiles, you can show web experience profile details by ID.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ }
+}

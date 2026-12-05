@@ -1,0 +1,465 @@
+{
+ "id": "paypal.payments.find.eligible.methods",
+ "method": "POST",
+ "path": "/v2/payments/find-eligible-methods",
+ "params": [
+  {
+   "name": "PayPal-Auth-Assertion",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+  },
+  {
+   "name": "User-Agent",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "A characteristic string that lets servers and network peers identify the application, operating system, vendor, and/or version of the requesting user agent. API calls made by PayPal SDKs SHOULD be identified using this request header."
+  },
+  {
+   "name": "PayPal-Client-Metadata-Id",
+   "in": "header",
+   "required": false,
+   "type": "string",
+   "description": "A GUID value originating from Fraudnet and Dyson passed from external API clients via HTTP header. The value is used by Risk decisions to correlate calls which, in turn, might result in lower decline rates.."
+  }
+ ],
+ "body": {
+  "title": "Find Eligible Payment Methods Request",
+  "description": "Request to get list of eligible payment methods.",
+  "type": "object",
+  "properties": {
+   "customer": {
+    "title": "Customer",
+    "description": "Customer who is making a purchase from the merchant/partner.",
+    "type": "object",
+    "properties": {
+     "country_code": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "description": "Country from which the customer is purchasing products/services from the merchant/partner. Result will factor in local payment methods that are available in the country mentioned. Value should be in the 2-character ISO 3166-1 code format."
+       }
+      ]
+     },
+     "channel": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "description": "Channel through which the request is being posted. This object intends to collect information such as browser, operating system, device of the buyer. If both channel and User-Agent header are passed, data passed in the channel object takes precedence and User-Agent header will be used for information not provided in channel object."
+       }
+      ]
+     },
+     "id": {
+      "description": "The unique ID for a customer in merchant's or partner's system of records.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36,
+      "pattern": "^[0-9a-zA-Z_-]+$"
+     },
+     "email": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "phone": {
+      "allOf": [
+       {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       {
+        "not": {
+         "required": [
+          "extension_number"
+         ]
+        }
+       }
+      ]
+     }
+    }
+   },
+   "purchase_units": {
+    "description": "Array of purchase units.",
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 10,
+    "items": {
+     "title": "eligibility_purchase_unit_request",
+     "description": "Purchase unit for payment eligibility.",
+     "type": "object",
+     "properties": {
+      "amount": {
+       "type": "object",
+       "description": "(nested schema trimmed)"
+      },
+      "payee": {
+       "type": "object",
+       "description": "(nested schema trimmed)"
+      }
+     }
+    }
+   },
+   "preferences": {
+    "title": "Preferences",
+    "description": "Preferences of merchant/partner consuming the API.",
+    "type": "object",
+    "properties": {
+     "payment_flow": {
+      "title": "Payment Flow",
+      "description": "This field specifies the payment flow, expected to provide a hint about which payment action the customer is intending to perform.",
+      "type": "string",
+      "enum": [
+       "ONE_TIME_PAYMENT",
+       "RECURRING_PAYMENT",
+       "VAULT_WITH_PAYMENT",
+       "VAULT_WITHOUT_PAYMENT"
+      ]
+     },
+     "include_account_details": {
+      "description": "If this value is set to true, response will include confirmation if the customer has PayPal and/or Venmo accounts if they are eligible payment methods. Value defaults to false.",
+      "type": "boolean",
+      "default": "false"
+     },
+     "include_vault_tokens": {
+      "description": "If this value is set to true, response will include vaulted token information if the eligible funding source has any instrument vaulted for the customer. Value defaults to false.",
+      "type": "boolean",
+      "default": "false"
+     },
+     "payment_source_constraint": {
+      "title": "Payment Source Constraint",
+      "description": "Payment source constraint defines the payment methods that needs to be included/excluded for eligibility assessment. If not passed, all payment methods will be assessed for eligibility.",
+      "type": "object",
+      "required": [
+       "constraint_type",
+       "payment_sources"
+      ],
+      "properties": {
+       "constraint_type": {
+        "description": "Constraint type defines whether given payment sources needs to be included or excluded.",
+        "type": "string",
+        "enum": [
+         "INCLUDE",
+         "EXCLUDE"
+        ]
+       },
+       "payment_sources": {
+        "description": "Set of unique payment methods that will be included/excluded for eligibility assessment.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 75,
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "response": {
+  "title": "paypal_response",
+  "description": "Eligible payment methods along with applicable vault tokens, if requested.",
+  "type": "object",
+  "properties": {
+   "eligible_methods": {
+    "allOf": [
+     {
+      "title": "Payment Methods",
+      "description": "List of payment methods.",
+      "type": "object",
+      "properties": {
+       "paypal": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "PayPal payment method."
+         }
+        ]
+       },
+       "venmo": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "Venmo payment method."
+         }
+        ]
+       },
+       "paypal_credit": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "PayPal Credit payment method."
+         }
+        ]
+       },
+       "paypal_pay_later": {
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "description": "PayPal Pay Later payment method."
+         }
+        ]
+       }
+      }
+     },
+     {
+      "description": "List of payment methods that are eligible."
+     }
+    ]
+   },
+   "payment_tokens": {
+    "description": "Payment tokens for vaulted instruments, if available. This object will be included only if include_vault_tokens is set to true in the request.",
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 64,
+    "items": {
+     "allOf": [
+      {
+       "title": "payment_token",
+       "description": "Vaulted instrument for a payment-method.",
+       "type": "object",
+       "properties": {
+        "id": {
+         "title": "id",
+         "description": "The PayPal-generated ID for the vault token.",
+         "type": "string",
+         "minLength": 7,
+         "maxLength": 36,
+         "pattern": "^[0-9a-zA-Z_-]+$"
+        },
+        "payment_source": {
+         "title": "The vaulted payment method details",
+         "description": "The vaulted payment method details.",
+         "type": "object",
+         "properties": {
+          "paypal": {
+           "allOf": [
+            {
+             "type": "object",
+             "description": "(nested schema trimmed)"
+            },
+            {
+             "not": {
+              "required": [
+               "payer_id"
+              ]
+             }
+            }
+           ]
+          },
+          "venmo": {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          }
+         }
+        },
+        "links": {
+         "description": "An array of related [HATEOAS links](/api/rest/responses/#hateoas).",
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 32,
+         "readOnly": true,
+         "items": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       }
+      },
+      {
+       "description": "Payment Token."
+      }
+     ]
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__payments__find__eligible__methods",
+   "description": "Find a list of eligible payment methods. Get a list of eligible payment methods based on the input parameters provided.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "PayPal-Auth-Assertion": {
+      "type": "string",
+      "description": "Header for an API client-provided JWT assertion that identifies the merchant. Establishing the consent to act-on-behalf of a merchant is a prerequisite for using this header."
+     },
+     "User-Agent": {
+      "type": "string",
+      "description": "A characteristic string that lets servers and network peers identify the application, operating system, vendor, and/or version of the requesting user agent. API calls made by PayPal SDKs SHOULD be identified using this request header."
+     },
+     "PayPal-Client-Metadata-Id": {
+      "type": "string",
+      "description": "A GUID value originating from Fraudnet and Dyson passed from external API clients via HTTP header. The value is used by Risk decisions to correlate calls which, in turn, might result in lower decline rates.."
+     },
+     "body": {
+      "title": "Find Eligible Payment Methods Request",
+      "description": "Request to get list of eligible payment methods.",
+      "type": "object",
+      "properties": {
+       "customer": {
+        "title": "Customer",
+        "description": "Customer who is making a purchase from the merchant/partner.",
+        "type": "object",
+        "properties": {
+         "country_code": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "description": "Country from which the customer is purchasing products/services from the merchant/partner. Result will factor in local payment methods that are available in the country mentioned. Value should be in the 2-character ISO 3166-1 code format."
+           }
+          ]
+         },
+         "channel": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "description": "Channel through which the request is being posted. This object intends to collect information such as browser, operating system, device of the buyer. If both channel and User-Agent header are passed, data passed in the channel object takes precedence and User-Agent header will be used for information not provided in channel object."
+           }
+          ]
+         },
+         "id": {
+          "description": "The unique ID for a customer in merchant's or partner's system of records.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36,
+          "pattern": "^[0-9a-zA-Z_-]+$"
+         },
+         "email": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "phone": {
+          "allOf": [
+           {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           {
+            "not": {
+             "required": [
+              "extension_number"
+             ]
+            }
+           }
+          ]
+         }
+        }
+       },
+       "purchase_units": {
+        "description": "Array of purchase units.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 10,
+        "items": {
+         "title": "eligibility_purchase_unit_request",
+         "description": "Purchase unit for payment eligibility.",
+         "type": "object",
+         "properties": {
+          "amount": {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          "payee": {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          }
+         }
+        }
+       },
+       "preferences": {
+        "title": "Preferences",
+        "description": "Preferences of merchant/partner consuming the API.",
+        "type": "object",
+        "properties": {
+         "payment_flow": {
+          "title": "Payment Flow",
+          "description": "This field specifies the payment flow, expected to provide a hint about which payment action the customer is intending to perform.",
+          "type": "string",
+          "enum": [
+           "ONE_TIME_PAYMENT",
+           "RECURRING_PAYMENT",
+           "VAULT_WITH_PAYMENT",
+           "VAULT_WITHOUT_PAYMENT"
+          ]
+         },
+         "include_account_details": {
+          "description": "If this value is set to true, response will include confirmation if the customer has PayPal and/or Venmo accounts if they are eligible payment methods. Value defaults to false.",
+          "type": "boolean",
+          "default": "false"
+         },
+         "include_vault_tokens": {
+          "description": "If this value is set to true, response will include vaulted token information if the eligible funding source has any instrument vaulted for the customer. Value defaults to false.",
+          "type": "boolean",
+          "default": "false"
+         },
+         "payment_source_constraint": {
+          "title": "Payment Source Constraint",
+          "description": "Payment source constraint defines the payment methods that needs to be included/excluded for eligibility assessment. If not passed, all payment methods will be assessed for eligibility.",
+          "type": "object",
+          "required": [
+           "constraint_type",
+           "payment_sources"
+          ],
+          "properties": {
+           "constraint_type": {
+            "description": "Constraint type defines whether given payment sources needs to be included or excluded.",
+            "type": "string",
+            "enum": [
+             "INCLUDE",
+             "EXCLUDE"
+            ]
+           },
+           "payment_sources": {
+            "description": "Set of unique payment methods that will be included/excluded for eligibility assessment.",
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 75,
+            "items": {
+             "type": "object",
+             "description": "(nested schema trimmed)"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

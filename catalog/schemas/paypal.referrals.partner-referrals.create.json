@@ -1,0 +1,377 @@
+{
+ "id": "paypal.referrals.partner-referrals.create",
+ "method": "POST",
+ "path": "/v2/customer/partner-referrals",
+ "params": [],
+ "body": {
+  "type": "object",
+  "title": "Customer Data",
+  "description": "The customer's referral data that partners share with PayPal.",
+  "allOf": [
+   {
+    "title": "Account",
+    "type": "object",
+    "description": "Common account object to hold the account related details of the customer.",
+    "properties": {
+     "individual_owners": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "business_entity": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   {
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "The internationalized email address.<blockquote><strong>Note:</strong> Up to 64 characters are allowed before and 255 characters are allowed after the <code>@</code> sign. However, the generally accepted maximum length for an email address is 254 characters. The pattern verifies that an unquoted <code>@</code> sign exists.</blockquote>",
+      "format": "ppaas_common_email_address_v2",
+      "minLength": 3,
+      "maxLength": 254,
+      "pattern": "^.+@[^\"\\-].+$"
+     },
+     "preferred_language_code": {
+      "type": "string",
+      "description": "The [language tag](https://tools.ietf.org/html/bcp47#section-2) for the language in which to localize the error-related strings, such as messages, issues, and suggested actions. The tag is made up of the [ISO 639-2 language code](https://www.loc.gov/standards/iso639-2/php/code_list.php), the optional [ISO-15924 script tag](https://www.unicode.org/iso15924/codelists.html), and the [ISO-3166 alpha-2 country code](/docs/integration/direct/rest/country-codes/).",
+      "format": "ppaas_common_language_v3",
+      "maxLength": 10,
+      "minLength": 2,
+      "pattern": "^[a-z]{2}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}))?$"
+     },
+     "tracking_id": {
+      "type": "string",
+      "description": "The partner's unique identifier for this customer in their system which can be used to track user in PayPal.",
+      "minLength": 1,
+      "maxLength": 127
+     },
+     "partner_config_override": {
+      "type": "object",
+      "title": "Partner Configuration Override",
+      "description": "The preference to customize the web experience of the customer by overriding that is set at the Partner's Account.",
+      "additionalProperties": false,
+      "properties": {
+       "return_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "The URL to which to redirect the customer upon completion of the onboarding process.",
+        "minLength": 1,
+        "maxLength": 127
+       },
+       "return_url_description": {
+        "type": "string",
+        "description": "The description of the return URL.",
+        "minLength": 1,
+        "maxLength": 127,
+        "pattern": "^.+$"
+       },
+       "show_add_credit_card": {
+        "type": "boolean",
+        "description": "Indicates whether to show an add credit card page."
+       }
+      }
+     },
+     "financial_instruments": {
+      "type": "object",
+      "title": "Financial instrument.",
+      "description": "Financial instruments attached to this account.",
+      "additionalProperties": false,
+      "properties": {
+       "banks": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     },
+     "operations": {
+      "type": "array",
+      "description": "An array of operations to perform for the customer while they share their data.",
+      "items": {
+       "type": "object",
+       "description": "(nested schema trimmed)"
+      },
+      "minItems": 1,
+      "maxItems": 5
+     },
+     "products": {
+      "type": "array",
+      "description": "An array of PayPal products to which the partner wants to onboard the customer.",
+      "items": {
+       "type": "object",
+       "description": "(nested schema trimmed)"
+      },
+      "minItems": 1,
+      "maxItems": 5
+     },
+     "capabilities": {
+      "type": "array",
+      "description": "An array of capabilities which the partner wants to enable for the selected products. Supported only when products are specified.",
+      "items": {
+       "type": "object",
+       "description": "(nested schema trimmed)"
+      },
+      "minItems": 1,
+      "maxItems": 5
+     },
+     "outside_process_dependencies": {
+      "type": "array",
+      "description": "An array of dependent processes.",
+      "items": {
+       "type": "object",
+       "description": "(nested schema trimmed)"
+      },
+      "minItems": 1,
+      "maxItems": 5
+     },
+     "legal_consents": {
+      "type": "array",
+      "description": "An array of all consents that the partner has received from this seller. If `SHARE_DATA_CONSENT` is not granted, PayPal does not store customer data.",
+      "items": {
+       "type": "object",
+       "description": "(nested schema trimmed)"
+      },
+      "minItems": 1,
+      "maxItems": 5
+     },
+     "payout_attributes": {
+      "type": "object",
+      "title": "Payout Attributes",
+      "additionalProperties": false,
+      "description": "Payout specific attributes.",
+      "properties": {
+       "marketplace": {
+        "type": "boolean",
+        "description": "If `true`, specifies that the merchant or platform is offering goods or services on behalf of 3rd party sellers."
+       },
+       "kyc_required": {
+        "type": "boolean",
+        "description": "If `true`, specifies that the Kyc is required for the merchant."
+       },
+       "country_transfer_method_currency_selection": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     },
+     "legal_country_code": {
+      "type": "string",
+      "description": "The [two-character ISO 3166-1 code](/docs/api/reference/country-codes/) that identifies the country or region.<blockquote><strong>Note:</strong> The country code for Great Britain is <code>GB</code> and not <code>UK</code> as used in the top-level domain names for that country. Use the `C2` country code for China worldwide for comparable uncontrolled price (CUP) method, bank card, and cross-border transactions.</blockquote>",
+      "format": "ppaas_common_country_code_v2",
+      "maxLength": 2,
+      "minLength": 2,
+      "pattern": "^([A-Z]{2}|C2)$"
+     }
+    }
+   }
+  ],
+  "required": [
+   "operations",
+   "legal_consents"
+  ]
+ },
+ "response": {
+  "type": "object",
+  "title": "Create Referral Data Response",
+  "description": "The shared referral data.",
+  "properties": {
+   "links": {
+    "type": "array",
+    "title": "Links",
+    "description": "An array of request-related [HATEOAS links](/docs/api/overview/#hateoas-links).",
+    "readOnly": true,
+    "additionalProperties": true,
+    "minItems": 1,
+    "maxItems": 10,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__referrals__partner-referrals__create",
+   "description": "Create partner referral Creates a partner referral that is shared by the partner or API caller. The partner referral is used to onboard the seller, and contains the seller's personal, business, financial and operations.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "title": "Customer Data",
+      "description": "The customer's referral data that partners share with PayPal.",
+      "allOf": [
+       {
+        "title": "Account",
+        "type": "object",
+        "description": "Common account object to hold the account related details of the customer.",
+        "properties": {
+         "individual_owners": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "business_entity": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       },
+       {
+        "properties": {
+         "email": {
+          "type": "string",
+          "description": "The internationalized email address.<blockquote><strong>Note:</strong> Up to 64 characters are allowed before and 255 characters are allowed after the <code>@</code> sign. However, the generally accepted maximum length for an email address is 254 characters. The pattern verifies that an unquoted <code>@</code> sign exists.</blockquote>",
+          "format": "ppaas_common_email_address_v2",
+          "minLength": 3,
+          "maxLength": 254,
+          "pattern": "^.+@[^\"\\-].+$"
+         },
+         "preferred_language_code": {
+          "type": "string",
+          "description": "The [language tag](https://tools.ietf.org/html/bcp47#section-2) for the language in which to localize the error-related strings, such as messages, issues, and suggested actions. The tag is made up of the [ISO 639-2 language code](https://www.loc.gov/standards/iso639-2/php/code_list.php), the optional [ISO-15924 script tag](https://www.unicode.org/iso15924/codelists.html), and the [ISO-3166 alpha-2 country code](/docs/integration/direct/rest/country-codes/).",
+          "format": "ppaas_common_language_v3",
+          "maxLength": 10,
+          "minLength": 2,
+          "pattern": "^[a-z]{2}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}))?$"
+         },
+         "tracking_id": {
+          "type": "string",
+          "description": "The partner's unique identifier for this customer in their system which can be used to track user in PayPal.",
+          "minLength": 1,
+          "maxLength": 127
+         },
+         "partner_config_override": {
+          "type": "object",
+          "title": "Partner Configuration Override",
+          "description": "The preference to customize the web experience of the customer by overriding that is set at the Partner's Account.",
+          "additionalProperties": false,
+          "properties": {
+           "return_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The URL to which to redirect the customer upon completion of the onboarding process.",
+            "minLength": 1,
+            "maxLength": 127
+           },
+           "return_url_description": {
+            "type": "string",
+            "description": "The description of the return URL.",
+            "minLength": 1,
+            "maxLength": 127,
+            "pattern": "^.+$"
+           },
+           "show_add_credit_card": {
+            "type": "boolean",
+            "description": "Indicates whether to show an add credit card page."
+           }
+          }
+         },
+         "financial_instruments": {
+          "type": "object",
+          "title": "Financial instrument.",
+          "description": "Financial instruments attached to this account.",
+          "additionalProperties": false,
+          "properties": {
+           "banks": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           }
+          }
+         },
+         "operations": {
+          "type": "array",
+          "description": "An array of operations to perform for the customer while they share their data.",
+          "items": {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          "minItems": 1,
+          "maxItems": 5
+         },
+         "products": {
+          "type": "array",
+          "description": "An array of PayPal products to which the partner wants to onboard the customer.",
+          "items": {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          "minItems": 1,
+          "maxItems": 5
+         },
+         "capabilities": {
+          "type": "array",
+          "description": "An array of capabilities which the partner wants to enable for the selected products. Supported only when products are specified.",
+          "items": {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          "minItems": 1,
+          "maxItems": 5
+         },
+         "outside_process_dependencies": {
+          "type": "array",
+          "description": "An array of dependent processes.",
+          "items": {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          "minItems": 1,
+          "maxItems": 5
+         },
+         "legal_consents": {
+          "type": "array",
+          "description": "An array of all consents that the partner has received from this seller. If `SHARE_DATA_CONSENT` is not granted, PayPal does not store customer data.",
+          "items": {
+           "type": "object",
+           "description": "(nested schema trimmed)"
+          },
+          "minItems": 1,
+          "maxItems": 5
+         },
+         "payout_attributes": {
+          "type": "object",
+          "title": "Payout Attributes",
+          "additionalProperties": false,
+          "description": "Payout specific attributes.",
+          "properties": {
+           "marketplace": {
+            "type": "boolean",
+            "description": "If `true`, specifies that the merchant or platform is offering goods or services on behalf of 3rd party sellers."
+           },
+           "kyc_required": {
+            "type": "boolean",
+            "description": "If `true`, specifies that the Kyc is required for the merchant."
+           },
+           "country_transfer_method_currency_selection": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           }
+          }
+         },
+         "legal_country_code": {
+          "type": "string",
+          "description": "The [two-character ISO 3166-1 code](/docs/api/reference/country-codes/) that identifies the country or region.<blockquote><strong>Note:</strong> The country code for Great Britain is <code>GB</code> and not <code>UK</code> as used in the top-level domain names for that country. Use the `C2` country code for China worldwide for comparable uncontrolled price (CUP) method, bank card, and cross-border transactions.</blockquote>",
+          "format": "ppaas_common_country_code_v2",
+          "maxLength": 2,
+          "minLength": 2,
+          "pattern": "^([A-Z]{2}|C2)$"
+         }
+        }
+       }
+      ],
+      "required": [
+       "operations",
+       "legal_consents"
+      ]
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

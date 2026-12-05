@@ -1,0 +1,469 @@
+{
+ "id": "paypal.invoicing.invoices.search-invoices",
+ "method": "POST",
+ "path": "/v2/invoicing/search-invoices",
+ "params": [
+  {
+   "name": "page",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The page number to be retrieved, for the list of templates. So, a combination of `page=1` and `page_size=20` returns the first 20 templates. A combination of `page=2` and `page_size=20` returns the next 20 templates."
+  },
+  {
+   "name": "page_size",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The maximum number of templates to return in the response."
+  },
+  {
+   "name": "total_required",
+   "in": "query",
+   "required": false,
+   "type": "boolean",
+   "description": "Indicates whether the to show total_pages and total_items in the response."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "title": "Search Data",
+  "description": "The invoice search parameters.",
+  "properties": {
+   "recipient_email": {
+    "type": "string",
+    "pattern": "^[\\S\\s]*$",
+    "minLength": 0,
+    "maxLength": 254,
+    "description": "Filters the search by the email address."
+   },
+   "recipient_first_name": {
+    "type": "string",
+    "description": "Filters the search by the recipient first name.",
+    "pattern": "^[\\S\\s]*$",
+    "minLength": 0,
+    "maxLength": 140
+   },
+   "recipient_last_name": {
+    "type": "string",
+    "description": "Filters the search by the recipient last name.",
+    "pattern": "^[\\S\\s]*$",
+    "minLength": 0,
+    "maxLength": 140
+   },
+   "recipient_business_name": {
+    "type": "string",
+    "description": "Filters the search by the recipient business name.",
+    "pattern": "^[\\S\\s]*$",
+    "minLength": 0,
+    "maxLength": 300
+   },
+   "invoice_number": {
+    "type": "string",
+    "pattern": "^[\\S\\s]*$",
+    "minLength": 0,
+    "maxLength": 25,
+    "description": "Filters the search by the invoice number."
+   },
+   "status": {
+    "type": "array",
+    "description": "An array of status values.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 5
+   },
+   "reference": {
+    "type": "string",
+    "description": "The reference data. Includes a Purchase Order (PO) number.",
+    "pattern": "^[\\S\\s]*$",
+    "minLength": 0,
+    "maxLength": 120
+   },
+   "currency_code": {
+    "description": "The [three-character ISO-4217 currency code](/api/rest/reference/currency-codes/) that identifies the currency.",
+    "type": "string",
+    "minLength": 3,
+    "maxLength": 3,
+    "x-security-classification": {
+     "data_class": "class4",
+     "data_category": "INTRINSIC"
+    }
+   },
+   "memo": {
+    "type": "string",
+    "description": "A private bookkeeping memo for the user.",
+    "pattern": "^[\\S\\s]*$",
+    "minLength": 0,
+    "maxLength": 500
+   },
+   "total_amount_range": {
+    "type": "object",
+    "title": "Amount Range",
+    "description": "The amount range.",
+    "properties": {
+     "lower_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "upper_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "lower_amount",
+     "upper_amount"
+    ]
+   },
+   "invoice_date_range": {
+    "type": "object",
+    "title": "Date Range",
+    "description": "The date range. Filters invoices by creation date, invoice date, due date, and payment date.",
+    "properties": {
+     "start": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "end": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "start",
+     "end"
+    ]
+   },
+   "due_date_range": {
+    "type": "object",
+    "title": "Date Range",
+    "description": "The date range. Filters invoices by creation date, invoice date, due date, and payment date.",
+    "properties": {
+     "start": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "end": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "start",
+     "end"
+    ]
+   },
+   "payment_date_range": {
+    "type": "object",
+    "title": "Date and Time Range",
+    "description": "The date and time range. Filters invoices by creation date, invoice date, due date, and payment date.",
+    "properties": {
+     "start": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "end": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "start",
+     "end"
+    ]
+   },
+   "creation_date_range": {
+    "type": "object",
+    "title": "Date and Time Range",
+    "description": "The date and time range. Filters invoices by creation date, invoice date, due date, and payment date.",
+    "properties": {
+     "start": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "end": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "start",
+     "end"
+    ]
+   },
+   "archived": {
+    "type": "boolean",
+    "description": "Indicates whether to list merchant-archived invoices in the response. Value is:<ul><li><code>true</code>. Response lists only merchant-archived invoices.</li><li><code>false</code>. Response lists only unarchived invoices.</li><li><code>null</code>. Response lists all invoices.</li></ul>"
+   },
+   "fields": {
+    "description": "A CSV file of fields to return for the user, if available. Because the invoice object can be very large, field filtering is required. Valid collection fields are <code>items</code>, <code>payments</code>, <code>refunds</code>, <code>additional_recipients_info</code>, and <code>attachments</code>.",
+    "type": "array",
+    "minItems": 0,
+    "maxItems": 5,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "response": {
+  "type": "object",
+  "title": "Invoices",
+  "minItems": 1,
+  "description": "An array of merchant invoices. Includes the total invoices count and [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links) for navigation.",
+  "properties": {
+   "total_pages": {
+    "type": "integer",
+    "description": "The total number of pages that are available for the search criteria. <blockquote><strong>Note:</strong> Clients MUST NOT assume that the value of total_pages is constant. The value MAY change from one request to the next</blockquote>",
+    "readOnly": true,
+    "minimum": 0,
+    "maximum": 2147483647
+   },
+   "total_items": {
+    "type": "integer",
+    "description": "The total number of invoices that match the search criteria.<blockquote><strong>Note:</strong> Clients MUST NOT assume that the value of <code>total_items</code> is constant. The value MAY change from one request to the next.</blockquote>",
+    "readOnly": true,
+    "minimum": 0,
+    "maximum": 2147483647
+   },
+   "items": {
+    "type": "array",
+    "description": "The list of invoices that match the search criteria.",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 100
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 2147483647
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__invoices__search-invoices",
+   "description": "Search for invoices Searches for and lists invoices that match search criteria. If you pass multiple criteria, the response lists invoices that match all criteria.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page number to be retrieved, for the list of templates. So, a combination of `page=1` and `page_size=20` returns the first 20 templates. A combination of `page=2` and `page_size=20` returns the next 20 templates."
+     },
+     "page_size": {
+      "type": "integer",
+      "description": "The maximum number of templates to return in the response."
+     },
+     "total_required": {
+      "type": "boolean",
+      "description": "Indicates whether the to show total_pages and total_items in the response."
+     },
+     "body": {
+      "type": "object",
+      "title": "Search Data",
+      "description": "The invoice search parameters.",
+      "properties": {
+       "recipient_email": {
+        "type": "string",
+        "pattern": "^[\\S\\s]*$",
+        "minLength": 0,
+        "maxLength": 254,
+        "description": "Filters the search by the email address."
+       },
+       "recipient_first_name": {
+        "type": "string",
+        "description": "Filters the search by the recipient first name.",
+        "pattern": "^[\\S\\s]*$",
+        "minLength": 0,
+        "maxLength": 140
+       },
+       "recipient_last_name": {
+        "type": "string",
+        "description": "Filters the search by the recipient last name.",
+        "pattern": "^[\\S\\s]*$",
+        "minLength": 0,
+        "maxLength": 140
+       },
+       "recipient_business_name": {
+        "type": "string",
+        "description": "Filters the search by the recipient business name.",
+        "pattern": "^[\\S\\s]*$",
+        "minLength": 0,
+        "maxLength": 300
+       },
+       "invoice_number": {
+        "type": "string",
+        "pattern": "^[\\S\\s]*$",
+        "minLength": 0,
+        "maxLength": 25,
+        "description": "Filters the search by the invoice number."
+       },
+       "status": {
+        "type": "array",
+        "description": "An array of status values.",
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        },
+        "minItems": 0,
+        "maxItems": 5
+       },
+       "reference": {
+        "type": "string",
+        "description": "The reference data. Includes a Purchase Order (PO) number.",
+        "pattern": "^[\\S\\s]*$",
+        "minLength": 0,
+        "maxLength": 120
+       },
+       "currency_code": {
+        "description": "The [three-character ISO-4217 currency code](/api/rest/reference/currency-codes/) that identifies the currency.",
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 3,
+        "x-security-classification": {
+         "data_class": "class4",
+         "data_category": "INTRINSIC"
+        }
+       },
+       "memo": {
+        "type": "string",
+        "description": "A private bookkeeping memo for the user.",
+        "pattern": "^[\\S\\s]*$",
+        "minLength": 0,
+        "maxLength": 500
+       },
+       "total_amount_range": {
+        "type": "object",
+        "title": "Amount Range",
+        "description": "The amount range.",
+        "properties": {
+         "lower_amount": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "upper_amount": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        },
+        "required": [
+         "lower_amount",
+         "upper_amount"
+        ]
+       },
+       "invoice_date_range": {
+        "type": "object",
+        "title": "Date Range",
+        "description": "The date range. Filters invoices by creation date, invoice date, due date, and payment date.",
+        "properties": {
+         "start": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "end": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        },
+        "required": [
+         "start",
+         "end"
+        ]
+       },
+       "due_date_range": {
+        "type": "object",
+        "title": "Date Range",
+        "description": "The date range. Filters invoices by creation date, invoice date, due date, and payment date.",
+        "properties": {
+         "start": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "end": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        },
+        "required": [
+         "start",
+         "end"
+        ]
+       },
+       "payment_date_range": {
+        "type": "object",
+        "title": "Date and Time Range",
+        "description": "The date and time range. Filters invoices by creation date, invoice date, due date, and payment date.",
+        "properties": {
+         "start": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "end": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        },
+        "required": [
+         "start",
+         "end"
+        ]
+       },
+       "creation_date_range": {
+        "type": "object",
+        "title": "Date and Time Range",
+        "description": "The date and time range. Filters invoices by creation date, invoice date, due date, and payment date.",
+        "properties": {
+         "start": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "end": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        },
+        "required": [
+         "start",
+         "end"
+        ]
+       },
+       "archived": {
+        "type": "boolean",
+        "description": "Indicates whether to list merchant-archived invoices in the response. Value is:<ul><li><code>true</code>. Response lists only merchant-archived invoices.</li><li><code>false</code>. Response lists only unarchived invoices.</li><li><code>null</code>. Response lists all invoices.</li></ul>"
+       },
+       "fields": {
+        "description": "A CSV file of fields to return for the user, if available. Because the invoice object can be very large, field filtering is required. Valid collection fields are <code>items</code>, <code>payments</code>, <code>refunds</code>, <code>additional_recipients_info</code>, and <code>attachments</code>.",
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 5,
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

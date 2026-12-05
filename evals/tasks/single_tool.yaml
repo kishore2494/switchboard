@@ -1,0 +1,88 @@
+# Single-tool requests, written the way a merchant types them, not copied from the tool cards.
+# gold: every acceptable tool id (a request can be fairly served by more than one).
+# The three example prompts from the task brief are marked "brief".
+
+# --- invoicing
+- {q: "Draft a new invoice for my client but don't send it yet", gold: [paypal.invoicing.invoices.create]}
+- {q: "email invoice INV2-7KQZ-9RT4 to the customer", gold: [paypal.invoicing.invoices.send]}
+- {q: "the customer still hasn't paid INV2-7KQZ-9RT4, give them a nudge", gold: [paypal.invoicing.invoices.remind]}
+- {q: "call off the invoice I sent to Acme, they don't owe it any more", gold: [paypal.invoicing.invoices.cancel]}
+- {q: "throw away the draft invoice INV2-AB12-CD34, I never sent it", gold: [paypal.invoicing.invoices.delete]}
+- {q: "they paid me in cash for INV2-7KQZ-9RT4, mark it as paid", gold: [paypal.invoicing.invoices.payments]}
+- {q: "show me all my invoices", gold: [paypal.invoicing.invoices.list, paypal.invoicing.invoices.search-invoices]}
+- {q: "find the unpaid bills I sent to priya@example.com", gold: [paypal.invoicing.invoices.search-invoices]}
+- {q: "what invoice number should I use next?", gold: [paypal.invoicing.invoicing.generate-next-invoice-number]}
+- {q: "make a QR code the customer can scan to pay INV2-7KQZ-9RT4", gold: [paypal.invoicing.invoices.generate-qr-code]}
+- {q: "open invoice INV2-7KQZ-9RT4 and show me what's on it", gold: [paypal.invoicing.invoices.get]}
+- {q: "push the due date on INV2-7KQZ-9RT4 to the end of the month", gold: [paypal.invoicing.invoices.update]}
+- {q: "I gave the customer their money back outside PayPal for INV2-7KQZ-9RT4, record it", gold: [paypal.invoicing.invoices.refunds]}
+- {q: "save a reusable invoice layout with my logo and payment terms", gold: [paypal.invoicing.templates.create]}
+- {q: "which invoice templates have I saved?", gold: [paypal.invoicing.templates.list]}
+- {q: "get rid of my old invoice template TEMP-19V05281TU309413B", gold: [paypal.invoicing.templates.delete]}
+# --- disputes
+- {q: "list all the chargebacks that are still open", gold: [paypal.disputes.disputes.list]}
+- {q: "show me everything about case PP-D-27803", gold: [paypal.disputes.disputes.get]}
+- {q: "upload the courier receipt as proof for dispute PP-D-27803", gold: [paypal.disputes.disputes.provide-evidence]}
+- {q: "just give the buyer their money back and close dispute PP-D-27803", gold: [paypal.disputes.disputes.accept-claim]}
+- {q: "tell the buyer on case PP-D-27803 that the parcel is on its way", gold: [paypal.disputes.disputes.send-message]}
+- {q: "offer the buyer a $10 partial refund to settle PP-D-27803", gold: [paypal.disputes.disputes.make-offer]}
+- {q: "we disagree with the outcome of PP-D-27803, appeal it", gold: [paypal.disputes.disputes.appeal]}
+- {q: "confirm we got the returned item back for PP-D-27803", gold: [paypal.disputes.disputes.acknowledge-return-item]}
+- {q: "turn inquiry PP-D-27803 into a formal claim with PayPal", gold: [paypal.disputes.disputes.escalate]}
+- {q: "Is there a dispute open from user_123?", gold: [paypal.disputes.disputes.list, paypal.disputes.disputes.get], brief: true}
+# --- reporting
+- {q: "What was my total sales volume last month?", gold: [paypal.reporting.search.get], brief: true}
+- {q: "list every transaction from the first week of November", gold: [paypal.reporting.search.get]}
+- {q: "how much money is sitting in my PayPal account right now?", gold: [paypal.reporting.balances.get]}
+- {q: "how much revenue did we make yesterday", gold: [paypal.reporting.search.get]}
+# --- payments
+- {q: "refund capture 2GG279541U471931P", gold: [paypal.payments.captures.refund]}
+- {q: "check whether refund 1JU08902781691411 went through", gold: [paypal.payments.refunds.get]}
+- {q: "collect the money on authorization 0VF52814937998046", gold: [paypal.payments.authorizations.capture]}
+- {q: "release the hold on authorization 0VF52814937998046 without charging the card", gold: [paypal.payments.authorizations.void]}
+- {q: "authorization 0VF52814937998046 is about to expire, extend it", gold: [paypal.payments.authorizations.reauthorize]}
+- {q: "show me the captured payment 2GG279541U471931P", gold: [paypal.payments.captures.get]}
+- {q: "what's the state of authorization 0VF52814937998046", gold: [paypal.payments.authorizations.get]}
+# --- checkout
+- {q: "start a checkout for a $25 order", gold: [paypal.checkout.orders.create]}
+- {q: "take the payment for order 5O190127TN364715T now", gold: [paypal.checkout.orders.capture]}
+- {q: "what's happening with order 5O190127TN364715T", gold: [paypal.checkout.orders.get]}
+- {q: "add the courier tracking number to order 5O190127TN364715T", gold: [paypal.checkout.orders.track.create]}
+- {q: "authorize order 5O190127TN364715T but don't take the money yet", gold: [paypal.checkout.orders.authorize]}
+# --- payouts
+- {q: "pay my three affiliates $100 each", gold: [paypal.payouts.payouts.post]}
+- {q: "did payout batch 5UXD2E8A7EBQJ go through?", gold: [paypal.payouts.payouts.get]}
+- {q: "the recipient never claimed payout item 8AELMXH8UB2P8, cancel it", gold: [paypal.payouts.payouts-item.cancel]}
+- {q: "show payout item 8AELMXH8UB2P8", gold: [paypal.payouts.payouts-item.get]}
+# --- subscriptions
+- {q: "set up a $9.99 monthly plan for my membership", gold: [paypal.subscriptions.plans.create]}
+- {q: "list my billing plans", gold: [paypal.subscriptions.plans.list]}
+- {q: "pause subscription I-BW452GLLEP1G for a while", gold: [paypal.subscriptions.subscriptions.suspend]}
+- {q: "cancel subscription I-BW452GLLEP1G for good", gold: [paypal.subscriptions.subscriptions.cancel]}
+- {q: "what has subscriber I-BW452GLLEP1G been charged so far?", gold: [paypal.subscriptions.subscriptions.transactions]}
+- {q: "change the price of plan P-5ML4271244454362WXNWU5NQ", gold: [paypal.subscriptions.plans.update-pricing-schemes]}
+- {q: "charge the outstanding balance on subscription I-BW452GLLEP1G now", gold: [paypal.subscriptions.subscriptions.capture]}
+- {q: "stop offering plan P-5ML4271244454362WXNWU5NQ to new customers", gold: [paypal.subscriptions.plans.deactivate]}
+- {q: "resume the paused subscription I-BW452GLLEP1G", gold: [paypal.subscriptions.subscriptions.activate]}
+# --- catalog
+- {q: "add a product called Yoga Mat to my catalog", gold: [paypal.catalog.products.create]}
+- {q: "show the products I sell", gold: [paypal.catalog.products.list]}
+- {q: "rename product PROD-XXCD1234QWER65782", gold: [paypal.catalog.products.patch]}
+# --- webhooks
+- {q: "let my server know whenever a payment completes", gold: [paypal.notifications.webhooks.post]}
+- {q: "which webhooks have I registered?", gold: [paypal.notifications.webhooks.list]}
+- {q: "my server missed event WH-1G4934571K2913625, send it again", gold: [paypal.notifications.webhooks-events.resend]}
+- {q: "what kinds of events can I subscribe to?", gold: [paypal.notifications.webhooks-event-types.list]}
+- {q: "check this webhook message really came from PayPal", gold: [paypal.notifications.verify-webhook-signature.post]}
+- {q: "delete webhook 0EH40505U7160970P", gold: [paypal.notifications.webhooks.delete]}
+- {q: "fire a fake PAYMENT.CAPTURE.COMPLETED event at my endpoint to test it", gold: [paypal.notifications.simulate-event.post]}
+# --- tracking
+- {q: "upload tracking numbers for these five shipments", gold: [paypal.tracking.trackers-batch.post, paypal.tracking.trackers.post]}
+- {q: "the courier changed, update the tracking info for shipment 8MC585209K746392H-443844607820", gold: [paypal.tracking.trackers.put]}
+# --- vault
+- {q: "save this customer's card so they don't have to type it next time", gold: [paypal.vault.payment-tokens.create, paypal.vault.setup-tokens.create]}
+- {q: "show the saved payment methods for customer C-123", gold: [paypal.vault.customer.payment-tokens.get]}
+- {q: "remove saved card token 8kk8451t", gold: [paypal.vault.payment-tokens.delete]}
+# --- other
+- {q: "onboard a new seller onto my marketplace", gold: [paypal.referrals.partner-referrals.create]}
+- {q: "create a checkout experience profile with my brand name and logo", gold: [paypal.experience.web-profile.create]}

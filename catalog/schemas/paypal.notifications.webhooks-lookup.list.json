@@ -1,0 +1,34 @@
+{
+ "id": "paypal.notifications.webhooks-lookup.list",
+ "method": "GET",
+ "path": "/v1/notifications/webhooks-lookup",
+ "params": [],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Webhook Lookup List",
+  "description": "A list of webhook lookups.",
+  "properties": {
+   "webhooks_lookups": {
+    "type": "array",
+    "description": "An array of webhook lookups.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__notifications__webhooks-lookup__list",
+   "description": "List webhook lookups Lists webhook lookups.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ }
+}

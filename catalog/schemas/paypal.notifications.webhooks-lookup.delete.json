@@ -1,0 +1,35 @@
+{
+ "id": "paypal.notifications.webhooks-lookup.delete",
+ "method": "DELETE",
+ "path": "/v1/notifications/webhooks-lookup/{webhook_lookup_id}",
+ "params": [
+  {
+   "name": "webhook_lookup_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the webhook lookup to delete."
+  }
+ ],
+ "body": null,
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__notifications__webhooks-lookup__delete",
+   "description": "Delete webhook lookup Deletes a webhook lookup, by ID.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "webhook_lookup_id": {
+      "type": "string",
+      "description": "The ID of the webhook lookup to delete."
+     }
+    },
+    "required": [
+     "webhook_lookup_id"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "id": "paypal.invoicing.invoices.list",
+ "method": "GET",
+ "path": "/v2/invoicing/invoices",
+ "params": [
+  {
+   "name": "page",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The page number to be retrieved, for the list of templates. So, a combination of `page=1` and `page_size=20` returns the first 20 templates. A combination of `page=2` and `page_size=20` returns the next 20 templates."
+  },
+  {
+   "name": "page_size",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The maximum number of templates to return in the response."
+  },
+  {
+   "name": "total_required",
+   "in": "query",
+   "required": false,
+   "type": "boolean",
+   "description": "Indicates whether the to show total_pages and total_items in the response."
+  },
+  {
+   "name": "fields",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "The fields to return in the response. Value is `all` or `none`. To return only the template name, ID, and default attributes, specify `none`."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Invoices",
+  "minItems": 1,
+  "description": "An array of merchant invoices. Includes the total invoices count and [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links) for navigation.",
+  "properties": {
+   "total_pages": {
+    "type": "integer",
+    "description": "The total number of pages that are available for the search criteria. <blockquote><strong>Note:</strong> Clients MUST NOT assume that the value of total_pages is constant. The value MAY change from one request to the next</blockquote>",
+    "readOnly": true,
+    "minimum": 0,
+    "maximum": 2147483647
+   },
+   "total_items": {
+    "type": "integer",
+    "description": "The total number of invoices that match the search criteria.<blockquote><strong>Note:</strong> Clients MUST NOT assume that the value of <code>total_items</code> is constant. The value MAY change from one request to the next.</blockquote>",
+    "readOnly": true,
+    "minimum": 0,
+    "maximum": 2147483647
+   },
+   "items": {
+    "type": "array",
+    "description": "The list of invoices that match the search criteria.",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 100
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 2147483647
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__invoices__list",
+   "description": "List invoices Lists invoices. To filter the invoices that appear in the response, you can specify one or more optional query parameters.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page number to be retrieved, for the list of templates. So, a combination of `page=1` and `page_size=20` returns the first 20 templates. A combination of `page=2` and `page_size=20` returns the next 20 templates."
+     },
+     "page_size": {
+      "type": "integer",
+      "description": "The maximum number of templates to return in the response."
+     },
+     "total_required": {
+      "type": "boolean",
+      "description": "Indicates whether the to show total_pages and total_items in the response."
+     },
+     "fields": {
+      "type": "string",
+      "description": "The fields to return in the response. Value is `all` or `none`. To return only the template name, ID, and default attributes, specify `none`."
+     }
+    },
+    "required": []
+   }
+  }
+ }
+}

@@ -1,0 +1,324 @@
+{
+ "id": "paypal.disputes.disputes.make-offer",
+ "method": "POST",
+ "path": "/v1/customer/disputes/{id}/make-offer",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the dispute for which to provide the supporting information."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "title": "Make Offer Request",
+  "description": "A merchant request to make an offer to resolve a dispute.",
+  "properties": {
+   "note": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 2000,
+    "pattern": "^(.|\\r?\\n)*$",
+    "description": "The merchant's notes about the offer."
+   },
+   "offer_amount": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   },
+   "return_shipping_address": {
+    "type": "object",
+    "title": "Portable Postal Address (Medium-Grained)",
+    "description": "The portable international postal address. Maps to [AddressValidationMetadata](https://github.com/googlei18n/libaddressinput/wiki/AddressValidationMetadata) and HTML 5.1 [Autofilling form controls: the autocomplete attribute](https://www.w3.org/TR/html51/sec-forms.html#autofilling-form-controls-the-autocomplete-attribute).",
+    "properties": {
+     "address_line_1": {
+      "type": "string",
+      "description": "The first line of the address. For example, number or street. For example, `173 Drury Lane`. Required for data entry and compliance and risk checks. Must contain the full address.",
+      "maxLength": 300
+     },
+     "address_line_2": {
+      "type": "string",
+      "description": "The second line of the address. For example, suite or apartment number.",
+      "maxLength": 300
+     },
+     "address_line_3": {
+      "type": "string",
+      "description": "The third line of the address, if needed. For example, a street complement for Brazil, direction text, such as `next to Walmart`, or a landmark in an Indian address.",
+      "maxLength": 100
+     },
+     "admin_area_4": {
+      "type": "string",
+      "description": "The neighborhood, ward, or district. Smaller than `admin_area_level_3` or `sub_locality`. Value is:<ul><li>The postal sorting code for Guernsey and many French territories, such as French Guiana.</li><li>The fine-grained administrative levels in China.</li></ul>",
+      "maxLength": 100
+     },
+     "admin_area_3": {
+      "type": "string",
+      "description": "A sub-locality, suburb, neighborhood, or district. Smaller than `admin_area_level_2`. Value is:<ul><li>Brazil. Suburb, bairro, or neighborhood.</li><li>India. Sub-locality or district. Street name information is not always available but a sub-locality or district can be a very small area.</li></ul>",
+      "maxLength": 100
+     },
+     "admin_area_2": {
+      "type": "string",
+      "description": "A city, town, or village. Smaller than `admin_area_level_1`.",
+      "maxLength": 120
+     },
+     "admin_area_1": {
+      "type": "string",
+      "description": "The highest level sub-division in a country, which is usually a province, state, or ISO-3166-2 subdivision. Format for postal delivery. For example, `CA` and not `California`. Value, by country, is:<ul><li>UK. A county.</li><li>US. A state.</li><li>Canada. A province.</li><li>Japan. A prefecture.</li><li>Switzerland. A kanton.</li></ul>",
+      "maxLength": 300
+     },
+     "postal_code": {
+      "type": "string",
+      "description": "The postal code, which is the zip code or equivalent. Typically required for countries with a postal code or an equivalent. See [postal code](https://en.wikipedia.org/wiki/Postal_code).",
+      "maxLength": 60
+     },
+     "country_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "address_details": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    },
+    "required": [
+     "country_code"
+    ]
+   },
+   "invoice_id": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 127,
+    "description": "The merchant-provided ID of the invoice for the refund. This optional value maps the refund to an invoice ID in the merchant's system.",
+    "pattern": "^.*$"
+   },
+   "offer_type": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 255,
+    "pattern": "^[0-9A-Z_]+$",
+    "title": "Offer Type",
+    "description": "The merchant-proposed offer type for the dispute.",
+    "x-enumDescriptions": [
+     {
+      "value": "REFUND",
+      "description": "The merchant must refund the customer without any item replacement or return. This offer type is valid in the inquiry phase and occurs when a merchant is willing to refund a specific amount. Buyer acceptance is needed for partial refund offers and dispute is auto closed for full refunds. Include the <code>offer_amount</code> but omit the <code>return_shipping_address</code> parameters from the make offer request."
+     },
+     {
+      "value": "REFUND_WITH_RETURN",
+      "description": "The customer must return the item to the merchant and then merchant will refund the money. This offer type is valid in the inquiry phase and occurs when a merchant is willing to refund a specific amount and requires the customer to return the item. Include the <code>return_shipping_address</code> parameter and the <code>offer_amount</code> parameter in the make offer request."
+     },
+     {
+      "value": "REFUND_WITH_REPLACEMENT",
+      "description": "The merchant must do a refund and then send a replacement item to the customer. This offer type is valid in the inquiry phase when a merchant is willing to refund a specific amount and send the replacement item. Include the <code>offer_amount</code> parameter in the make offer request."
+     },
+     {
+      "value": "REPLACEMENT_WITHOUT_REFUND",
+      "description": "The merchant must send a replacement item to the customer with no additional refunds. This offer type is valid in the inquiry phase when a merchant is willing to replace the item without any refund. Omit the <code>offer_amount</code> parameter from the make offer request."
+     }
+    ],
+    "enum": [
+     "REFUND",
+     "REFUND_WITH_RETURN",
+     "REFUND_WITH_REPLACEMENT",
+     "REPLACEMENT_WITHOUT_REFUND"
+    ]
+   }
+  },
+  "required": [
+   "note",
+   "offer_type"
+  ]
+ },
+ "response": {
+  "title": "Subsequent Action",
+  "type": "object",
+  "description": "The subsequent action.",
+  "properties": {
+   "links": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 10,
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__disputes__disputes__make-offer",
+   "description": "Make offer to resolve dispute Makes an offer to the other party to resolve a dispute, by ID. To make this call, the stage in the dispute lifecycle must be `INQUIRY`. If the customer accepts the offer, PayPal automatically makes a refund. Allowed offer_type values for the request is available in dispute details allowed response options object.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the dispute for which to provide the supporting information."
+     },
+     "body": {
+      "type": "object",
+      "title": "Make Offer Request",
+      "description": "A merchant request to make an offer to resolve a dispute.",
+      "properties": {
+       "note": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000,
+        "pattern": "^(.|\\r?\\n)*$",
+        "description": "The merchant's notes about the offer."
+       },
+       "offer_amount": {
+        "type": "object",
+        "title": "Money",
+        "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+        "properties": {
+         "currency_code": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "value": {
+          "type": "string",
+          "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+          "maxLength": 32,
+          "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+         }
+        },
+        "required": [
+         "currency_code",
+         "value"
+        ]
+       },
+       "return_shipping_address": {
+        "type": "object",
+        "title": "Portable Postal Address (Medium-Grained)",
+        "description": "The portable international postal address. Maps to [AddressValidationMetadata](https://github.com/googlei18n/libaddressinput/wiki/AddressValidationMetadata) and HTML 5.1 [Autofilling form controls: the autocomplete attribute](https://www.w3.org/TR/html51/sec-forms.html#autofilling-form-controls-the-autocomplete-attribute).",
+        "properties": {
+         "address_line_1": {
+          "type": "string",
+          "description": "The first line of the address. For example, number or street. For example, `173 Drury Lane`. Required for data entry and compliance and risk checks. Must contain the full address.",
+          "maxLength": 300
+         },
+         "address_line_2": {
+          "type": "string",
+          "description": "The second line of the address. For example, suite or apartment number.",
+          "maxLength": 300
+         },
+         "address_line_3": {
+          "type": "string",
+          "description": "The third line of the address, if needed. For example, a street complement for Brazil, direction text, such as `next to Walmart`, or a landmark in an Indian address.",
+          "maxLength": 100
+         },
+         "admin_area_4": {
+          "type": "string",
+          "description": "The neighborhood, ward, or district. Smaller than `admin_area_level_3` or `sub_locality`. Value is:<ul><li>The postal sorting code for Guernsey and many French territories, such as French Guiana.</li><li>The fine-grained administrative levels in China.</li></ul>",
+          "maxLength": 100
+         },
+         "admin_area_3": {
+          "type": "string",
+          "description": "A sub-locality, suburb, neighborhood, or district. Smaller than `admin_area_level_2`. Value is:<ul><li>Brazil. Suburb, bairro, or neighborhood.</li><li>India. Sub-locality or district. Street name information is not always available but a sub-locality or district can be a very small area.</li></ul>",
+          "maxLength": 100
+         },
+         "admin_area_2": {
+          "type": "string",
+          "description": "A city, town, or village. Smaller than `admin_area_level_1`.",
+          "maxLength": 120
+         },
+         "admin_area_1": {
+          "type": "string",
+          "description": "The highest level sub-division in a country, which is usually a province, state, or ISO-3166-2 subdivision. Format for postal delivery. For example, `CA` and not `California`. Value, by country, is:<ul><li>UK. A county.</li><li>US. A state.</li><li>Canada. A province.</li><li>Japan. A prefecture.</li><li>Switzerland. A kanton.</li></ul>",
+          "maxLength": 300
+         },
+         "postal_code": {
+          "type": "string",
+          "description": "The postal code, which is the zip code or equivalent. Typically required for countries with a postal code or an equivalent. See [postal code](https://en.wikipedia.org/wiki/Postal_code).",
+          "maxLength": 60
+         },
+         "country_code": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "address_details": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        },
+        "required": [
+         "country_code"
+        ]
+       },
+       "invoice_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 127,
+        "description": "The merchant-provided ID of the invoice for the refund. This optional value maps the refund to an invoice ID in the merchant's system.",
+        "pattern": "^.*$"
+       },
+       "offer_type": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "pattern": "^[0-9A-Z_]+$",
+        "title": "Offer Type",
+        "description": "The merchant-proposed offer type for the dispute.",
+        "x-enumDescriptions": [
+         {
+          "value": "REFUND",
+          "description": "The merchant must refund the customer without any item replacement or return. This offer type is valid in the inquiry phase and occurs when a merchant is willing to refund a specific amount. Buyer acceptance is needed for partial refund offers and dispute is auto closed for full refunds. Include the <code>offer_amount</code> but omit the <code>return_shipping_address</code> parameters from the make offer request."
+         },
+         {
+          "value": "REFUND_WITH_RETURN",
+          "description": "The customer must return the item to the merchant and then merchant will refund the money. This offer type is valid in the inquiry phase and occurs when a merchant is willing to refund a specific amount and requires the customer to return the item. Include the <code>return_shipping_address</code> parameter and the <code>offer_amount</code> parameter in the make offer request."
+         },
+         {
+          "value": "REFUND_WITH_REPLACEMENT",
+          "description": "The merchant must do a refund and then send a replacement item to the customer. This offer type is valid in the inquiry phase when a merchant is willing to refund a specific amount and send the replacement item. Include the <code>offer_amount</code> parameter in the make offer request."
+         },
+         {
+          "value": "REPLACEMENT_WITHOUT_REFUND",
+          "description": "The merchant must send a replacement item to the customer with no additional refunds. This offer type is valid in the inquiry phase when a merchant is willing to replace the item without any refund. Omit the <code>offer_amount</code> parameter from the make offer request."
+         }
+        ],
+        "enum": [
+         "REFUND",
+         "REFUND_WITH_RETURN",
+         "REFUND_WITH_REPLACEMENT",
+         "REPLACEMENT_WITHOUT_REFUND"
+        ]
+       }
+      },
+      "required": [
+       "note",
+       "offer_type"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

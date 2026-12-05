@@ -1,0 +1,23 @@
+# Requests that need more than one tool. gold: the tools in order. ask: the run should stop and ask.
+
+multi_step:
+  - {q: "Send an invoice for $50 to priya@example.com", gold: [paypal.invoicing.invoices.create, paypal.invoicing.invoices.send]}
+  - {q: "Is there a dispute open from user_123?", gold: [paypal.disputes.disputes.list, paypal.disputes.disputes.get]}
+  - {q: "Refund the $20 Priya paid me last week", gold: [paypal.reporting.search.get, paypal.payments.captures.refund]}
+  - {q: "Remind everyone who hasn't paid their invoice yet", gold: [paypal.invoicing.invoices.search-invoices, paypal.invoicing.invoices.remind]}
+  - {q: "Cancel the invoice I sent to bob@example.com", gold: [paypal.invoicing.invoices.search-invoices, paypal.invoicing.invoices.cancel]}
+  - {q: "Capture order 5O190127TN364715T and then refund $5 of it", gold: [paypal.checkout.orders.capture, paypal.payments.captures.refund]}
+  - {q: "Find the dispute about transaction 5TY05013RG002845M and tell the buyer we shipped it", gold: [paypal.disputes.disputes.list, paypal.disputes.disputes.send-message]}
+  - {q: "Add Yoga Mat to my catalog and create a monthly plan for it", gold: [paypal.catalog.products.create, paypal.subscriptions.plans.create]}
+
+should_ask:
+  - {q: "Send an invoice for $50 to", missing: [recipient], brief: true}
+  - {q: "Refund the customer", missing: [which payment]}
+  - {q: "Pay my affiliates", missing: [recipients, amounts]}
+  - {q: "Cancel the subscription", missing: [which subscription]}
+  - {q: "Send the invoice", missing: [which invoice]}
+
+should_not_ask:
+  - {q: "What was my total sales volume last month?", brief: true}
+  - {q: "Is there a dispute open from user_123?", brief: true}
+  - {q: "show me all my invoices"}

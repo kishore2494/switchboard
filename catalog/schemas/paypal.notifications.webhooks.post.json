@@ -1,0 +1,147 @@
+{
+ "id": "paypal.notifications.webhooks.post",
+ "method": "POST",
+ "path": "/v1/notifications/webhooks",
+ "params": [],
+ "body": {
+  "type": "object",
+  "title": "Webhook",
+  "description": "One or more webhook objects.",
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The ID of the webhook.",
+    "readOnly": true
+   },
+   "url": {
+    "type": "string",
+    "format": "uri",
+    "description": "The URL that is configured to listen on `localhost` for incoming `POST` notification messages that contain event information.",
+    "readOnly": false,
+    "maxLength": 2048
+   },
+   "event_types": {
+    "type": "array",
+    "maxItems": 500,
+    "description": "An array of events to which to subscribe your webhook. To subscribe to all events, including events as they are added, specify the asterisk wild card. To replace the `event_types` array, specify the asterisk wild card. To list all supported events, <a href=\"#event-type_list\">list available events</a>.",
+    "readOnly": false,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  },
+  "required": [
+   "url",
+   "event_types"
+  ]
+ },
+ "response": {
+  "type": "object",
+  "title": "Webhook",
+  "description": "One or more webhook objects.",
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The ID of the webhook.",
+    "readOnly": true
+   },
+   "url": {
+    "type": "string",
+    "format": "uri",
+    "description": "The URL that is configured to listen on `localhost` for incoming `POST` notification messages that contain event information.",
+    "readOnly": false,
+    "maxLength": 2048
+   },
+   "event_types": {
+    "type": "array",
+    "maxItems": 500,
+    "description": "An array of events to which to subscribe your webhook. To subscribe to all events, including events as they are added, specify the asterisk wild card. To replace the `event_types` array, specify the asterisk wild card. To list all supported events, <a href=\"#event-type_list\">list available events</a>.",
+    "readOnly": false,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  },
+  "required": [
+   "url",
+   "event_types"
+  ]
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__notifications__webhooks__post",
+   "description": "Create webhook Subscribes your webhook listener to events.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "title": "Webhook",
+      "description": "One or more webhook objects.",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "The ID of the webhook.",
+        "readOnly": true
+       },
+       "url": {
+        "type": "string",
+        "format": "uri",
+        "description": "The URL that is configured to listen on `localhost` for incoming `POST` notification messages that contain event information.",
+        "readOnly": false,
+        "maxLength": 2048
+       },
+       "event_types": {
+        "type": "array",
+        "maxItems": 500,
+        "description": "An array of events to which to subscribe your webhook. To subscribe to all events, including events as they are added, specify the asterisk wild card. To replace the `event_types` array, specify the asterisk wild card. To list all supported events, <a href=\"#event-type_list\">list available events</a>.",
+        "readOnly": false,
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        }
+       },
+       "links": {
+        "type": "array",
+        "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+        "readOnly": true,
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        }
+       }
+      },
+      "required": [
+       "url",
+       "event_types"
+      ]
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "paypal.experience.web-profile.delete",
+ "method": "DELETE",
+ "path": "/v1/payment-experience/web-profiles/{id}",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the profile to delete."
+  }
+ ],
+ "body": null,
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__experience__web-profile__delete",
+   "description": "Delete web experience profile Deletes a web experience profile, by ID.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the profile to delete."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   }
+  }
+ }
+}

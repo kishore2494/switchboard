@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+var/
+.pytest_cache/
+catalog/.index/
+data/sources/decoys/
+.DS_Store

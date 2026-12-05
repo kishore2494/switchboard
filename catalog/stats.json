@@ -1,0 +1,47 @@
+{
+ "built": "2026-12-05",
+ "paypal_operations": 115,
+ "paypal_by_family": {
+  "catalog": 4,
+  "checkout": 9,
+  "disputes": 15,
+  "experience": 6,
+  "invoicing": 22,
+  "notifications": 16,
+  "payments": 8,
+  "payouts": 4,
+  "referrals": 2,
+  "reporting": 2,
+  "subscriptions": 16,
+  "tracking": 5,
+  "vault": 6
+ },
+ "paypal_by_method": {
+  "GET": 38,
+  "POST": 57,
+  "PATCH": 8,
+  "PUT": 4,
+  "DELETE": 8
+ },
+ "paypal_by_risk": {
+  "R0": 43,
+  "R1": 38,
+  "R2": 10,
+  "R3": 11,
+  "R4": 13
+ },
+ "paypal_schema_tokens": 100562,
+ "decoys": {
+  "stripe": 612,
+  "square": 332,
+  "xero": 235,
+  "plaid": 351,
+  "polygon": 156,
+  "finnhub": 117,
+  "alpaca": 29
+ },
+ "total_tools": 1947,
+ "total_schema_tokens": 987518,
+ "tokenizer": "cl100k_base (tiktoken); other models' tokenizers differ by roughly +-15%",
+ "seconds": 2.9
+}

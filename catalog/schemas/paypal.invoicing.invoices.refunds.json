@@ -1,0 +1,291 @@
+{
+ "id": "paypal.invoicing.invoices.refunds",
+ "method": "POST",
+ "path": "/v2/invoicing/invoices/{invoice_id}/refunds",
+ "params": [
+  {
+   "name": "invoice_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the draft invoice to delete."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "title": "Refund Detail",
+  "description": "The refund details of the invoice. Includes the refund type, date, amount, and method.",
+  "properties": {
+   "type": {
+    "type": "string",
+    "title": "Payment Type",
+    "description": "The payment type. Can be PayPal or an external payment. Includes cash or a check.",
+    "minLength": 0,
+    "maxLength": 255,
+    "pattern": "^[\\S\\s]*$",
+    "x-enumDescriptions": [
+     {
+      "value": "PAYPAL",
+      "description": "The payment type is PayPal."
+     },
+     {
+      "value": "EXTERNAL",
+      "description": "The payment type is an external cash or a check payment."
+     }
+    ],
+    "enum": [
+     "PAYPAL",
+     "EXTERNAL"
+    ]
+   },
+   "refund_id": {
+    "type": "string",
+    "description": "The ID for a PayPal payment transaction. Required for the `PAYPAL` payment type.",
+    "pattern": "^[\\S\\s]*$",
+    "minLength": 0,
+    "maxLength": 22,
+    "readOnly": true
+   },
+   "refund_date": {
+    "type": "string",
+    "description": "The stand-alone date, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). To represent special legal values, such as a date of birth, you should use dates with no associated time or time-zone data. Whenever possible, use the standard `date_time` type. This regular expression does not validate all dates. For example, February 31 is valid and nothing is known about leap years.",
+    "format": "ppaas_date_notime_v2",
+    "minLength": 10,
+    "maxLength": 10,
+    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$"
+   },
+   "amount": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   },
+   "method": {
+    "type": "string",
+    "title": "Payment Method",
+    "description": "The payment mode or method through which the invoicer can accept the payments.",
+    "minLength": 0,
+    "maxLength": 255,
+    "pattern": "^[\\S\\s]*$",
+    "x-enumDescriptions": [
+     {
+      "value": "BANK_TRANSFER",
+      "description": "Payments can be received through bank transfers."
+     },
+     {
+      "value": "CASH",
+      "description": "Payments can be received as cash."
+     },
+     {
+      "value": "CHECK",
+      "description": "Payments can be received as check."
+     },
+     {
+      "value": "CREDIT_CARD",
+      "description": "Payments can be received through credit card payments."
+     },
+     {
+      "value": "DEBIT_CARD",
+      "description": "Payments can be received through debit card payments."
+     },
+     {
+      "value": "PAYPAL",
+      "description": "Payments can be received through paypal payments."
+     },
+     {
+      "value": "WIRE_TRANSFER",
+      "description": "Payments can be received through wire transfer."
+     },
+     {
+      "value": "OTHER",
+      "description": "Payments can be received through other modes."
+     }
+    ],
+    "enum": [
+     "BANK_TRANSFER",
+     "CASH",
+     "CHECK",
+     "CREDIT_CARD",
+     "DEBIT_CARD",
+     "PAYPAL",
+     "WIRE_TRANSFER",
+     "OTHER"
+    ]
+   }
+  },
+  "required": [
+   "method"
+  ]
+ },
+ "response": {
+  "type": "object",
+  "title": "Refund Payment Reference",
+  "description": "The reference to the refund payment detail.",
+  "properties": {
+   "refund_id": {
+    "type": "string",
+    "description": "The ID of the refund of an invoice payment.",
+    "readOnly": true,
+    "minLength": "1",
+    "maxLength": "22",
+    "pattern": "^[0-9A-Za-z_-]+$"
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__invoices__refunds",
+   "description": "Record refund for invoice Records a refund for the invoice. If all payments are refunded, the invoice is marked as `REFUNDED`. Otherwise, the invoice is marked as `PARTIALLY REFUNDED`.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "The ID of the draft invoice to delete."
+     },
+     "body": {
+      "type": "object",
+      "title": "Refund Detail",
+      "description": "The refund details of the invoice. Includes the refund type, date, amount, and method.",
+      "properties": {
+       "type": {
+        "type": "string",
+        "title": "Payment Type",
+        "description": "The payment type. Can be PayPal or an external payment. Includes cash or a check.",
+        "minLength": 0,
+        "maxLength": 255,
+        "pattern": "^[\\S\\s]*$",
+        "x-enumDescriptions": [
+         {
+          "value": "PAYPAL",
+          "description": "The payment type is PayPal."
+         },
+         {
+          "value": "EXTERNAL",
+          "description": "The payment type is an external cash or a check payment."
+         }
+        ],
+        "enum": [
+         "PAYPAL",
+         "EXTERNAL"
+        ]
+       },
+       "refund_id": {
+        "type": "string",
+        "description": "The ID for a PayPal payment transaction. Required for the `PAYPAL` payment type.",
+        "pattern": "^[\\S\\s]*$",
+        "minLength": 0,
+        "maxLength": 22,
+        "readOnly": true
+       },
+       "refund_date": {
+        "type": "string",
+        "description": "The stand-alone date, in [Internet date and time format](https://tools.ietf.org/html/rfc3339#section-5.6). To represent special legal values, such as a date of birth, you should use dates with no associated time or time-zone data. Whenever possible, use the standard `date_time` type. This regular expression does not validate all dates. For example, February 31 is valid and nothing is known about leap years.",
+        "format": "ppaas_date_notime_v2",
+        "minLength": 10,
+        "maxLength": 10,
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$"
+       },
+       "amount": {
+        "type": "object",
+        "title": "Money",
+        "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+        "properties": {
+         "currency_code": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "value": {
+          "type": "string",
+          "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+          "maxLength": 32,
+          "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+         }
+        },
+        "required": [
+         "currency_code",
+         "value"
+        ]
+       },
+       "method": {
+        "type": "string",
+        "title": "Payment Method",
+        "description": "The payment mode or method through which the invoicer can accept the payments.",
+        "minLength": 0,
+        "maxLength": 255,
+        "pattern": "^[\\S\\s]*$",
+        "x-enumDescriptions": [
+         {
+          "value": "BANK_TRANSFER",
+          "description": "Payments can be received through bank transfers."
+         },
+         {
+          "value": "CASH",
+          "description": "Payments can be received as cash."
+         },
+         {
+          "value": "CHECK",
+          "description": "Payments can be received as check."
+         },
+         {
+          "value": "CREDIT_CARD",
+          "description": "Payments can be received through credit card payments."
+         },
+         {
+          "value": "DEBIT_CARD",
+          "description": "Payments can be received through debit card payments."
+         },
+         {
+          "value": "PAYPAL",
+          "description": "Payments can be received through paypal payments."
+         },
+         {
+          "value": "WIRE_TRANSFER",
+          "description": "Payments can be received through wire transfer."
+         },
+         {
+          "value": "OTHER",
+          "description": "Payments can be received through other modes."
+         }
+        ],
+        "enum": [
+         "BANK_TRANSFER",
+         "CASH",
+         "CHECK",
+         "CREDIT_CARD",
+         "DEBIT_CARD",
+         "PAYPAL",
+         "WIRE_TRANSFER",
+         "OTHER"
+        ]
+       }
+      },
+      "required": [
+       "method"
+      ]
+     }
+    },
+    "required": [
+     "invoice_id",
+     "body"
+    ]
+   }
+  }
+ }
+}

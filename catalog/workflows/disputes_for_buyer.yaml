@@ -1,0 +1,10 @@
+id: workflow.disputes_for_buyer
+does: Check whether a given buyer has an open dispute. disputes.list cannot filter by buyer, so list open disputes, fetch each, and match buyer fields.
+ask_like: ["is there a dispute open from user_123", "does this customer have a chargeback", "any open claims from priya"]
+steps:
+  - tool: paypal.disputes.disputes.list
+    inputs: {dispute_state: OPEN_INQUIRIES}
+  - tool: paypal.disputes.disputes.get
+    for_each: ref(step1).items.dispute_id
+  - sql: "match buyer name, email or merchant custom field against the user's identifier"
+needs_from_user: [buyer identifier]

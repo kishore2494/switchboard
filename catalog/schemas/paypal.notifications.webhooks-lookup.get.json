@@ -1,0 +1,62 @@
+{
+ "id": "paypal.notifications.webhooks-lookup.get",
+ "method": "GET",
+ "path": "/v1/notifications/webhooks-lookup/{webhook_lookup_id}",
+ "params": [
+  {
+   "name": "webhook_lookup_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the webhook lookup to delete."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Webhook Lookup",
+  "description": "The webhook lookup details.",
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The ID of the webhook lookup.",
+    "readOnly": true
+   },
+   "client_id": {
+    "type": "string",
+    "pattern": "^(?!\\d+$)\\w+\\S+",
+    "maxLength": 128,
+    "description": "The application client ID.",
+    "readOnly": true
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__notifications__webhooks-lookup__get",
+   "description": "Show webhook lookup details Shows details for a webhook lookup, by ID.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "webhook_lookup_id": {
+      "type": "string",
+      "description": "The ID of the webhook lookup to delete."
+     }
+    },
+    "required": [
+     "webhook_lookup_id"
+    ]
+   }
+  }
+ }
+}

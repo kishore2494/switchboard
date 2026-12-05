@@ -1,0 +1,50 @@
+# How risky each tool is. The compiler derives a tier from the method and the words in the
+# operation id / path; `overrides` is the human-reviewed list that wins over the rules.
+#
+#   R0  read                       runs
+#   R1  draft, can be undone       runs, logged
+#   R2  reaches a person           asks first
+#   R3  moves money                asks first, amount limit, idempotency key
+#   R4  cannot be undone           asks with the consequence spelled out; can be switched off
+
+tiers:
+  R0: {label: "Read", action: run}
+  R1: {label: "Draft, can be undone", action: run}
+  R2: {label: "Reaches a person", action: ask}
+  R3: {label: "Moves money", action: ask}
+  R4: {label: "Cannot be undone", action: ask}
+
+# Checked in order R4 -> R1; first match wins. Matched against the op id and the last fixed path segment.
+rules:
+  R4: [delete, void, accept-claim, accept_claim, "/cancel", cancel, deactivate, "/revoke", terminate, close]
+  R3: [refund, capture, payout, reauthorize, authorize, transfer, charge, withdraw, "record-payment"]
+  R2: [send, remind, message, notify, evidence, escalate, appeal, offer, "/acknowledge", invite, "share"]
+  R1: [create, update, patch, put, generate, upload, add, set, replace, activate, suspend, verify, simulate]
+
+# Reads that use POST (search endpoints) are still reads.
+read_like: [search, list, query, show, calculate, find, "verify-webhook-signature"]
+
+# Human-reviewed exceptions: the tier the rules would get wrong.
+overrides:
+  paypal.invoicing.invoices.payments: R3          # records a payment against an invoice
+  paypal.invoicing.invoices.payments-delete: R4
+  paypal.invoicing.invoices.refunds: R3
+  paypal.invoicing.invoices.refunds-delete: R4
+  paypal.invoicing.invoicing.generate-next-invoice-number: R0
+  paypal.invoicing.invoices.generate-qr-code: R0
+  paypal.invoicing.invoices.search-invoices: R0
+  paypal.invoicing.invoices.cancel: R4            # cancels a sent invoice and notifies the payer
+  paypal.disputes.disputes.accept-claim: R4       # refunds the buyer, closes the dispute in their favour
+  paypal.disputes.disputes.make-offer: R3
+  paypal.disputes.disputes.accept-offer: R3
+  paypal.reporting.search.get: R0
+  paypal.reporting.balances.get: R0
+  paypal.notifications.verify-webhook-signature.post: R0
+  paypal.checkout.orders.create: R1               # creating an order does not move money until capture
+  paypal.checkout.orders.patch: R1
+  paypal.checkout.orders.confirm: R1
+  paypal.checkout.orders.authorize: R3
+  paypal.checkout.orders.capture: R3
+  paypal.subscriptions.plans.deactivate: R1       # a plan can be activated again
+  paypal.vault.payment-tokens.create: R1          # saves a payment method, moves no money
+  paypal.disputes.disputes.adjudicate: R1         # sandbox-only simulation endpoint

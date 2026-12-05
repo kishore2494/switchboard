@@ -1,0 +1,93 @@
+{
+ "id": "paypal.invoicing.invoices.generate-qr-code",
+ "method": "POST",
+ "path": "/v2/invoicing/invoices/{invoice_id}/generate-qr-code",
+ "params": [
+  {
+   "name": "invoice_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the draft invoice to delete."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "title": "QR Configuration",
+  "description": "The configuration for a QR code.",
+  "properties": {
+   "width": {
+    "type": "integer",
+    "description": "The width, in pixels, of the QR code image. Value is from `150` to `500`.",
+    "default": 500,
+    "minimum": 150,
+    "maximum": 500
+   },
+   "height": {
+    "type": "integer",
+    "description": "The height, in pixels, of the QR code image. Value is from `150` to `500`.",
+    "default": 500,
+    "minimum": 150,
+    "maximum": 500
+   },
+   "action": {
+    "type": "string",
+    "description": "The type of URL for which to generate a QR code. Valid values are `pay` and `details`.",
+    "default": "pay",
+    "pattern": "(?i)^(pay|details)$",
+    "minLength": 0,
+    "maxLength": 7
+   }
+  }
+ },
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__invoices__generate-qr-code",
+   "description": "Generate QR code Generates a QR code for an invoice, by ID. The QR code is a PNG image in Base64-encoded format that corresponds to the invoice ID. You can generate a QR code for an invoice and add it to a paper or PDF invoice. When customers use their mobile devices to scan the QR code, they are redirected to the PayPal mobile payment flow where they can view the invoice and pay online with PayPal or a credit card. Before you get a QR code, you must create an invoice and send an invoice to move the invoice from a draft to payable state. Do not include an email address if you do not want the invoice emailed.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "The ID of the draft invoice to delete."
+     },
+     "body": {
+      "type": "object",
+      "title": "QR Configuration",
+      "description": "The configuration for a QR code.",
+      "properties": {
+       "width": {
+        "type": "integer",
+        "description": "The width, in pixels, of the QR code image. Value is from `150` to `500`.",
+        "default": 500,
+        "minimum": 150,
+        "maximum": 500
+       },
+       "height": {
+        "type": "integer",
+        "description": "The height, in pixels, of the QR code image. Value is from `150` to `500`.",
+        "default": 500,
+        "minimum": 150,
+        "maximum": 500
+       },
+       "action": {
+        "type": "string",
+        "description": "The type of URL for which to generate a QR code. Valid values are `pay` and `details`.",
+        "default": "pay",
+        "pattern": "(?i)^(pay|details)$",
+        "minLength": 0,
+        "maxLength": 7
+       }
+      }
+     }
+    },
+    "required": [
+     "invoice_id",
+     "body"
+    ]
+   }
+  }
+ }
+}

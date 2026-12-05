@@ -1,0 +1,1074 @@
+{
+ "id": "paypal.invoicing.invoices.create",
+ "method": "POST",
+ "path": "/v2/invoicing/invoices",
+ "params": [],
+ "body": {
+  "type": "object",
+  "title": "Invoice",
+  "description": "The invoice details which includes all information of the invoice like items, billing information.",
+  "required": [
+   "detail"
+  ],
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The ID of the invoice.",
+    "readOnly": true,
+    "pattern": "^[\\s\\S]*$",
+    "minLength": 0,
+    "maxLength": 30
+   },
+   "parent_id": {
+    "type": "string",
+    "description": "The parent ID to an invoice that defines the group invoice to which the invoice is related.",
+    "readOnly": true,
+    "pattern": "^[\\s\\S]*$",
+    "minLength": 0,
+    "maxLength": 30
+   },
+   "status": {
+    "type": "string",
+    "title": "Invoice Status",
+    "description": "The status of the invoice.",
+    "minLength": 0,
+    "maxLength": 255,
+    "pattern": "^[\\s\\S]*$",
+    "x-enumDescriptions": [
+     {
+      "value": "DRAFT",
+      "description": "The invoice is in draft state. It is not yet sent to the payer."
+     },
+     {
+      "value": "SENT",
+      "description": "The invoice has been sent to the payer. The payment is awaited from the payer."
+     },
+     {
+      "value": "SCHEDULED",
+      "description": "The invoice is scheduled on a future date. It is not yet sent to the payer."
+     },
+     {
+      "value": "PAID",
+      "description": "The payer has paid for the invoice."
+     },
+     {
+      "value": "MARKED_AS_PAID",
+      "description": "The invoice is marked as paid by the invoicer."
+     },
+     {
+      "value": "CANCELLED",
+      "description": "The invoice has been cancelled by the invoicer."
+     },
+     {
+      "value": "REFUNDED",
+      "description": "The invoice has been refunded by the invoicer."
+     },
+     {
+      "value": "PARTIALLY_PAID",
+      "description": "The payer has partially paid for the invoice."
+     },
+     {
+      "value": "PARTIALLY_REFUNDED",
+      "description": "The invoice has been partially refunded by the invoicer."
+     },
+     {
+      "value": "MARKED_AS_REFUNDED",
+      "description": "The invoice is marked as refunded by the invoicer."
+     },
+     {
+      "value": "UNPAID",
+      "description": "The invoicer is yet to receive the payment from the payer for the invoice."
+     },
+     {
+      "value": "PAYMENT_PENDING",
+      "description": "The invoicer is yet to receive the payment for the invoice. It is under pending review."
+     },
+     {
+      "value": "AUTO_CANCELLED",
+      "description": "The invoice was automatically cancelled because the payment was not received within the specified timeframe."
+     },
+     {
+      "value": "PAID_EXTERNAL",
+      "description": "The invoice has been paid through an external system or method outside of the standard PayPal payment flow. This status is set manually, indicating payment was received through other means."
+     },
+     {
+      "value": "REFUNDED_EXTERNAL",
+      "description": "The invoice has been refunded through an external system or method. This status indicates a refund was issued outside of the standard PayPal payment flow."
+     },
+     {
+      "value": "SHARED",
+      "description": "The invoice has been shared with the payer, typically via a link or other method. This status is used to track when an invoice has been distributed but not necessarily sent via PayPal."
+     }
+    ],
+    "enum": [
+     "DRAFT",
+     "SENT",
+     "SCHEDULED",
+     "PAID",
+     "MARKED_AS_PAID",
+     "CANCELLED",
+     "REFUNDED",
+     "PARTIALLY_PAID",
+     "PARTIALLY_REFUNDED",
+     "MARKED_AS_REFUNDED",
+     "UNPAID",
+     "PAYMENT_PENDING",
+     "AUTO_CANCELLED",
+     "PAID_EXTERNAL",
+     "REFUNDED_EXTERNAL",
+     "SHARED"
+    ]
+   },
+   "detail": {
+    "type": "object",
+    "title": "Invoice Detail",
+    "description": "The details of the invoice. Includes invoice number, date, payment terms, and audit metadata.",
+    "allOf": [
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     {
+      "properties": {
+       "invoice_number": {
+        "type": "string",
+        "description": "The invoice number. Default is the number that is auto-incremented number from the last number.",
+        "maxLength": 25
+       },
+       "invoice_date": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "payment_term": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "metadata": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     }
+    ]
+   },
+   "invoicer": {
+    "type": "object",
+    "title": "Invoicer Information",
+    "description": "The invoicer business information that appears on the invoice.",
+    "allOf": [
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     {
+      "properties": {
+       "email_address": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "phones": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "website": {
+        "type": "string",
+        "format": "uri",
+        "description": "The invoicer's website.",
+        "maxLength": 2048
+       },
+       "tax_id": {
+        "type": "string",
+        "description": "The invoicer's tax ID.",
+        "maxLength": 100
+       },
+       "additional_notes": {
+        "type": "string",
+        "description": "Any additional information. Includes business hours.",
+        "maxLength": 400
+       },
+       "logo_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "The full URL to an external logo image. The logo image must not be larger than 250 pixels wide by 90 pixels high.",
+        "maxLength": 2000
+       }
+      }
+     }
+    ]
+   },
+   "primary_recipients": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 100,
+    "description": "The billing and shipping information. Includes name, email, address, phone and language."
+   },
+   "additional_recipients": {
+    "type": "array",
+    "minItems": 0,
+    "maxItems": 100,
+    "description": "An array of one or more CC: emails to which notifications are sent. If you omit this parameter, a notification is sent to all CC: email addresses that are part of the invoice.<blockquote><strong>Note:</strong> Valid values are email addresses in the `additional_recipients` value associated with the invoice.</blockquote>",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "items": {
+    "type": "array",
+    "description": "An array of invoice line item information.",
+    "minItems": 0,
+    "maxItems": 100,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "configuration": {
+    "type": "object",
+    "title": "Configuration",
+    "description": "The invoice configuration details. Includes partial payment, tip, and tax calculated after discount.",
+    "allOf": [
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     {
+      "properties": {
+       "template_id": {
+        "type": "string",
+        "description": "The template ID. The template determines the layout of the invoice. Includes which fields to show and hide.<blockquote><strong>Note:</strong> This is an optional field. If you wish to customize the invoice layout using a specific template, provide a valid template ID here. You can either use an existing template ID or create a new template via the create template API and then use the newly created template's ID.</blockquote>",
+        "default": "PayPal system template",
+        "maxLength": 30
+       }
+      }
+     }
+    ]
+   },
+   "amount": {
+    "type": "object",
+    "title": "Invoice Amount Summary",
+    "description": "The invoice amount summary of item total, discount, tax total, and shipping.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/docs/integration/direct/rest/currency-codes/).",
+      "minLength": 0,
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     },
+     "breakdown": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "due_amount": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   },
+   "gratuity": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   },
+   "payments": {
+    "type": "object",
+    "title": "Payments",
+    "description": "An array of payments registered against the invoice.",
+    "properties": {
+     "paid_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "transactions": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "refunds": {
+    "type": "object",
+    "title": "Refunds",
+    "description": "The invoicing refund details. Includes the refund type, date, amount, and method.",
+    "properties": {
+     "refund_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "transactions": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 2147483647
+   }
+  }
+ },
+ "response": {
+  "type": "object",
+  "title": "Invoice",
+  "description": "The invoice details which includes all information of the invoice like items, billing information.",
+  "required": [
+   "detail"
+  ],
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The ID of the invoice.",
+    "readOnly": true,
+    "pattern": "^[\\s\\S]*$",
+    "minLength": 0,
+    "maxLength": 30
+   },
+   "parent_id": {
+    "type": "string",
+    "description": "The parent ID to an invoice that defines the group invoice to which the invoice is related.",
+    "readOnly": true,
+    "pattern": "^[\\s\\S]*$",
+    "minLength": 0,
+    "maxLength": 30
+   },
+   "status": {
+    "type": "string",
+    "title": "Invoice Status",
+    "description": "The status of the invoice.",
+    "minLength": 0,
+    "maxLength": 255,
+    "pattern": "^[\\s\\S]*$",
+    "x-enumDescriptions": [
+     {
+      "value": "DRAFT",
+      "description": "The invoice is in draft state. It is not yet sent to the payer."
+     },
+     {
+      "value": "SENT",
+      "description": "The invoice has been sent to the payer. The payment is awaited from the payer."
+     },
+     {
+      "value": "SCHEDULED",
+      "description": "The invoice is scheduled on a future date. It is not yet sent to the payer."
+     },
+     {
+      "value": "PAID",
+      "description": "The payer has paid for the invoice."
+     },
+     {
+      "value": "MARKED_AS_PAID",
+      "description": "The invoice is marked as paid by the invoicer."
+     },
+     {
+      "value": "CANCELLED",
+      "description": "The invoice has been cancelled by the invoicer."
+     },
+     {
+      "value": "REFUNDED",
+      "description": "The invoice has been refunded by the invoicer."
+     },
+     {
+      "value": "PARTIALLY_PAID",
+      "description": "The payer has partially paid for the invoice."
+     },
+     {
+      "value": "PARTIALLY_REFUNDED",
+      "description": "The invoice has been partially refunded by the invoicer."
+     },
+     {
+      "value": "MARKED_AS_REFUNDED",
+      "description": "The invoice is marked as refunded by the invoicer."
+     },
+     {
+      "value": "UNPAID",
+      "description": "The invoicer is yet to receive the payment from the payer for the invoice."
+     },
+     {
+      "value": "PAYMENT_PENDING",
+      "description": "The invoicer is yet to receive the payment for the invoice. It is under pending review."
+     },
+     {
+      "value": "AUTO_CANCELLED",
+      "description": "The invoice was automatically cancelled because the payment was not received within the specified timeframe."
+     },
+     {
+      "value": "PAID_EXTERNAL",
+      "description": "The invoice has been paid through an external system or method outside of the standard PayPal payment flow. This status is set manually, indicating payment was received through other means."
+     },
+     {
+      "value": "REFUNDED_EXTERNAL",
+      "description": "The invoice has been refunded through an external system or method. This status indicates a refund was issued outside of the standard PayPal payment flow."
+     },
+     {
+      "value": "SHARED",
+      "description": "The invoice has been shared with the payer, typically via a link or other method. This status is used to track when an invoice has been distributed but not necessarily sent via PayPal."
+     }
+    ],
+    "enum": [
+     "DRAFT",
+     "SENT",
+     "SCHEDULED",
+     "PAID",
+     "MARKED_AS_PAID",
+     "CANCELLED",
+     "REFUNDED",
+     "PARTIALLY_PAID",
+     "PARTIALLY_REFUNDED",
+     "MARKED_AS_REFUNDED",
+     "UNPAID",
+     "PAYMENT_PENDING",
+     "AUTO_CANCELLED",
+     "PAID_EXTERNAL",
+     "REFUNDED_EXTERNAL",
+     "SHARED"
+    ]
+   },
+   "detail": {
+    "type": "object",
+    "title": "Invoice Detail",
+    "description": "The details of the invoice. Includes invoice number, date, payment terms, and audit metadata.",
+    "allOf": [
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     {
+      "properties": {
+       "invoice_number": {
+        "type": "string",
+        "description": "The invoice number. Default is the number that is auto-incremented number from the last number.",
+        "maxLength": 25
+       },
+       "invoice_date": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "payment_term": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "metadata": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     }
+    ]
+   },
+   "invoicer": {
+    "type": "object",
+    "title": "Invoicer Information",
+    "description": "The invoicer business information that appears on the invoice.",
+    "allOf": [
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     {
+      "properties": {
+       "email_address": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "phones": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "website": {
+        "type": "string",
+        "format": "uri",
+        "description": "The invoicer's website.",
+        "maxLength": 2048
+       },
+       "tax_id": {
+        "type": "string",
+        "description": "The invoicer's tax ID.",
+        "maxLength": 100
+       },
+       "additional_notes": {
+        "type": "string",
+        "description": "Any additional information. Includes business hours.",
+        "maxLength": 400
+       },
+       "logo_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "The full URL to an external logo image. The logo image must not be larger than 250 pixels wide by 90 pixels high.",
+        "maxLength": 2000
+       }
+      }
+     }
+    ]
+   },
+   "primary_recipients": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 100,
+    "description": "The billing and shipping information. Includes name, email, address, phone and language."
+   },
+   "additional_recipients": {
+    "type": "array",
+    "minItems": 0,
+    "maxItems": 100,
+    "description": "An array of one or more CC: emails to which notifications are sent. If you omit this parameter, a notification is sent to all CC: email addresses that are part of the invoice.<blockquote><strong>Note:</strong> Valid values are email addresses in the `additional_recipients` value associated with the invoice.</blockquote>",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "items": {
+    "type": "array",
+    "description": "An array of invoice line item information.",
+    "minItems": 0,
+    "maxItems": 100,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "configuration": {
+    "type": "object",
+    "title": "Configuration",
+    "description": "The invoice configuration details. Includes partial payment, tip, and tax calculated after discount.",
+    "allOf": [
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     {
+      "properties": {
+       "template_id": {
+        "type": "string",
+        "description": "The template ID. The template determines the layout of the invoice. Includes which fields to show and hide.<blockquote><strong>Note:</strong> This is an optional field. If you wish to customize the invoice layout using a specific template, provide a valid template ID here. You can either use an existing template ID or create a new template via the create template API and then use the newly created template's ID.</blockquote>",
+        "default": "PayPal system template",
+        "maxLength": 30
+       }
+      }
+     }
+    ]
+   },
+   "amount": {
+    "type": "object",
+    "title": "Invoice Amount Summary",
+    "description": "The invoice amount summary of item total, discount, tax total, and shipping.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/docs/integration/direct/rest/currency-codes/).",
+      "minLength": 0,
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     },
+     "breakdown": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "due_amount": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   },
+   "gratuity": {
+    "type": "object",
+    "title": "Money",
+    "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+    "properties": {
+     "currency_code": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "value": {
+      "type": "string",
+      "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+      "maxLength": 32,
+      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+     }
+    },
+    "required": [
+     "currency_code",
+     "value"
+    ]
+   },
+   "payments": {
+    "type": "object",
+    "title": "Payments",
+    "description": "An array of payments registered against the invoice.",
+    "properties": {
+     "paid_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "transactions": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "refunds": {
+    "type": "object",
+    "title": "Refunds",
+    "description": "The invoicing refund details. Includes the refund type, date, amount, and method.",
+    "properties": {
+     "refund_amount": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     "transactions": {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     }
+    }
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 2147483647
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__invoices__create",
+   "description": "Create draft invoice Creates a draft invoice. To move the invoice from a draft to payable state, you must send the invoice . In the JSON request body, include invoice details including merchant information. The invoice object must include an items array. Note: The merchant that you specify in an invoice must have a PayPal account in good standing. .",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "title": "Invoice",
+      "description": "The invoice details which includes all information of the invoice like items, billing information.",
+      "required": [
+       "detail"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "The ID of the invoice.",
+        "readOnly": true,
+        "pattern": "^[\\s\\S]*$",
+        "minLength": 0,
+        "maxLength": 30
+       },
+       "parent_id": {
+        "type": "string",
+        "description": "The parent ID to an invoice that defines the group invoice to which the invoice is related.",
+        "readOnly": true,
+        "pattern": "^[\\s\\S]*$",
+        "minLength": 0,
+        "maxLength": 30
+       },
+       "status": {
+        "type": "string",
+        "title": "Invoice Status",
+        "description": "The status of the invoice.",
+        "minLength": 0,
+        "maxLength": 255,
+        "pattern": "^[\\s\\S]*$",
+        "x-enumDescriptions": [
+         {
+          "value": "DRAFT",
+          "description": "The invoice is in draft state. It is not yet sent to the payer."
+         },
+         {
+          "value": "SENT",
+          "description": "The invoice has been sent to the payer. The payment is awaited from the payer."
+         },
+         {
+          "value": "SCHEDULED",
+          "description": "The invoice is scheduled on a future date. It is not yet sent to the payer."
+         },
+         {
+          "value": "PAID",
+          "description": "The payer has paid for the invoice."
+         },
+         {
+          "value": "MARKED_AS_PAID",
+          "description": "The invoice is marked as paid by the invoicer."
+         },
+         {
+          "value": "CANCELLED",
+          "description": "The invoice has been cancelled by the invoicer."
+         },
+         {
+          "value": "REFUNDED",
+          "description": "The invoice has been refunded by the invoicer."
+         },
+         {
+          "value": "PARTIALLY_PAID",
+          "description": "The payer has partially paid for the invoice."
+         },
+         {
+          "value": "PARTIALLY_REFUNDED",
+          "description": "The invoice has been partially refunded by the invoicer."
+         },
+         {
+          "value": "MARKED_AS_REFUNDED",
+          "description": "The invoice is marked as refunded by the invoicer."
+         },
+         {
+          "value": "UNPAID",
+          "description": "The invoicer is yet to receive the payment from the payer for the invoice."
+         },
+         {
+          "value": "PAYMENT_PENDING",
+          "description": "The invoicer is yet to receive the payment for the invoice. It is under pending review."
+         },
+         {
+          "value": "AUTO_CANCELLED",
+          "description": "The invoice was automatically cancelled because the payment was not received within the specified timeframe."
+         },
+         {
+          "value": "PAID_EXTERNAL",
+          "description": "The invoice has been paid through an external system or method outside of the standard PayPal payment flow. This status is set manually, indicating payment was received through other means."
+         },
+         {
+          "value": "REFUNDED_EXTERNAL",
+          "description": "The invoice has been refunded through an external system or method. This status indicates a refund was issued outside of the standard PayPal payment flow."
+         },
+         {
+          "value": "SHARED",
+          "description": "The invoice has been shared with the payer, typically via a link or other method. This status is used to track when an invoice has been distributed but not necessarily sent via PayPal."
+         }
+        ],
+        "enum": [
+         "DRAFT",
+         "SENT",
+         "SCHEDULED",
+         "PAID",
+         "MARKED_AS_PAID",
+         "CANCELLED",
+         "REFUNDED",
+         "PARTIALLY_PAID",
+         "PARTIALLY_REFUNDED",
+         "MARKED_AS_REFUNDED",
+         "UNPAID",
+         "PAYMENT_PENDING",
+         "AUTO_CANCELLED",
+         "PAID_EXTERNAL",
+         "REFUNDED_EXTERNAL",
+         "SHARED"
+        ]
+       },
+       "detail": {
+        "type": "object",
+        "title": "Invoice Detail",
+        "description": "The details of the invoice. Includes invoice number, date, payment terms, and audit metadata.",
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "properties": {
+           "invoice_number": {
+            "type": "string",
+            "description": "The invoice number. Default is the number that is auto-incremented number from the last number.",
+            "maxLength": 25
+           },
+           "invoice_date": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "payment_term": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "metadata": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           }
+          }
+         }
+        ]
+       },
+       "invoicer": {
+        "type": "object",
+        "title": "Invoicer Information",
+        "description": "The invoicer business information that appears on the invoice.",
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "properties": {
+           "email_address": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "phones": {
+            "type": "object",
+            "description": "(nested schema trimmed)"
+           },
+           "website": {
+            "type": "string",
+            "format": "uri",
+            "description": "The invoicer's website.",
+            "maxLength": 2048
+           },
+           "tax_id": {
+            "type": "string",
+            "description": "The invoicer's tax ID.",
+            "maxLength": 100
+           },
+           "additional_notes": {
+            "type": "string",
+            "description": "Any additional information. Includes business hours.",
+            "maxLength": 400
+           },
+           "logo_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The full URL to an external logo image. The logo image must not be larger than 250 pixels wide by 90 pixels high.",
+            "maxLength": 2000
+           }
+          }
+         }
+        ]
+       },
+       "primary_recipients": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        },
+        "minItems": 0,
+        "maxItems": 100,
+        "description": "The billing and shipping information. Includes name, email, address, phone and language."
+       },
+       "additional_recipients": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 100,
+        "description": "An array of one or more CC: emails to which notifications are sent. If you omit this parameter, a notification is sent to all CC: email addresses that are part of the invoice.<blockquote><strong>Note:</strong> Valid values are email addresses in the `additional_recipients` value associated with the invoice.</blockquote>",
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        }
+       },
+       "items": {
+        "type": "array",
+        "description": "An array of invoice line item information.",
+        "minItems": 0,
+        "maxItems": 100,
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        }
+       },
+       "configuration": {
+        "type": "object",
+        "title": "Configuration",
+        "description": "The invoice configuration details. Includes partial payment, tip, and tax calculated after discount.",
+        "allOf": [
+         {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         {
+          "properties": {
+           "template_id": {
+            "type": "string",
+            "description": "The template ID. The template determines the layout of the invoice. Includes which fields to show and hide.<blockquote><strong>Note:</strong> This is an optional field. If you wish to customize the invoice layout using a specific template, provide a valid template ID here. You can either use an existing template ID or create a new template via the create template API and then use the newly created template's ID.</blockquote>",
+            "default": "PayPal system template",
+            "maxLength": 30
+           }
+          }
+         }
+        ]
+       },
+       "amount": {
+        "type": "object",
+        "title": "Invoice Amount Summary",
+        "description": "The invoice amount summary of item total, discount, tax total, and shipping.",
+        "properties": {
+         "currency_code": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "value": {
+          "type": "string",
+          "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/docs/integration/direct/rest/currency-codes/).",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+         },
+         "breakdown": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       },
+       "due_amount": {
+        "type": "object",
+        "title": "Money",
+        "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+        "properties": {
+         "currency_code": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "value": {
+          "type": "string",
+          "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+          "maxLength": 32,
+          "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+         }
+        },
+        "required": [
+         "currency_code",
+         "value"
+        ]
+       },
+       "gratuity": {
+        "type": "object",
+        "title": "Money",
+        "description": "The currency and amount for a financial transaction, such as a balance or payment due.",
+        "properties": {
+         "currency_code": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "value": {
+          "type": "string",
+          "description": "The value, which might be:<ul><li>An integer for currencies like `JPY` that are not typically fractional.</li><li>A decimal fraction for currencies like `TND` that are subdivided into thousandths.</li></ul>For the required number of decimal places for a currency code, see [Currency Codes](/api/rest/reference/currency-codes/).",
+          "maxLength": 32,
+          "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$"
+         }
+        },
+        "required": [
+         "currency_code",
+         "value"
+        ]
+       },
+       "payments": {
+        "type": "object",
+        "title": "Payments",
+        "description": "An array of payments registered against the invoice.",
+        "properties": {
+         "paid_amount": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "transactions": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       },
+       "refunds": {
+        "type": "object",
+        "title": "Refunds",
+        "description": "The invoicing refund details. Includes the refund type, date, amount, and method.",
+        "properties": {
+         "refund_amount": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         },
+         "transactions": {
+          "type": "object",
+          "description": "(nested schema trimmed)"
+         }
+        }
+       },
+       "links": {
+        "type": "array",
+        "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+        "readOnly": true,
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        },
+        "minItems": 0,
+        "maxItems": 2147483647
+       }
+      }
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

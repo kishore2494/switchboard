@@ -1,0 +1,53 @@
+{
+ "id": "paypal.subscriptions.plans.patch",
+ "method": "PATCH",
+ "path": "/v1/billing/plans/{id}",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the subscription."
+  }
+ ],
+ "body": {
+  "type": "array",
+  "title": "Patch Request",
+  "description": "An array of JSON patch objects to apply partial updates to resources.",
+  "items": {
+   "type": "object",
+   "description": "(nested schema trimmed)"
+  }
+ },
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__subscriptions__plans__patch",
+   "description": "Update plan Updates a plan with the `CREATED` or `ACTIVE` status. For an `INACTIVE` plan, you can make only status updates. You can patch these attributes and objects: Attribute or object Operations description replace payment_preferences.auto_bill_outstanding replace taxes.percentage replace payment_preferences.payment_failure_threshold replace payment_preferences.setup_fee replace payment_preferences.setup_fee_failure_action replace name replace",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the subscription."
+     },
+     "body": {
+      "type": "array",
+      "title": "Patch Request",
+      "description": "An array of JSON patch objects to apply partial updates to resources.",
+      "items": {
+       "type": "object",
+       "description": "(nested schema trimmed)"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

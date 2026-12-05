@@ -1,0 +1,47 @@
+{
+ "id": "paypal.invoicing.invoices.refunds-delete",
+ "method": "DELETE",
+ "path": "/v2/invoicing/invoices/{invoice_id}/refunds/{transaction_id}",
+ "params": [
+  {
+   "name": "invoice_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the draft invoice to delete."
+  },
+  {
+   "name": "transaction_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the external refund transaction to delete."
+  }
+ ],
+ "body": null,
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__invoices__refunds-delete",
+   "description": "Delete external refund Deletes an external refund, by invoice ID and transaction ID.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "The ID of the draft invoice to delete."
+     },
+     "transaction_id": {
+      "type": "string",
+      "description": "The ID of the external refund transaction to delete."
+     }
+    },
+    "required": [
+     "invoice_id",
+     "transaction_id"
+    ]
+   }
+  }
+ }
+}

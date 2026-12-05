@@ -1,0 +1,55 @@
+{
+ "id": "paypal.notifications.webhooks.list",
+ "method": "GET",
+ "path": "/v1/notifications/webhooks",
+ "params": [
+  {
+   "name": "anchor_type",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the webhooks in the response by an `anchor_id` entity type.",
+   "enum": [
+    "APPLICATION",
+    "ACCOUNT"
+   ]
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Webhook List",
+  "description": "A list of webhooks.",
+  "properties": {
+   "webhooks": {
+    "type": "array",
+    "description": "An array of webhooks.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__notifications__webhooks__list",
+   "description": "List webhooks Lists webhooks for an app.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "anchor_type": {
+      "type": "string",
+      "description": "Filters the webhooks in the response by an `anchor_id` entity type.",
+      "enum": [
+       "APPLICATION",
+       "ACCOUNT"
+      ]
+     }
+    },
+    "required": []
+   }
+  }
+ }
+}

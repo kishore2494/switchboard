@@ -1,0 +1,126 @@
+{
+ "id": "paypal.disputes.disputes.list",
+ "method": "GET",
+ "path": "/v1/customer/disputes",
+ "params": [
+  {
+   "name": "start_time",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the disputes in the response by a creation date and time. The start time must be within the last 180 days. Value is in Internet date and time format. For example, *`yyyy`*-*`MM`*-*`dd`*`T`*`HH`*:*`mm`*:*`ss`*.*`SSS`*`Z`. You can spe"
+  },
+  {
+   "name": "disputed_transaction_id",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the disputes in the response by a transaction, by ID. You can specify either but not both the `start_time` and `disputed_transaction_id` query parameter."
+  },
+  {
+   "name": "page_size",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "Limits the number of disputes in the response to this value."
+  },
+  {
+   "name": "next_page_token",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "The token that describes the next page of results to fetch. The list disputes call returns this token in the HATEOAS links in the response."
+  },
+  {
+   "name": "dispute_state",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "Filters the disputes in the response by a state. Separate multiple values with a comma (`,`). When you specify more than one dispute_state, the response lists disputes that belong to any of the specified dispute_state."
+  },
+  {
+   "name": "update_time_before",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "The date and time when the dispute was last updated, in Internet date and time format. For example, *`yyyy`*-*`MM`*-*`dd`*`T`*`HH`*:*`mm`*:*`ss`*.*`SSS`*`Z`. update_time_before must be within the last 180 days and the default is the current"
+  },
+  {
+   "name": "update_time_after",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "The date and time when the dispute was last updated, in Internet date and time format. For example, *`yyyy`*-*`MM`*-*`dd`*`T`*`HH`*:*`mm`*:*`ss`*.*`SSS`*`Z`. update_time_after must be within the last 180 days and the default is the maximum "
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Dispute Search Response",
+  "description": "An array of disputes. Includes links that enable you to navigate through the response.",
+  "properties": {
+   "items": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 100,
+    "description": "An array of disputes that match the filter criteria. Sorted in latest to earliest creation time order.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "links": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 10,
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__disputes__disputes__list",
+   "description": "List disputes Lists disputes with a summary set of details, which shows the dispute_id , reason , status , dispute_state , dispute_life_cycle_stage , dispute_channel , dispute_amount , create_time and update_time fields. To filter the disputes in the response, specify one or more optional query parameters. To limit the number of disputes in the response, specify the page_size query parameter. To list multiple disputes, set these query parameters in the request: page_size=2 start_time instead of disputed_transaction_id If the response contains more than two disputes, it lists two disputes and includes a HATE",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "start_time": {
+      "type": "string",
+      "description": "Filters the disputes in the response by a creation date and time. The start time must be within the last 180 days. Value is in Internet date and time format. For example, *`yyyy`*-*`MM`*-*`dd`*`T`*`HH`*:*`mm`*:*`ss`*.*`SSS`*`Z`. You can spe"
+     },
+     "disputed_transaction_id": {
+      "type": "string",
+      "description": "Filters the disputes in the response by a transaction, by ID. You can specify either but not both the `start_time` and `disputed_transaction_id` query parameter."
+     },
+     "page_size": {
+      "type": "integer",
+      "description": "Limits the number of disputes in the response to this value."
+     },
+     "next_page_token": {
+      "type": "string",
+      "description": "The token that describes the next page of results to fetch. The list disputes call returns this token in the HATEOAS links in the response."
+     },
+     "dispute_state": {
+      "type": "string",
+      "description": "Filters the disputes in the response by a state. Separate multiple values with a comma (`,`). When you specify more than one dispute_state, the response lists disputes that belong to any of the specified dispute_state."
+     },
+     "update_time_before": {
+      "type": "string",
+      "description": "The date and time when the dispute was last updated, in Internet date and time format. For example, *`yyyy`*-*`MM`*-*`dd`*`T`*`HH`*:*`mm`*:*`ss`*.*`SSS`*`Z`. update_time_before must be within the last 180 days and the default is the current"
+     },
+     "update_time_after": {
+      "type": "string",
+      "description": "The date and time when the dispute was last updated, in Internet date and time format. For example, *`yyyy`*-*`MM`*-*`dd`*`T`*`HH`*:*`mm`*:*`ss`*.*`SSS`*`Z`. update_time_after must be within the last 180 days and the default is the maximum "
+     }
+    },
+    "required": []
+   }
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "id": "paypal.disputes.disputes.escalate",
+ "method": "POST",
+ "path": "/v1/customer/disputes/{id}/escalate",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the dispute for which to provide the supporting information."
+  }
+ ],
+ "body": {
+  "type": "object",
+  "title": "Escalate Claim Request",
+  "description": "A merchant request to escalate a dispute, by ID, to a PayPal claim.",
+  "properties": {
+   "note": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 2000,
+    "pattern": "^(.|\\r?\\n)*$",
+    "description": "The notes about the escalation of the dispute to a claim."
+   },
+   "buyer_escalation_reason": {}
+  }
+ },
+ "response": {
+  "type": "object",
+  "title": "Escalate Response",
+  "description": "The response for escalate action.",
+  "properties": {
+   "links": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 10,
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links/).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__disputes__disputes__escalate",
+   "description": "Escalate dispute to claim Escalates the dispute, by ID, to a PayPal claim. To make this call, the stage in the dispute lifecycle must be `INQUIRY`.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the dispute for which to provide the supporting information."
+     },
+     "body": {
+      "type": "object",
+      "title": "Escalate Claim Request",
+      "description": "A merchant request to escalate a dispute, by ID, to a PayPal claim.",
+      "properties": {
+       "note": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000,
+        "pattern": "^(.|\\r?\\n)*$",
+        "description": "The notes about the escalation of the dispute to a claim."
+       },
+       "buyer_escalation_reason": {}
+      }
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

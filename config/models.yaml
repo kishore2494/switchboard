@@ -1,0 +1,40 @@
+# One model per role, all free OpenRouter models (ids ending in ":free").
+# Picked on 5 Dec 2026 from OpenRouter's live model list: every one below supports tool calling.
+# Swap any line to change a role's model; nothing else in the code names a model.
+#
+# Free-tier limits (OpenRouter docs, Dec 2026): 20 requests/minute; 50 requests/day,
+# or 1,000/day once the account has bought $10 of credit at any time.
+# That is why the design spends model calls only where code cannot do the job,
+# and why every model answer is cached on disk (see switchboard/llm.py).
+
+base_url: https://openrouter.ai/api/v1
+
+roles:
+  orchestrator:          # talks to the user, picks the next ability, writes the answer
+    model: nvidia/nemotron-3-ultra-550b-a55b:free
+    fallbacks: [google/gemma-4-31b-it:free, nvidia/nemotron-3.5-super-vl:free]
+    temperature: 0.1
+  finder:                # stage 3 of the Tool Finder: choose 1-5 tools from ~30 cards
+    model: google/gemma-4-26b-a4b-it:free
+    fallbacks: [google/gemma-4-31b-it:free]
+    temperature: 0.0
+  executor:              # fills the inputs code could not fill
+    model: google/gemma-4-31b-it:free
+    fallbacks: [google/gemma-4-26b-a4b-it:free]
+    temperature: 0.0
+  knowledge:             # grades passages, walks the document tree, writes cited answers
+    model: google/gemma-4-26b-a4b-it:free
+    fallbacks: [google/gemma-4-31b-it:free]
+    temperature: 0.0
+  baseline_all_tools:    # set-up A of the proof: every tool in one prompt needs a 1M window
+    model: nvidia/nemotron-3.5-super-vl:free
+    fallbacks: [particle-ai/particle-1:free]
+    temperature: 0.0
+  weak:                  # "does the design hold on a 1.7B model?" comparison
+    model: liquid/lfm-3-1.7b:free
+    fallbacks: []
+    temperature: 0.0
+
+limits:
+  requests_per_minute: 18     # stay under the free tier's 20
+  max_steps_per_request: 12   # Orchestrator loop budget

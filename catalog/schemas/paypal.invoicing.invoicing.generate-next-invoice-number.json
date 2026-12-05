@@ -1,0 +1,68 @@
+{
+ "id": "paypal.invoicing.invoicing.generate-next-invoice-number",
+ "method": "POST",
+ "path": "/v2/invoicing/generate-next-invoice-number",
+ "params": [],
+ "body": {
+  "type": "object",
+  "title": "Fetch Type",
+  "description": "Is the fetch type invoice number or id.",
+  "properties": {
+   "fetch_id": {
+    "type": "boolean",
+    "description": "Optional to decide the number or ID.",
+    "default": "false"
+   }
+  }
+ },
+ "response": {
+  "type": "object",
+  "title": "Invoice Number",
+  "description": "The invoice number.",
+  "properties": {
+   "invoice_number": {
+    "type": "string",
+    "description": "The invoice number. If you omit this value, the default is the auto-incremented number from the last number.",
+    "minLength": 1,
+    "maxLength": 25,
+    "readOnly": true,
+    "pattern": "^[\\S\\s]*$"
+   },
+   "invoice_id": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 24,
+    "pattern": "^(INV2-)[A-Z0-9\\-]{19}$",
+    "description": "Resource Id.",
+    "readOnly": true
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__invoicing__generate-next-invoice-number",
+   "description": "Generate invoice number Generates the next invoice number that is available to the merchant. The next invoice number uses the prefix and suffix from the last invoice number and increments the number by one. For example, the next invoice number after `INVOICE-1234` is `INVOICE-1235`.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "title": "Fetch Type",
+      "description": "Is the fetch type invoice number or id.",
+      "properties": {
+       "fetch_id": {
+        "type": "boolean",
+        "description": "Optional to decide the number or ID.",
+        "default": "false"
+       }
+      }
+     }
+    },
+    "required": [
+     "body"
+    ]
+   }
+  }
+ }
+}

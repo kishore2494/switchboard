@@ -1,0 +1,146 @@
+{
+ "id": "paypal.referrals.partner-referrals.read",
+ "method": "GET",
+ "path": "/v2/customer/partner-referrals/{partner_referral_id}",
+ "params": [
+  {
+   "name": "partner_referral_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the partner-referrals data for which to show details."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Referral Data Response",
+  "description": "The share referral data response.",
+  "properties": {
+   "partner_referral_id": {
+    "type": "string",
+    "description": "The ID to access the customer's data shared by the partner with PayPal.",
+    "readOnly": true,
+    "pattern": "^[A-Za-z0-9+/=]+$",
+    "minLength": 1,
+    "maxLength": 255
+   },
+   "submitter_payer_id": {
+    "type": "string",
+    "description": "The payer ID of the partner who shared the referral data.",
+    "readOnly": true,
+    "minLength": 1,
+    "maxLength": 20,
+    "pattern": "^[0-9A-Z]+$"
+   },
+   "submitter_client_id": {
+    "type": "string",
+    "description": "The client ID of the partner who shared the referral data. This cliend ID will be returned only when the caller is determined as an internal partner, which means the scope of the caller's security context only have \"https://uri.paypal.com/services/customer/partner-referrals\", For more information, see <a href=\"https://github.paypal.com/Customers-R/partnselleronbnodeserv/blob/b0a631c43e80a4dd43d34c01f479c272b3287796/src/helpers/securityContextHelpers.js#L143\">Api Actor type in Typhoon service</a>.",
+    "readOnly": true,
+    "minLength": 1,
+    "maxLength": 255,
+    "pattern": "^[a-zA-Z0-9-_]+$"
+   },
+   "referral_data": {
+    "type": "object",
+    "title": "Customer Data",
+    "description": "The customer's referral data that partners share with PayPal.",
+    "allOf": [
+     {
+      "type": "object",
+      "description": "(nested schema trimmed)"
+     },
+     {
+      "properties": {
+       "email": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "preferred_language_code": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "tracking_id": {
+        "type": "string",
+        "description": "The partner's unique identifier for this customer in their system which can be used to track user in PayPal.",
+        "minLength": 1,
+        "maxLength": 127
+       },
+       "partner_config_override": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "financial_instruments": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "operations": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "products": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "capabilities": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "outside_process_dependencies": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "legal_consents": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "payout_attributes": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       },
+       "legal_country_code": {
+        "type": "object",
+        "description": "(nested schema trimmed)"
+       }
+      }
+     }
+    ],
+    "required": [
+     "operations",
+     "legal_consents"
+    ]
+   },
+   "links": {
+    "title": "Links",
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/overview/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 2
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__referrals__partner-referrals__read",
+   "description": "Show referral data Shows details by ID for referral data that was shared by the partner or API caller.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "partner_referral_id": {
+      "type": "string",
+      "description": "The ID of the partner-referrals data for which to show details."
+     }
+    },
+    "required": [
+     "partner_referral_id"
+    ]
+   }
+  }
+ }
+}

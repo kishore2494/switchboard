@@ -1,0 +1,75 @@
+{
+ "id": "paypal.subscriptions.plans.update-pricing-schemes",
+ "method": "POST",
+ "path": "/v1/billing/plans/{id}/update-pricing-schemes",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the subscription."
+  }
+ ],
+ "body": {
+  "title": "Update Pricing Scheme Request",
+  "description": "The update pricing scheme request details.",
+  "type": "object",
+  "properties": {
+   "pricing_schemes": {
+    "type": "array",
+    "description": "An array of pricing schemes.",
+    "minItems": 1,
+    "maxItems": 99,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  },
+  "required": [
+   "pricing_schemes"
+  ]
+ },
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__subscriptions__plans__update-pricing-schemes",
+   "description": "Update pricing Updates pricing for a plan. For example, you can update a regular billing cycle from $5 per month to $7 per month.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the subscription."
+     },
+     "body": {
+      "title": "Update Pricing Scheme Request",
+      "description": "The update pricing scheme request details.",
+      "type": "object",
+      "properties": {
+       "pricing_schemes": {
+        "type": "array",
+        "description": "An array of pricing schemes.",
+        "minItems": 1,
+        "maxItems": 99,
+        "items": {
+         "type": "object",
+         "description": "(nested schema trimmed)"
+        }
+       }
+      },
+      "required": [
+       "pricing_schemes"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

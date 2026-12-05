@@ -1,0 +1,35 @@
+{
+ "id": "paypal.notifications.webhooks.delete",
+ "method": "DELETE",
+ "path": "/v1/notifications/webhooks/{webhook_id}",
+ "params": [
+  {
+   "name": "webhook_id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the webhook for which to list subscriptions."
+  }
+ ],
+ "body": null,
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__notifications__webhooks__delete",
+   "description": "Delete webhook Deletes a webhook, by ID.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "webhook_id": {
+      "type": "string",
+      "description": "The ID of the webhook for which to list subscriptions."
+     }
+    },
+    "required": [
+     "webhook_id"
+    ]
+   }
+  }
+ }
+}

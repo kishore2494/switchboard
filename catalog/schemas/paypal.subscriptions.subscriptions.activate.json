@@ -1,0 +1,63 @@
+{
+ "id": "paypal.subscriptions.subscriptions.activate",
+ "method": "POST",
+ "path": "/v1/billing/subscriptions/{id}/activate",
+ "params": [
+  {
+   "name": "id",
+   "in": "path",
+   "required": true,
+   "type": "string",
+   "description": "The ID of the subscription."
+  }
+ ],
+ "body": {
+  "title": "Activate Subscription Request",
+  "description": "The activate subscription request details.",
+  "type": "object",
+  "properties": {
+   "reason": {
+    "type": "string",
+    "description": "The reason for activation of a subscription. Required to reactivate the subscription.",
+    "minLength": 1,
+    "maxLength": 128,
+    "pattern": "^.*$"
+   }
+  }
+ },
+ "response": null,
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__subscriptions__subscriptions__activate",
+   "description": "Activate subscription Activates the subscription.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the subscription."
+     },
+     "body": {
+      "title": "Activate Subscription Request",
+      "description": "The activate subscription request details.",
+      "type": "object",
+      "properties": {
+       "reason": {
+        "type": "string",
+        "description": "The reason for activation of a subscription. Required to reactivate the subscription.",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^.*$"
+       }
+      }
+     }
+    },
+    "required": [
+     "id",
+     "body"
+    ]
+   }
+  }
+ }
+}

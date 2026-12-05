@@ -1,0 +1,92 @@
+{
+ "id": "paypal.catalog.products.list",
+ "method": "GET",
+ "path": "/v1/catalogs/products",
+ "params": [
+  {
+   "name": "page_size",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The number of items to return in the response."
+  },
+  {
+   "name": "page",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "A non-zero integer which is the start index of the entire list of items that are returned in the response. So, the combination of `page=1` and `page_size=20` returns the first 20 items. The combination of `page=2` and `page_size=20` returns"
+  },
+  {
+   "name": "total_required",
+   "in": "query",
+   "required": false,
+   "type": "boolean",
+   "description": "Indicates whether to show the total items and total pages in the response."
+  }
+ ],
+ "body": null,
+ "response": {
+  "title": "Product Collection",
+  "description": "The list of products, with details.",
+  "type": "object",
+  "properties": {
+   "products": {
+    "type": "array",
+    "description": "An array of products.",
+    "minItems": 1,
+    "maxItems": 32767,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   },
+   "total_items": {
+    "type": "integer",
+    "description": "The total number of items.",
+    "minimum": 0,
+    "maximum": 500000000
+   },
+   "total_pages": {
+    "type": "integer",
+    "description": "The total number of pages.",
+    "minimum": 0,
+    "maximum": 100000000
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/overview/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    }
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__catalog__products__list",
+   "description": "List products Lists products.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "page_size": {
+      "type": "integer",
+      "description": "The number of items to return in the response."
+     },
+     "page": {
+      "type": "integer",
+      "description": "A non-zero integer which is the start index of the entire list of items that are returned in the response. So, the combination of `page=1` and `page_size=20` returns the first 20 items. The combination of `page=2` and `page_size=20` returns"
+     },
+     "total_required": {
+      "type": "boolean",
+      "description": "Indicates whether to show the total items and total pages in the response."
+     }
+    },
+    "required": []
+   }
+  }
+ }
+}

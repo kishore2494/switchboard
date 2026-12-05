@@ -1,0 +1,9 @@
+id: workflow.create_and_send_invoice
+does: Create a draft invoice and email it to the customer.
+ask_like: ["send an invoice for $50 to priya@example.com", "bill a client", "invoice my customer"]
+steps:
+  - tool: paypal.invoicing.invoices.create
+    inputs: {amount: from_user, currency: account_default, recipient_email: from_user}
+  - tool: paypal.invoicing.invoices.send
+    inputs: {invoice_id: ref(step1).id}
+needs_from_user: [amount, recipient_email]

@@ -1,0 +1,112 @@
+{
+ "id": "paypal.invoicing.templates.list",
+ "method": "GET",
+ "path": "/v2/invoicing/templates",
+ "params": [
+  {
+   "name": "fields",
+   "in": "query",
+   "required": false,
+   "type": "string",
+   "description": "The fields to return in the response. Value is `all` or `none`. To return only the template name, ID, and default attributes, specify `none`."
+  },
+  {
+   "name": "page",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The page number to be retrieved, for the list of templates. So, a combination of `page=1` and `page_size=20` returns the first 20 templates. A combination of `page=2` and `page_size=20` returns the next 20 templates."
+  },
+  {
+   "name": "page_size",
+   "in": "query",
+   "required": false,
+   "type": "integer",
+   "description": "The maximum number of templates to return in the response."
+  }
+ ],
+ "body": null,
+ "response": {
+  "type": "object",
+  "title": "Templates",
+  "minItems": 1,
+  "description": "An array of merchant-created templates with associated details that include the emails, addresses, and phone numbers from the user's PayPal profile.",
+  "properties": {
+   "addresses": {
+    "type": "array",
+    "description": "An array of addresses in the user's PayPal profile.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "readOnly": true,
+    "minItems": 0,
+    "maxItems": 2147483647
+   },
+   "emails": {
+    "type": "string",
+    "description": "The internationalized email address.<blockquote><strong>Note:</strong> Up to 64 characters are allowed before and 255 characters are allowed after the <code>@</code> sign. However, the generally accepted maximum length for an email address is 254 characters. The pattern verifies that an unquoted <code>@</code> sign exists.</blockquote>",
+    "format": "ppaas_common_email_address_v2",
+    "minLength": 3,
+    "maxLength": 254,
+    "pattern": "^(?:[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[A-Za-z0-9-]*[A-Za-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)\\])$"
+   },
+   "phones": {
+    "type": "array",
+    "description": "An array of phone numbers in the user's PayPal profile.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 2147483647
+   },
+   "templates": {
+    "type": "array",
+    "description": "An array of details for each template. If `fields` is `none`, returns only the template name, ID, and default status.",
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 2147483647
+   },
+   "links": {
+    "type": "array",
+    "description": "An array of request-related [HATEOAS links](/docs/api/reference/api-responses/#hateoas-links).",
+    "readOnly": true,
+    "items": {
+     "type": "object",
+     "description": "(nested schema trimmed)"
+    },
+    "minItems": 0,
+    "maxItems": 2147483647
+   }
+  }
+ },
+ "definition": {
+  "type": "function",
+  "function": {
+   "name": "paypal__invoicing__templates__list",
+   "description": "List templates Lists merchant-created templates with associated details. The associated details include the emails, addresses, and phone numbers from the user's PayPal profile. The user can select which values to show in the business information section of their template.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "fields": {
+      "type": "string",
+      "description": "The fields to return in the response. Value is `all` or `none`. To return only the template name, ID, and default attributes, specify `none`."
+     },
+     "page": {
+      "type": "integer",
+      "description": "The page number to be retrieved, for the list of templates. So, a combination of `page=1` and `page_size=20` returns the first 20 templates. A combination of `page=2` and `page_size=20` returns the next 20 templates."
+     },
+     "page_size": {
+      "type": "integer",
+      "description": "The maximum number of templates to return in the response."
+     }
+    },
+    "required": []
+   }
+  }
+ }
+}
