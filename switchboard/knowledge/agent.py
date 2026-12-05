@@ -24,7 +24,9 @@ import tiktoken
 from rank_bm25 import BM25Okapi
 
 from .. import config
+from ..events import emit
 from ..finder.index import embed, rerank, tokenize
+from langsmith import traceable  # a no-op unless LANGSMITH_TRACING=true and a key are set
 
 ENC = tiktoken.get_encoding("cl100k_base")
 MIN_TOK, MAX_TOK = 120, 500
@@ -251,9 +253,11 @@ class KnowledgeAgent:
         return out
 
     # 4-5. loop and answer --------------------------------------------------
+    @traceable(name="Knowledge Agent", run_type="retriever")
     def ask(self, question: str, max_rounds: int = 3) -> dict:
         order = [self.route(question)]
         order += [r for r in ("vector", "keyword", "tree") if r not in order]
+        emit("knowledge", "route", f"route: {order[0]}", question=question, order=order)
         trail, graded, query = [], [], question
         for rnd in range(max_rounds):
             retriever = order[rnd % len(order)]
@@ -263,10 +267,14 @@ class KnowledgeAgent:
                 retriever += "+keyword"
             graded = self.grade(question, passages)
             trail.append({"round": rnd + 1, "retriever": retriever, "query": query, "retrieved": len(passages), "relevant": len(graded)})
+            emit("knowledge", "retrieve", f"round {rnd + 1}: {retriever} found {len(passages)}, {len(graded)} passed the grader",
+                 round=rnd + 1, retriever=retriever, query=query, retrieved=[p[0] for p in passages],
+                 graded=[{"section": p[0], "score": round(float(p[2]), 2)} for p in graded[:6]])
             if graded:
                 break
             query = self._rewrite(question, rnd)
         if not graded:
+            emit("knowledge", "answer", "not in the docs", trail=trail)
             return {"answer": "Not in the docs: nothing I found answers that.", "citations": [], "trail": trail}
         top = graded[:3]
         citations = [p[0] for p in top]
@@ -274,6 +282,7 @@ class KnowledgeAgent:
             try:
                 ctx = "\n\n".join(f"[{n + 1}] {p[1][:1800]}" for n, p in enumerate(top))
                 answer = self.llm.text(role="knowledge", prompt=config.prompt("knowledge").format(question=question, passages=ctx))
+                emit("knowledge", "answer", "answer written by the knowledge model, with citations", answer=answer, citations=citations, trail=trail)
                 return {"answer": answer, "citations": citations, "trail": trail}
             except Exception as exc:
                 trail.append({"answer_model_error": type(exc).__name__})
@@ -284,13 +293,20 @@ class KnowledgeAgent:
         cands = []
         for n, p in enumerate(top):
             body = re.sub(r"^\[.*?\]\n", "", p[1])
-            cands += [(s.strip(), n) for s in re.split(r"(?<=[.!?])\s+|\n", body)
-                      if len(s.split()) > 3 and not s.lstrip().startswith("#")]
+            for s in re.split(r"(?<=[.!?])\s+|\n", body):
+                s = s.strip()
+                if s.startswith("|"):   # a table row reads better as "cell: cell; cell"
+                    cells = [c.strip() for c in s.strip("|").split("|") if c.strip() and not set(c.strip()) <= set("-: ")]
+                    s = f"{cells[0]}: {'; '.join(cells[1:])}." if len(cells) > 1 else ""
+                if len(s.split()) > 3 and not s.startswith("#"):
+                    cands.append((s, n))
         def fit(c):
             words = set(tokenize(c[0]))
             return (len(words & qwords) + (1 if wants_number and re.search(r"\d", c[0]) else 0), -c[1])
         ranked = sorted(cands, key=fit, reverse=True)[:3]
-        return {"answer": " ".join(f"{s} [{n + 1}]" for s, n in ranked), "citations": citations, "trail": trail}
+        answer = " ".join(f"{s} [{n + 1}]" for s, n in ranked)
+        emit("knowledge", "answer", "extractive answer (no model): best-matching sentences, cited", answer=answer, citations=citations, trail=trail)
+        return {"answer": answer, "citations": citations, "trail": trail}
 
     def _rewrite(self, question: str, rnd: int) -> str:
         if self.llm is not None:

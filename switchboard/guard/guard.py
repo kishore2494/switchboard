@@ -20,6 +20,7 @@ import re
 from dataclasses import dataclass, field
 
 from .. import config
+from langsmith import traceable  # a no-op unless LANGSMITH_TRACING=true and a key are set
 
 PAUSE_TIERS = {"R2", "R3", "R4"}
 
@@ -133,6 +134,7 @@ def find_amount(args) -> tuple[float, str] | None:
     return None
 
 
+@traceable(name="Guard (code only)", run_type="chain")
 def check(card: dict, schema: dict | None, args: dict, prov: Provenance, thread_id: str,
           approved: bool = False, allowed: bool = True, fan_out: int = 1) -> Decision:
     limits = config.policy("limits")

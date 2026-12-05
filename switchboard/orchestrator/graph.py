@@ -17,12 +17,14 @@ from __future__ import annotations
 import json
 import operator
 import re
+import time
 from typing import Annotated, Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
 from .. import config
+from ..events import emit
 from ..dates import resolve_period
 from ..executor.builders import extract_known
 from ..llm import LLMUnavailable, extract_json
@@ -45,10 +47,47 @@ class SBState(TypedDict, total=False):
     next: dict | None
     steps_used: int
     final: str | None
+    mode: str | None             # who chose the last step: "model" or "code fallback"
 
 
 def _observe(state: SBState, action: str, text: str) -> list[dict]:
     return (state.get("scratch") or [])[-7:] + [{"action": action, "observation": text[:700]}]
+
+
+FALLBACK_NOTE = "\n\n(Code fallback: the model was unavailable, so code chose each step and wrote this answer. The Guard ran as usual.)"
+
+
+def fallback_route(goal: str) -> str:
+    """Without a model: is this a question about the system, about the docs, or something to do in the account?"""
+    g = goal.lower()
+    if re.search(r"\b(what tools|which tools|what can you do|tools (are )?available|capabilit\w*|status of my|my last request|what happened)", g):
+        return "system"
+    docsy = re.search(r"\b(mean|meaning|explain|policy|how do (i|we)|how does|how long|how many days|limit|error|what is an?|who can)\b", g)
+    account = re.search(r"\b(my|our|me|i)\b", g) or re.search(r"\b(dispute|disputes|invoice|invoices|transaction|transactions|sales|payment|payments|refund|payout|subscription|order|balance)\b", g)
+    act = re.search(r"\b(send|create|refund|cancel|pay|list|show|issue|capture|void|delete|update|bill)\b", g)
+    if docsy and not re.search(r"\b(my|our)\b", g):
+        return "docs"
+    if account or act:
+        return "act"
+    return "docs"
+
+
+SATISFIES = {"recipient": ("email", "recipient_email"), "buyer": ("customer_ref", "email", "payer_email"),
+             "identifier": ("customer_ref", "email"), "amount": ("amount",), "email": ("email", "recipient_email")}
+
+
+def given(missing: str, known: dict) -> bool:
+    """Did the user already supply what the Finder lists as missing (e.g. 'buyer identifier' and user_123)?"""
+    return any(k in known for w in re.findall(r"[a-z]+", str(missing).lower()) for k in SATISFIES.get(w, ()))
+
+
+def question_for(missing: list) -> str:
+    m = " ".join(str(x) for x in missing).lower()
+    if "recipient" in m or "email" in m:
+        return "Who should I send it to? An email address is enough."
+    if "amount" in m:
+        return "What amount should I use?"
+    return "I need one more thing before I can do this: " + "; ".join(str(x) for x in missing) + "."
 
 
 class OrchestratorGraph:
@@ -98,11 +137,17 @@ class OrchestratorGraph:
         used = state.get("steps_used", 0) + 1
         if used > self.max_steps:
             return {"next": {"name": "answer", "args": {"text": self._progress_summary(state, "I stopped at the step limit.")}}, "steps_used": used}
-        msgs = [{"role": "system", "content": self.system_prompt}, {"role": "user", "content": self._context(state)}]
+        context = self._context(state)
+        emit("orchestrator", "context", f"step {used}: what the Orchestrator sees ({len(context):,} characters, no tool schemas)",
+             context=context, abilities=[t["function"]["name"] for t in ABILITY_TOOLS] + ["answer"])
+        msgs = [{"role": "system", "content": self.system_prompt}, {"role": "user", "content": context}]
         try:
             out = self.llm.chat("orchestrator", msgs, tools=ABILITY_TOOLS + [ANSWER_TOOL])
         except LLMUnavailable as exc:
-            return {"next": {"name": "answer", "args": {"text": self._progress_summary(state, f"The model is unavailable ({exc}).")}}, "steps_used": used}
+            nxt = self._fallback(state)
+            emit("orchestrator", "decision", f"code fallback chose: {nxt['name']}", ability=nxt["name"], args=nxt["args"],
+                 by="code fallback", why=f"the model is unavailable: {exc}")
+            return {"next": nxt, "steps_used": used, "mode": "code fallback"}
         if out["tool_calls"]:
             call = out["tool_calls"][0]
             nxt = {"name": call["name"], "args": call.get("args") or {}}
@@ -114,7 +159,85 @@ class OrchestratorGraph:
                 nxt = {"name": "answer", "args": {"text": re.sub(r"<think>.*?</think>", "", out["content"] or "", flags=re.S).strip()}}
         if nxt["name"] not in {t["function"]["name"] for t in ABILITY_TOOLS} | {"answer"}:
             nxt = {"name": "answer", "args": {"text": str(nxt["args"].get("text") or out["content"] or "")}}
-        return {"next": nxt, "steps_used": used}
+        emit("orchestrator", "decision", f"the model chose: {nxt['name']}", ability=nxt["name"], args=nxt["args"], by="model",
+             model=out.get("model"), thinking=(out.get("content") or "")[:1500])
+        return {"next": nxt, "steps_used": used, "mode": "model"}
+
+    # ------------------------------------------------------------------ code fallback (no model)
+    def _fallback(self, state: SBState) -> dict:
+        """Choose the next ability by code when the model is unavailable: route the question, find a plan, ask for
+        what is missing, run the steps in order (the Executor binds inputs and the Guard still decides), then answer
+        from the result tables with SQL. Slower to adapt than the model, but the safety path is identical."""
+        plan, meta = state.get("plan") or [], state.get("plan_meta") or {}
+        scratch = state.get("scratch") or []
+        actions = [s["action"] for s in scratch]
+        goal = state.get("goal") or ""
+        for s in reversed(scratch):   # a docs or system answer is already in hand
+            if s["action"].startswith(("search_docs", "search_system")):
+                return {"name": "answer", "args": {"text": s["observation"] + FALLBACK_NOTE}}
+        if not plan:
+            if "find" in actions:
+                return {"name": "answer", "args": {"text": "I could not find a tool for that." + FALLBACK_NOTE}}
+            kind = fallback_route(goal)
+            if kind == "system":
+                return {"name": "search_system", "args": {"query": goal}}
+            if kind == "docs":
+                return {"name": "search_docs", "args": {"question": goal}}
+            return {"name": "find", "args": {"goal": goal}}
+        known = state.get("known") or {}
+        missing = [m for m in meta.get("missing") or [] if not str(m).startswith("(") and not given(m, known)]
+        if missing and "ask_user" not in actions:
+            return {"name": "ask_user", "args": {"question": question_for(missing)}}
+        for i, step in enumerate(plan):
+            status = step.get("status", "todo")
+            if status == "done":
+                continue
+            if status == "todo":
+                return {"name": "execute", "args": {"step": i}}
+            return {"name": "answer", "args": {"text": self._fallback_answer(state, stopped=(i, status))}}
+        return {"name": "answer", "args": {"text": self._fallback_answer(state)}}
+
+    def _fallback_answer(self, state: SBState, stopped: tuple | None = None) -> str:
+        ws = Workspace(state.get("results") or {})
+        period, goal, out = state.get("period"), state.get("goal") or "", []
+        for name, m in ws.meta.items():
+            cols = m["columns"]
+            if {"transaction_amount_value", "transaction_status", "transaction_amount_currency_code"} <= set(cols):
+                cur = "transaction_amount_currency_code"
+                sales = ws.query(f"SELECT {cur}, COUNT(*), ROUND(SUM(transaction_amount_value), 2) FROM {name} "
+                                 f"WHERE transaction_status = 'S' AND transaction_amount_value > 0 GROUP BY 1 ORDER BY 3 DESC")["rows"]
+                refunds = ws.query(f"SELECT {cur}, COUNT(*), ROUND(-SUM(transaction_amount_value), 2) FROM {name} "
+                                   f"WHERE transaction_amount_value < 0 GROUP BY 1")["rows"]
+                when = f" for {period['label']} ({period['start']} to {period['end']})" if period else ""
+                text = f"Total sales volume{when}: " + "; ".join(f"{v:,.2f} {c} from {n} completed sales" for c, n, v in sales) + "."
+                if refunds:
+                    text += " Refunds, listed separately and not netted: " + "; ".join(f"{v:,.2f} {c} ({n})" for c, n, v in refunds) + "."
+                out.append(text + f" Computed by SQL over {name}.")
+        for ident in re.findall(r"\b[A-Za-z]+_\d+\b|[\w.+-]+@[\w-]+\.[\w.]+", goal):
+            hits = []
+            for name, m in ws.meta.items():
+                rows = ws.query(f"SELECT * FROM {name}", limit=200)
+                for r in rows["rows"]:
+                    if any(ident.lower() in str(v).lower() for v in r):
+                        keep = [(c, v) for c, v in zip(rows["columns"], r) if v not in (None, "") and
+                                re.search(r"(^id$|_id$|status|state|reason|amount_value|currency_code)", c)][:6]
+                        hits.append(f"{name}: " + ", ".join(f"{c} {v}" for c, v in keep))
+            if hits:
+                out.append(f"{ident} appears in {len(hits)} row(s): " + " | ".join(hits[:3]) + ".")
+            elif ws.meta and any(s.get("status") == "done" for s in state.get("plan") or []):
+                out.append(f"No row in {', '.join(ws.meta)} mentions {ident}.")
+        if not out:
+            for s in state.get("plan") or []:
+                if s.get("status") == "done" and s.get("result") in ws.meta:
+                    m = ws.meta[s["result"]]
+                    one = m["preview"][0] if m["rows"] == 1 and m["preview"] else {}
+                    brief = ", ".join(f"{k} {v}" for k, v in one.items() if re.search(r"(^id$|status|state)", k))[:200]
+                    out.append(f"{self.finder.cat.short(s['tool'])}: done, {m['rows']} row(s) in {s['result']}{' (' + brief + ')' if brief else ''}.")
+        if stopped:
+            i, status = stopped
+            last = next((x["observation"] for x in reversed(state.get("scratch") or []) if x["action"].startswith(f"execute {i}")), "")
+            out.append(f"Stopped at step {i} ({self.finder.cat.short(state['plan'][i]['tool'])}): {status}. {last}".strip())
+        return (" ".join(out) or "Nothing was executed.") + FALLBACK_NOTE
 
     def find(self, state: SBState) -> dict:
         a = state["next"]["args"]
@@ -234,13 +357,29 @@ class OrchestratorGraph:
         return (lead + " " + (f"Progress: {'; '.join(done)}." if done else "Nothing was executed.")).strip()
 
     # ------------------------------------------------------------------ wiring
+    def _observed(self, name: str, fn):
+        def node(state: SBState) -> dict:
+            emit("graph", "node_start", name, step=state.get("steps_used", 0))
+            t0 = time.perf_counter()
+            try:
+                upd = fn(state)
+            except Exception as exc:
+                if type(exc).__name__ == "GraphInterrupt":
+                    emit("graph", "pause", f"{name}: paused, waiting for the user (state checkpointed)", node=name)
+                raise
+            emit("graph", "node_end", name, ms=round((time.perf_counter() - t0) * 1000, 1), updated=sorted(upd or {}),
+                 observation=((upd or {}).get("scratch") or [{}])[-1].get("observation") if (upd or {}).get("scratch") else None)
+            return upd
+        node.__name__ = name
+        return node
+
     def route(self, state: SBState) -> str:
         return (state.get("next") or {}).get("name", "answer")
 
     def build(self, checkpointer=None):
         g = StateGraph(SBState)
         for name in ("intake", "orchestrate", "find", "execute", "approve", "query_results", "ask_user", "search_docs", "search_system", "answer"):
-            g.add_node(name, getattr(self, name))
+            g.add_node(name, self._observed(name, getattr(self, name)))
         g.add_edge(START, "intake")
         g.add_edge("intake", "orchestrate")
         g.add_conditional_edges("orchestrate", self.route, {n: n for n in

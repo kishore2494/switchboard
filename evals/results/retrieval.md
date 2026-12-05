@@ -28,9 +28,9 @@
 | Catalog size | Multi-step: whole chain in shortlist (cold / context) | Search + rule chooser picks a right tool, set-up C (cold / context) |
 |---:|---:|---:|
 | 115 | 100% / 100% | 76% / 76% |
-| 500 | 100% / 100% | 69% / 75% |
-| 1000 | 100% / 100% | 60% / 75% |
-| 1947 | 100% / 100% | 47% / 72% |
+| 500 | 100% / 100% | 71% / 75% |
+| 1000 | 100% / 100% | 61% / 75% |
+| 1947 | 100% / 100% | 50% / 72% |
 
 | Catalog size | A: every tool in the prompt | D: Orchestrator's six abilities | D: Finder context | D: Executor schemas |
 |---:|---:|---:|---:|---:|

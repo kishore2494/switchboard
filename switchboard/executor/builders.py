@@ -41,6 +41,8 @@ def extract_known(text: str) -> dict:
             known[name] = found[0]
     if m := re.search(r"\b(user_\d+)\b", text):
         known["customer_ref"] = m.group(1)
+    if "transaction_id" in known:   # a completed sale's transaction id is its capture id (PayPal reporting)
+        known.setdefault("capture_id", known["transaction_id"])
     return known
 
 

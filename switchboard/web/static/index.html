@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchboard console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">SB</span><div><b>SWITCHBOARD</b><small>agent console · everything it does, live</small></div></div>
+  <nav class="tabs" id="tabs">
+    <button data-page="console" class="on">Console</button>
+    <button data-page="catalog">Tool catalog</button>
+    <button data-page="docs">Docs (RAG)</button>
+    <button data-page="mock">Mock PayPal account</button>
+    <button data-page="evals">Tests &amp; evals</button>
+    <a href="/docs/architecture.html" target="_blank" rel="noopener">Architecture ↗</a>
+  </nav>
+  <div class="pills" id="pills"></div>
+</header>
+
+<main>
+  <!-- ======================= console ======================= -->
+  <section class="page on" id="page-console">
+    <div class="col chat">
+      <div class="colhead"><h2>Conversation</h2><span class="muted mono" id="thread">new thread</span><button class="ghost" id="newthread">New</button></div>
+      <div class="mode" id="mode">
+        <span class="lbl">Models</span>
+        <button data-mode="live" class="on">Live · free OpenRouter</button>
+        <button data-mode="code">Code only · no model</button>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="samples" id="samples"></div>
+      <form class="composer" id="composer">
+        <textarea id="input" rows="2" placeholder="Ask anything about the merchant account, the docs or the system…"></textarea>
+        <button type="submit" id="sendbtn">Send</button>
+      </form>
+    </div>
+
+    <div class="col trace">
+      <div class="colhead"><h2>Live trace</h2><span class="muted" id="runstate">idle</span></div>
+      <div class="graphmap" id="graphmap"></div>
+      <div class="stats" id="stats"></div>
+      <div class="filters" id="filters"></div>
+      <div class="timeline" id="timeline"><p class="empty">Send a request. Every step appears here as it happens: graph nodes, what the Orchestrator sees and decides, model calls with tokens, the Tool Finder's stages, input binding, the Guard's checks, HTTP calls, result tables and ledger rows.</p></div>
+    </div>
+
+    <div class="col inspector">
+      <div class="itabs" id="itabs">
+        <button data-i="state" class="on">State</button><button data-i="plan">Plan</button><button data-i="data">Results</button>
+        <button data-i="ledger">Ledger</button><button data-i="models">Models</button><button data-i="ckpt">Checkpoints</button>
+      </div>
+      <div class="ibody" id="ibody"><p class="empty">The thread's state appears here after the first turn.</p></div>
+    </div>
+  </section>
+
+  <!-- ======================= catalog ======================= -->
+  <section class="page" id="page-catalog">
+    <div class="pagehead">
+      <h1>Tool catalog</h1>
+      <p>Every tool the system can use, compiled from API specs. The Orchestrator never sees this list: the Tool Finder searches it. Type a request to see what the Finder's search returns for it.</p>
+      <div class="row">
+        <input id="catq" placeholder="e.g. refund the last sale, or leave empty to browse">
+        <select id="catservice"><option value="">all services</option></select>
+        <select id="cattier"><option value="">all tiers</option><option>R0</option><option>R1</option><option>R2</option><option>R3</option><option>R4</option></select>
+        <button id="catgo">Search</button>
+      </div>
+      <div id="catsummary" class="catsummary"></div>
+    </div>
+    <div class="split">
+      <div class="list" id="catlist"></div>
+      <div class="detail" id="catdetail"><p class="empty">Pick a tool to see its card, its full input schema and which tools produce the ids it needs.</p></div>
+    </div>
+  </section>
+
+  <!-- ======================= docs ======================= -->
+  <section class="page" id="page-docs">
+    <div class="pagehead">
+      <h1>Docs for the RAG tool</h1>
+      <p>The Knowledge Agent answers from these files: PayPal API reference pages and a sample merchant handbook (Acme Store, written for this demo). Ask a question to watch it route, retrieve, grade and cite.</p>
+      <form class="row" id="askform"><input id="askq" placeholder="e.g. How many days can one transaction search cover?"><button>Ask the docs</button></form>
+      <div class="samples inline" id="docsamples"></div>
+    </div>
+    <div class="split">
+      <div class="list" id="doclist"></div>
+      <div class="detail" id="docdetail"><p class="empty">Pick a document, or ask a question above.</p></div>
+    </div>
+  </section>
+
+  <!-- ======================= mock ======================= -->
+  <section class="page" id="page-mock">
+    <div class="pagehead">
+      <h1>Mock PayPal merchant account</h1>
+      <p>The sample financial data every demo runs against: a merchant account with transactions, invoices, disputes and balances. The mock enforces PayPal's rules (31-day search window, paging, draft before send, business errors, idempotent replays). Set <code>PAYPAL_MODE=sandbox</code> to call the real sandbox instead.</p>
+    </div>
+    <div id="mockbody" class="padded"></div>
+  </section>
+
+  <!-- ======================= evals ======================= -->
+  <section class="page" id="page-evals">
+    <div class="pagehead">
+      <h1>Tests &amp; evals</h1>
+      <p>Run the checks from here and watch the output. The results below are the committed ones; every number can be reproduced.</p>
+      <div class="row">
+        <button data-run="pytest">Run the test suite (pytest)</button>
+        <button data-run="mcp">Run the MCP client check</button>
+        <button data-run="retrieval">Run the retrieval eval (~2 min)</button>
+      </div>
+    </div>
+    <div class="padded">
+      <div id="lastruns"></div>
+      <pre class="console" id="testout">Output appears here.</pre>
+      <div class="md" id="evalmd"></div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

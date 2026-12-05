@@ -248,12 +248,16 @@ What it produces, and where each lands:
 
 | Status | What |
 |---|---|
-| Built and tested (34 tests, plus a 14-check MCP client run over stdio; no network) | compiler and the 1,947-tool catalog · Tool Finder · LangGraph Orchestrator with checkpoints and interrupts · Executor · Guard and ledger · mock PayPal and sandbox gateway · Knowledge Agent with three retrievers · System Search · DuckDB workspace · MCP server · search-only proof and chart |
+| Built and tested (39 tests, plus a 14-check MCP client run over stdio; no network) | compiler and the 1,947-tool catalog · Tool Finder · LangGraph Orchestrator with checkpoints and interrupts · Executor · Guard and ledger · mock PayPal and sandbox gateway · Knowledge Agent with three retrievers · System Search · DuckDB workspace · MCP server · web console · code fallback when no model is available · search-only proof and chart |
 | Run once with free models | tool choice at 1,947 tools, whole requests through the graph (`evals/run_e2e.py`) |
-| Prepared, needs a key or a GPU | LangSmith tracing · QLoRA router notebook |
+| Prepared, needs a key or a GPU | LangSmith tracing (wired and checked against a local capture server, not yet sent to a LangSmith account) · QLoRA router notebook |
 | Designed only | DSPy run · plan cache · long-term memory · per-tenant permissions · Postgres and a vector database · A2A · automatic promotion in the learning loop |
 
 The mock PayPal enforces the real API's rules (31-day search window, paging, draft before send, business errors, idempotent retries). Switching `PAYPAL_MODE=sandbox` with sandbox credentials sends the same calls to PayPal's sandbox.
+
+**Seeing it work.** `python -m switchboard.web` opens a console at http://127.0.0.1:8765. Each part emits an event as it works: the graph's nodes, what the Orchestrator sees and decides, each model call, the Finder's stages, input binding, the Guard's six checks, every HTTP call, each workspace table, the Knowledge Agent's rounds and each ledger row. The console streams them as they happen, beside the chat, and shows the state, plan, tables, ledger and checkpoints. With the models off ("code only", or when the day's free quota is gone), the Orchestrator falls back to code: it routes by keywords, runs the Finder's rule chooser, asks for what is missing, runs the plan in order and writes the answer from SQL. The Guard is code either way. The brief's three examples, the Guard's approvals and its block on a $900 refund were run this way and checked by hand; `tests/test_console.py` repeats them without a browser.
+
+**LangSmith.** LangGraph and LangChain trace themselves when `LANGSMITH_TRACING=true` and a key are set. The Finder, Executor, Guard, Gateway, Knowledge Agent and System Search carry their own `@traceable` spans, so they appear inside the graph's run tree. `python -m tests.langsmith_capture_check` points the SDK at a local server and confirms the spans arrive. It has not been sent to a LangSmith account, because that needs a key.
 
 ## 13. How I worked, and the problems I solved
 
@@ -280,6 +284,9 @@ The mock PayPal enforces the real API's rules (31-day search window, paging, dra
 | The RAG tool answered "how many days can one search cover?" from the wrong section | the MCP client check | vector search blurs exact numbers and terms such as "31-day" | first retrieval round is keyword + vector; the extractive answer ranks sentences across the top 3 passages | `test_knowledge_routes_and_cites` |
 | A test passed for the wrong reason | re-reading my own tests | it looked for a ledger label that is never written, so "nothing sent" was always true | fixed the label, and added the opposite test: a "yes" sends exactly once | `tests/test_cli_chat.py` |
 | Replayed runs reported 0 input tokens | comparing a replay with the live run | cached answers were not counted | a separate counter for cached input tokens | the same token numbers, live or replayed |
+| With no model, "Refund $40 of transaction …" chose `refunds.get`, then `invoices.refunds-delete` | the console's live trace | the rule chooser took the top search hit, whatever its action | the request's verb must match the tool's action; a sale's transaction id is also its capture id | `test_guard_still_blocks_with_no_model` |
+| Code-only mode still used cached model answers, which led to a wrong dispute plan | a "cached" model event in the trace with the models off | the off switch was checked after the cache | the switch is checked first; a switched-off call says so and never calls out | `test_switched_off_model_says_so_and_never_calls_out` |
+| The code path asked for a buyer id the user had already given ("user_123") | the console | the fallback checked the plan's missing inputs, not the request | it matches what the request already gives before asking | `test_code_fallback_runs_the_brief_examples` |
 
 ## Sources
 

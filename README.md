@@ -56,6 +56,36 @@ Where each part lives in the code:
 
 Everything tunable is a file: [policies/](policies/) (risk tiers, limits, dependencies), [prompts/](prompts/) (one per agent), [catalog/workflows/](catalog/workflows/) and [catalog/skills/](catalog/skills/), [config/models.yaml](config/models.yaml).
 
+## Watch it work: the console
+
+```bash
+python -m switchboard.web                  # then open http://127.0.0.1:8765
+```
+
+Every part of the system reports what it does as it happens, and the console shows all of it.
+
+- **Live trace.** The LangGraph map lights up each node as it runs. Under it is a timeline of every event: what the Orchestrator sees and what it decides; each model call with its messages, reply, tokens, latency and cache hit; the Finder's stages and shortlist; how the Executor bound each input; the Guard's six checks; every HTTP request and response; each DuckDB table; the Knowledge Agent's retrieval rounds; and every ledger row. Click any event to open its details.
+- **Inspector.** The graph state, the plan, the result tables (with a read-only SQL box), the ledger, model usage and the checkpoint history.
+- **Other pages.** The 1,947-tool catalog with search. The documents the RAG tool reads: ask a question and watch it route, retrieve, grade and cite. The mock merchant account's data. A Tests page that runs pytest and the MCP check and shows the evals.
+
+It needs no key. **Code only** mode switches the models off: the Orchestrator and the Finder fall back to code, and the Guard runs as usual. The same thing happens when the free tier's 50 requests a day are used up. **Live** mode uses the free OpenRouter models.
+
+[![The console blocking a $900 refund. The Guard's limit check failed, so nothing reached PayPal, and the block is in the ledger.](docs/console-guard.png)](docs/console-guard.png)
+
+Each of these is a button under the chat. All were run in the console in code-only mode and checked by hand:
+
+| Request | What happens |
+|---|---|
+| What was my total sales volume last month? | 1,531.97 USD from 21 sales and 350.00 EUR from 5, summed by SQL; refunds listed separately, not netted |
+| Is there a dispute open from user_123? | lists the disputes, fetches each one, finds PP-D-27803 (open, 120 USD) |
+| Send an invoice for $50 to | asks who to send it to, drafts the invoice (R1), then asks you to approve the send (R2) |
+| Refund $40 of transaction 8F1CBFNO6B9M80O2R | asks you to approve (R3: moves money), then refunds |
+| Refund $900 of transaction 8F1CBFNO6B9M80O2R | blocked: over the 500 USD per-call limit; nothing reaches PayPal |
+| Delete invoice INV2-7KQZ-9RT4-AX2D-UQ8P | R4: asks for approval before anything is deleted |
+| How do we report refunds in the month-end sales figures? | answered from the sample handbook, with citations |
+
+**Sample documents** ([data/docs/](data/docs/)): 13 PayPal API reference pages, and a 5-page merchant handbook written for this demo (Acme Store: refunds policy, disputes playbook, invoicing guide, errors and limits, month-end close). The mock merchant account holds the transactions, invoices, disputes and balances the requests above run against.
+
 ## Run it
 
 Needs Python 3.11+. The first run downloads two small local models (~200 MB, CPU only).
@@ -64,10 +94,11 @@ Needs Python 3.11+. The first run downloads two small local models (~200 MB, CPU
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m switchboard.catalog.build        # specs -> catalog (decoys only if downloaded: scripts/fetch_decoys.sh)
-pytest -q                                  # 34 tests incl. the terminal chat, no network, no API key
+pytest -q                                  # 39 tests incl. the terminal chat and the console, no network, no API key
 python -m tests.mcp_client_check           # the MCP server over stdio, as Claude Code uses it (14 checks)
 python -m evals.run_retrieval              # the proof above, no model calls
 python -m evals.chart                      # redraw the chart
+python -m switchboard.web                  # the console, http://127.0.0.1:8765 (works without a key)
 ```
 
 To talk to the agent, put a free OpenRouter key in `.env` (copy `.env.example`), then:
@@ -88,10 +119,21 @@ As an MCP server for Claude Code: `claude mcp add switchboard -- $(pwd)/.venv/bi
 
 | Status | What |
 |---|---|
-| **Built and tested** | compiler · catalog of 1,947 tools · Tool Finder · Orchestrator on LangGraph with checkpoints and approval interrupts · Executor · Guard and ledger · mock PayPal and sandbox gateway · Knowledge Agent with three retrievers · System Search · DuckDB workspace · MCP server · search-only proof and chart |
+| **Built and tested** | compiler · catalog of 1,947 tools · Tool Finder · Orchestrator on LangGraph with checkpoints and approval interrupts · Executor · Guard and ledger · mock PayPal and sandbox gateway · Knowledge Agent with three retrievers · System Search · DuckDB workspace · MCP server · web console with a live trace of every part · code fallback when no model is available · search-only proof and chart |
 | **Run once with free models** | tool choice at 1,947 tools and whole requests through the graph ([evals/run_e2e.py](evals/run_e2e.py)) |
-| **Prepared, needs a key or a GPU to run** | LangSmith tracing (set `LANGSMITH_TRACING=true`) · QLoRA router for the Finder's choice step ([training/](training/)) |
+| **Prepared, needs a key or a GPU to run** | LangSmith tracing: LangGraph and LangChain trace themselves, the other parts have their own spans, checked against a local capture server; set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` to send it to LangSmith · QLoRA router for the Finder's choice step ([training/](training/)) |
 | **Designed, not built** | DSPy optimisation of the Finder prompt · plan cache · per-tenant permissions and catalogs · Postgres and a vector database · A2A between separately deployed agents · automatic promotion in the learning loop |
+
+## What was tested
+
+| Check | Result | Repeat it |
+|---|---|---|
+| Unit and flow tests, no network and no key | **39 pass**: the Guard's six checks, the Finder on the brief's examples, read-only SQL, dates, retrieval and citations, the three brief examples through the graph with a scripted model, resume from a checkpoint in a new process, the terminal chat, the same examples with no model at all, the event stream and the console's API | `pytest -q` |
+| The MCP server over stdio, with the official MCP client | **14 of 14** checks pass | `python -m tests.mcp_client_check` |
+| Tool search at 115, 500, 1,000 and 1,947 tools | the table at the top | `python -m evals.run_retrieval` |
+| Free models: tool choice at 1,947 tools, and whole requests | 12 of 12 against 9 of 12; 2 runs cut off by the daily limit, reported as not run | `python -m evals.run_e2e --tasks 12 --setups B,D --sizes 1947` |
+| The console in a browser, code-only mode | every request in the table above | `python -m switchboard.web` |
+| LangSmith wiring | checked against a local capture server: the LangGraph run tree arrives with the Finder, Executor, Guard, Gateway and Knowledge Agent spans inside it. Not yet sent to a LangSmith account, which needs a key | `python -m tests.langsmith_capture_check` |
 
 ## Honest limits
 

@@ -67,7 +67,7 @@
     "hit@30": 1.0,
     "multi_all_in_shortlist": 1.0
    },
-   "rule_chooser_correct": 0.694,
+   "rule_chooser_correct": 0.708,
    "rule_chooser_correct_ctx": 0.75
   },
   "1000": {
@@ -98,7 +98,7 @@
     "hit@30": 0.986,
     "multi_all_in_shortlist": 1.0
    },
-   "rule_chooser_correct": 0.597,
+   "rule_chooser_correct": 0.611,
    "rule_chooser_correct_ctx": 0.75
   },
   "1947": {
@@ -129,7 +129,7 @@
     "hit@30": 0.944,
     "multi_all_in_shortlist": 1.0
    },
-   "rule_chooser_correct": 0.472,
+   "rule_chooser_correct": 0.5,
    "rule_chooser_correct_ctx": 0.722
   }
  },
@@ -1014,8 +1014,8 @@
     "q": "cancel subscription I-BW452GLLEP1G for good",
     "vector_rank": 3,
     "switchboard_rank": 1,
-    "rule_choice": "stripe.DeleteSubscriptionsSubscriptionExposedId",
-    "rule_ok": false
+    "rule_choice": "paypal.subscriptions.subscriptions.cancel",
+    "rule_ok": true
    },
    {
     "q": "what has subscriber I-BW452GLLEP1G been charged so far?",
@@ -1520,8 +1520,8 @@
     "q": "cancel subscription I-BW452GLLEP1G for good",
     "vector_rank": 9,
     "switchboard_rank": 3,
-    "rule_choice": "stripe.DeleteSubscriptionsSubscriptionExposedId",
-    "rule_ok": false
+    "rule_choice": "paypal.subscriptions.subscriptions.cancel",
+    "rule_ok": true
    },
    {
     "q": "what has subscriber I-BW452GLLEP1G been charged so far?",
@@ -2026,8 +2026,8 @@
     "q": "cancel subscription I-BW452GLLEP1G for good",
     "vector_rank": 21,
     "switchboard_rank": 5,
-    "rule_choice": "square.CancelSubscription",
-    "rule_ok": false
+    "rule_choice": "paypal.subscriptions.subscriptions.cancel",
+    "rule_ok": true
    },
    {
     "q": "what has subscriber I-BW452GLLEP1G been charged so far?",
@@ -2124,8 +2124,8 @@
     "q": "delete webhook 0EH40505U7160970P",
     "vector_rank": 3,
     "switchboard_rank": 1,
-    "rule_choice": "stripe.DeleteWebhookEndpointsWebhookEndpoint",
-    "rule_ok": false
+    "rule_choice": "paypal.notifications.webhooks.delete",
+    "rule_ok": true
    },
    {
     "q": "fire a fake PAYMENT.CAPTURE.COMPLETED event at my endpoint to test it",
@@ -2185,5 +2185,5 @@
    }
   ]
  },
- "seconds": 90.4
+ "seconds": 15.2
 }

@@ -17,12 +17,16 @@ import re
 from dataclasses import dataclass, field
 
 from .. import config
+from ..events import emit
 from ..catalog.enrich import compact
 from ..catalog.store import Catalog
 from .index import HybridIndex, rerank
+from langsmith import traceable  # a no-op unless LANGSMITH_TRACING=true and a key are set
 
 RISK_ORDER = ["R0", "R1", "R2", "R3", "R4"]
 
+
+ACTION_VERBS = {"refund", "send", "cancel", "create", "delete", "pay", "capture", "void", "remind", "accept", "update", "issue"}
 
 @dataclass
 class Scope:
@@ -111,6 +115,7 @@ class ToolFinder:
         return tools, workflows[:3], skills[:2]
 
     # ------------------------------------------------------------------ full funnel
+    @traceable(name="Tool Finder", run_type="chain")
     def find(self, goal: str, reasoning: str = "", known: dict | None = None, wished: str | None = None,
              feedback: str | None = None, exclude: tuple = (), scope: Scope | None = None,
              use_llm: bool = True, k: int = 30, pre: tuple | None = None, also: tuple = ()) -> FinderResult:
@@ -127,6 +132,12 @@ class ToolFinder:
             result = self._choose_rule(goal, known, tools, workflows)
         result.shortlist, result.skills, result.trace = tools, skills, trace | result.trace
         result.missing = list(dict.fromkeys(result.missing + self._cover(result, known)))
+        emit("finder", "plan", f"plan of {len(result.steps)} step(s) by the {result.chooser} chooser",
+             goal=goal, known=known, stages={"0 scope": "tools this user may use", "1 recall": f"{len(tools)} tools kept of {len(self.cat.cards):,}",
+                                             "2 expand": "producers of needed ids added", "3 choose": result.chooser, "4 cover": result.missing or "every input has a source"},
+             shortlist=[{"id": t, "risk": self.cat.by_id[t]["risk"], "does": self.cat.by_id[t]["does"][:90]} for t in tools[:30] if t in self.cat.by_id],
+             workflows=workflows, skills=skills, steps=result.steps, missing=result.missing, confidence=result.confidence,
+             workflow=result.workflow, model_error=trace.get("llm_error"))
         return result
 
     # ------------------------------------------------------------------ stage 3, rule
@@ -141,6 +152,12 @@ class ToolFinder:
                 return FinderResult(steps, [], 0.8, tools, workflow=wf["id"], chooser="rule")
         if not tools:
             return FinderResult([], ["no tool matches this request"], 0.0, tools)
+        # the user's verb should be the tool's action: "refund the sale" wants captures.refund, not refunds.get
+        verb = (re.match(r"\s*(?:please\s+)?([a-z]+)", goal.lower()) or [None, ""])[1]
+        if verb in ACTION_VERBS:
+            pick = next((t for t in tools[:30] if self.cat.by_id[t]["op"].split(".")[-1].split("-")[0] == verb), None)
+            if pick:
+                tools = [pick] + [t for t in tools if t != pick]
         top = self.cat.by_id[tools[0]]
         steps = []
         for need, producers in self.cat.deps.get(top["id"], {}).items():

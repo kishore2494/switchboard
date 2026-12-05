@@ -2,6 +2,8 @@
 "what did you do for me yesterday?" (System Search) and "who approved this refund?" (an auditor)."""
 from __future__ import annotations
 
+from ..events import emit
+
 import json
 import sqlite3
 import time
@@ -41,6 +43,8 @@ class Ledger:
                         (time.time(), thread_id, user_id, tool_id, tier, decision, detail[:500],
                          json.dumps(args, default=str)[:4000] if args else None, idempotency_key, approved_by))
         self.db.commit()
+        emit("ledger", "row", f"ledger: {decision} · {tool_id or ''}", thread_id=thread_id, user_id=user_id, tool=tool_id, tier=tier,
+             decision=decision, detail=detail, idempotency_key=idempotency_key, approved_by=approved_by)
 
     def query(self, sql: str, params: tuple = ()) -> list[dict]:
         cur = self.db.execute(sql, params)

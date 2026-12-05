@@ -15,12 +15,14 @@ import json
 import re
 
 from .. import config
+from ..events import emit
 from ..catalog.store import Catalog
 from ..guard import guard as G
 from ..guard.ledger import Ledger
 from ..workspace import Workspace
 from .builders import build
 from .gateway import CircuitOpen, Gateway
+from langsmith import traceable  # a no-op unless LANGSMITH_TRACING=true and a key are set
 
 BUSINESS_ERRORS = {"INVOICE_ALREADY_SENT", "CANNOT_DELETE_INVOICE", "CANNOT_CANCEL_DRAFT", "INVALID_INVOICE_STATUS",
                    "REFUND_AMOUNT_EXCEEDED", "INSTRUMENT_DECLINED", "INSUFFICIENT_FUNDS", "RECIPIENT_REQUIRED"}
@@ -108,6 +110,7 @@ class Executor:
         return {**filled, **args}                       # code-bound values always win over the model's
 
     # ------------------------------------------------------------------ the step
+    @traceable(name="Executor", run_type="chain")
     def run(self, step: dict, inputs: dict, ctx: dict, ws: Workspace, approved: bool = False, result_name: str = "r1") -> dict:
         card = self.cat.by_id[step["tool"]]
         schema = self.cat.schema(card["id"]) or {"params": card.get("params", [])}
@@ -127,10 +130,13 @@ class Executor:
             for_each_vals = ws.ref(src) if src else []
 
         miss = self.missing(schema, args, for_each_vals is not None)
+        emit("executor", "bind", f"{card['id']}: inputs bound by code", tool=card["id"], method=card["method"], path=card["path"],
+             inputs_given=inputs, args=args, for_each=for_each_vals, still_missing=miss)
         if miss and self.llm is not None:
             try:
                 args = self.fill_with_model(card, schema, args, ctx, step.get("why") or ctx.get("goal", ""))
                 miss = self.missing(schema, args, for_each_vals is not None)
+                emit("executor", "model_fill", f"{card['id']}: the executor model filled the rest", args=args, still_missing=miss)
             except Exception as exc:
                 miss = miss + [f"(model unavailable: {type(exc).__name__})"]
         if miss:
@@ -143,6 +149,10 @@ class Executor:
         if for_each_vals is not None and not for_each_vals:
             return {"status": "ok", "tool": card["id"], "result": None, "handle": "nothing to do: the earlier step returned no items"}
         decision = G.check(card, schema, check_args, prov, thread, approved=approved, fan_out=len(for_each_vals or [1]))
+        emit("guard", "decision", f"{decision.action.upper()} · {card['id']} [{decision.tier}]", tool=card["id"], tier=decision.tier,
+             action=decision.action, reasons=decision.reasons, idempotency_key=decision.idempotency_key, approved=approved,
+             card=decision.card, args=check_args, fan_out=len(for_each_vals or [1]),
+             sources={"user_text": ctx.get("user_text", "")[:300], "result_values": sorted(ws.values())[:40], "account": ctx.get("account", {})})
         self.ledger.write(thread, user, card["id"], decision.tier, decision.action, "; ".join(decision.reasons), args, decision.idempotency_key,
                           approved_by=user if approved else None)
         if decision.action == "block":
@@ -172,6 +182,9 @@ class Executor:
 
         self.ledger.write(thread, user, card["id"], decision.tier, "ok", f"HTTP {status}", None, decision.idempotency_key)
         ws.add(result_name, payload if payload else {"status": "done", "http_status": status})
+        m = ws.meta[result_name]
+        emit("workspace", "table", f"{result_name}: {m['rows']} rows from {card['id']}", table=result_name, rows=m["rows"],
+             columns=m["columns"], preview=m["preview"][:5], handle_shown_to_model=ws.handle(result_name))
         return {"status": "ok", "tool": card["id"], "tier": decision.tier, "result": result_name, "http_status": status,
                 "handle": ws.handle(result_name), "payload": payload}
 

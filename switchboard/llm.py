@@ -19,6 +19,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import config
+from .events import emit
 
 CACHE_DIR = config.ROOT / "cache" / "llm"
 USAGE: dict[str, dict[str, int]] = defaultdict(lambda: {"calls": 0, "cached": 0, "input_tokens": 0, "output_tokens": 0,
@@ -89,6 +90,8 @@ class LLM:
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.limiter = _RateLimiter(self.cfg["limits"]["requests_per_minute"])
         self._clients = {}
+        self.off = False      # the console's "code only" switch
+        self.down = None      # set once the free daily limit is hit, so later calls fail fast instead of burning time
 
     # ------------------------------------------------------------------ plumbing
     def _client(self, role: str):
@@ -116,13 +119,26 @@ class LLM:
         Returns {"content", "tool_calls": [{"name", "args", "id"}], "model", "usage"}."""
         key = self._key(role, messages, tools)
         path = self.cache_dir / f"{key}.json"
+        r = self.cfg["roles"][role]
+        seen = {"role": role, "model": r["model"], "fallbacks": r.get("fallbacks", []), "cache_key": key,
+                "messages": [{"role": m["role"], "content": str(m.get("content", ""))} for m in messages],
+                "tools": [t["function"]["name"] for t in tools or []]}
+        if self.off:   # code-only means no model output at all, not even a cached one
+            emit("model", "skipped", f"{role}: no model call, switched off in the console (code-only mode)", **seen)
+            raise LLMUnavailable("switched off in the console (code-only mode)")
         if path.exists():
             USAGE[role]["cached"] += 1
             hit = json.loads(path.read_text())
             USAGE[role]["cached_input_tokens"] += (hit.get("usage") or {}).get("input_tokens", 0)   # so a replay reports the same tokens
+            emit("model", "llm", f"{role}: answer from the cache (no request sent)", **seen, cached=True, ms=0,
+                 model_used=hit.get("model"), usage=hit.get("usage"), reply=hit.get("content"), tool_calls=hit.get("tool_calls"))
             return hit
         if self.replay:
+            emit("model", "error", f"{role}: replay mode and no cached answer", **seen)
             raise ReplayMiss(f"no cached answer for this {role} request (replay mode)")
+        if self.down:
+            emit("model", "skipped", f"{role}: no model call, {self.down}", **seen)
+            raise LLMUnavailable(self.down)
         from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
         lc = []
         for m in messages:
@@ -137,6 +153,7 @@ class LLM:
         client = self._client(role)
         runnable = client.bind_tools(tools, tool_choice="auto") if tools else client
         last = None
+        t0 = time.perf_counter()
         for attempt in range(4):
             self.limiter.wait()
             try:
@@ -145,12 +162,16 @@ class LLM:
             except Exception as exc:   # 429 / 5xx / timeouts: back off, OpenRouter's fallbacks cover provider outages
                 last = exc
                 text = str(exc)
+                emit("model", "retry", f"{role}: attempt {attempt + 1} failed", **seen, error=text[:600])
                 if "401" in text or "invalid api key" in text.lower():
                     raise LLMUnavailable("OpenRouter rejected the API key") from exc
                 if "free-models-per-day" in text or "daily" in text.lower() and "429" in text:
-                    raise LLMUnavailable("free-tier daily request limit reached (50/day, or 1,000/day with $10 of credit)") from exc
+                    self.down = "free-tier daily request limit reached (50/day, or 1,000/day with $10 of credit)"
+                    emit("model", "error", f"{role}: {self.down}", **seen)
+                    raise LLMUnavailable(self.down) from exc
                 time.sleep(min(30, 3 * 2 ** attempt))
         else:
+            emit("model", "error", f"{role}: failed after retries", **seen, error=str(last)[:600])
             raise LLMUnavailable(f"model call failed after retries: {last}")
         usage = getattr(msg, "usage_metadata", None) or {}
         out = {"content": msg.content if isinstance(msg.content, str) else json.dumps(msg.content),
@@ -162,6 +183,8 @@ class LLM:
         USAGE[role]["input_tokens"] += out["usage"]["input_tokens"]
         USAGE[role]["output_tokens"] += out["usage"]["output_tokens"]
         path.write_text(json.dumps(out, indent=1))
+        emit("model", "llm", f"{role}: {out['model']} answered", **seen, cached=False, ms=round((time.perf_counter() - t0) * 1000),
+             model_used=out["model"], usage=out["usage"], reply=out["content"], tool_calls=out["tool_calls"])
         return out
 
     def json(self, role: str, prompt: str, system: str | None = None) -> dict:

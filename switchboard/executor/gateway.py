@@ -12,7 +12,9 @@ import re
 import time
 
 from .. import config
+from ..events import emit
 from .paypal_mock import MockPayPal
+from langsmith import traceable  # a no-op unless LANGSMITH_TRACING=true and a key are set
 
 SANDBOX = "https://api-m.sandbox.paypal.com"
 
@@ -31,16 +33,21 @@ class Gateway:
         self._token: tuple[str, float] | None = None
 
     # ------------------------------------------------------------------ public
+    @traceable(name="Gateway HTTP call", run_type="tool")
     def call(self, card: dict, schema: dict, args: dict, request_id: str | None) -> tuple[int, dict]:
         service = card["service"]
         if self.open_until.get(service, 0) > time.time():
             raise CircuitOpen(f"{service} is failing; paused for {int(self.open_until[service] - time.time())}s")
         last = (0, {})
         for attempt in range(4):
+            t0 = time.perf_counter()
             try:
                 status, body = self._send(card, schema, args, request_id)
             except Exception as exc:          # network error or timeout
                 status, body = 599, {"name": "NETWORK_ERROR", "message": str(exc)[:200]}
+            emit("gateway", "http", f"{card['method']} {card['path']} → {status}", target="PayPal sandbox" if self.mode == "sandbox" else "mock PayPal",
+                 method=card["method"], path=card["path"], args=args, status=status, attempt=attempt + 1, request_id=request_id,
+                 ms=round((time.perf_counter() - t0) * 1000, 1), response=body)
             if status == 429 or status >= 500:
                 last = (status, body)
                 if attempt < 3:

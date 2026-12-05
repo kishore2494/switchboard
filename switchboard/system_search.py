@@ -11,6 +11,8 @@ agent can really do. The ledger is the Guard's audit trail. One source of truth 
 from __future__ import annotations
 
 import datetime as dt
+
+from .events import emit
 import re
 import time
 from collections import defaultdict
@@ -18,13 +20,20 @@ from collections import defaultdict
 from . import config
 from .catalog.store import Catalog
 from .guard.ledger import Ledger
+from langsmith import traceable  # a no-op unless LANGSMITH_TRACING=true and a key are set
 
 
 class SystemSearch:
     def __init__(self, catalog: Catalog, ledger: Ledger, finder=None, knowledge=None):
         self.cat, self.ledger, self.finder, self.knowledge = catalog, ledger, finder, knowledge
 
+    @traceable(name="System Search", run_type="chain")
     def search(self, query: str, user_id: str = "demo-user", thread_id: str | None = None) -> dict:
+        out = self._search(query, user_id, thread_id)
+        emit("system", "search", f"system search: {out.get('kind', 'answer')}", query=query, result=out)
+        return out
+
+    def _search(self, query: str, user_id: str = "demo-user", thread_id: str | None = None) -> dict:
         q = query.lower()
         if re.search(r"\b(status|last request|still waiting|pending|approval)\b", q):
             return self.status(user_id, thread_id)
