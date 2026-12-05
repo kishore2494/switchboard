@@ -2,7 +2,7 @@
 
 **Solution document · Datazoic AI Engineer take-home · Kishore Kumar A · 6 December 2026**
 
-Code: this repository. Visual walkthrough: [architecture.html](architecture.html) (open in a browser).
+Code: this repository. Visual walkthrough: [architecture.html](architecture.html) (open in a browser). How I worked, and the problems I found and solved along the way: [§13](#13-how-i-worked-and-the-problems-i-solved).
 
 ---
 
@@ -235,6 +235,32 @@ What it produces, and where each lands:
 | Designed only | DSPy run · plan cache · long-term memory · per-tenant permissions · Postgres and a vector database · A2A · automatic promotion in the learning loop |
 
 The mock PayPal enforces the real API's rules (31-day search window, paging, draft before send, business errors, idempotent retries). Switching `PAYPAL_MODE=sandbox` with sandbox credentials sends the same calls to PayPal's sandbox.
+
+## 13. How I worked, and the problems I solved
+
+**The method.**
+
+1. **Measure before designing.** I counted the tool-schema tokens for 115 and 1,947 tools before drawing anything (§1). The numbers ruled out the obvious design.
+2. **Design before code.** The architecture and every decision were written down first ([architecture.html](architecture.html)), then built.
+3. **Build the test set before tuning.** I wrote 72 requests the way merchants type them, plus 8 multi-step chains, without copying the tool cards. Every change was scored against them.
+4. **Change one thing, re-measure, keep what moves the number.** Ideas that made things worse stay in the record and switched off.
+5. **Test each part the way it is really used.** The terminal chat is driven by typed lines. The MCP server is driven by the official MCP client over stdio, the way Claude Code talks to it.
+6. **Report what happened, not what was hoped.** A request cut off by a rate limit is reported as "not run", not as a pass.
+
+**Problems I hit, and how each was solved.** Each row was found by a measurement or a test, not by luck, and each fix has a test or a number behind it.
+
+| Problem | How I found it | Cause | Fix | Proof now |
+|---|---|---|---|---|
+| Vector search lost 20 points of top-5 accuracy from 115 to 1,947 tools | the retrieval eval | Stripe, Square and Xero have their own invoices, refunds and disputes, which look like PayPal's | keyword + vector search, an account-context vote, dependency expansion, then a small model choosing from ~30 cards | 90% at every size (§4.3) |
+| A cross-encoder re-ranker made results worse | the retrieval eval | trained on web passages, not API descriptions | switched off by default, log kept | the log in `evals/results/` |
+| "Total sales last month" went to the subscriptions tool | a drop in the eval after adding synonyms | generic synonyms gave a nested resource its parent's keywords | nested resources take their parent as the main object; each API family gets a one-line scope | top-1 at 115 tools: 65% → 74% |
+| Google and Baidu free models answered "rate-limited upstream" | the first live run | the providers behind those free models were rate-limiting | probed which free models answered; Nvidia models first, fallbacks per role, every answer cached | the run finished, and it replays with no key |
+| The free tier allows 50 requests a day | the plan for the live run | (a constraint, not a bug) | code does dates, sums, inputs, retries, safety and most routing; a model is called only where code cannot do the job | one model call per tool choice |
+| The sales total netted refunds: 1,322.07 instead of 1,531.97 | a whole request through the graph | the reporting skill's rules never reached the Orchestrator | the graph passes skill notes with the plan that needs them | `test_sales_volume_last_month` |
+| Answers given during an outage were scored as correct | reading the results by hand | the scorer only checked whether the agent asked a question | outage answers are scored "not run" | e2e.md lists 2 runs as not run |
+| The RAG tool answered "how many days can one search cover?" from the wrong section | the MCP client check | vector search blurs exact numbers and terms such as "31-day" | first retrieval round is keyword + vector; the extractive answer ranks sentences across the top 3 passages | `test_knowledge_routes_and_cites` |
+| A test passed for the wrong reason | re-reading my own tests | it looked for a ledger label that is never written, so "nothing sent" was always true | fixed the label, and added the opposite test: a "yes" sends exactly once | `tests/test_cli_chat.py` |
+| Replayed runs reported 0 input tokens | comparing a replay with the live run | cached answers were not counted | a separate counter for cached input tokens | the same token numbers, live or replayed |
 
 ## Sources
 

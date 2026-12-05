@@ -22,7 +22,7 @@ Most agents put every tool's schema into the prompt. PayPal's 115 operations alo
 
 **With free models.** At 1,947 tools, on a 12-request subset (two of the brief's examples, sales volume and the user_123 dispute, plus ten spread across the other API families), the model picked the right tool for **12 of 12** with Switchboard's Finder, against **9 of 12** when it chose from vector search's top 5. Both used the same free model (`nvidia/nemotron-3.5-super-vl:free`), one call per request. Every answer is cached in `cache/llm/`, so `SWITCHBOARD_REPLAY=1 python -m evals.run_e2e --tasks 12 --setups B,D --sizes 1947` re-scores it without a key. Through the whole graph, the agent asked a question when a request was missing something (5 of 5: "Send an invoice for $50 to", "Refund the customer", "Pay my affiliates" and two more) and answered the sales question without asking. That run exposed a real bug: the model netted refunds into sales (1,322.07 USD instead of 1,531.97 with refunds listed separately), because the graph was not passing the reporting skill's rules to the Orchestrator. That is now fixed and tested. Two runs were cut off by the free tier's daily limit and are reported as not run. Details: [evals/results/e2e.md](evals/results/e2e.md).
 
-**Read next:** the [solution document](docs/SOLUTION.md) (design, trade-offs, results) and the [architecture sheets](docs/architecture.html) (open in a browser).
+**Read next:** the [solution document](docs/SOLUTION.md) (design, trade-offs, results, and [how I worked and the problems I solved](docs/SOLUTION.md#13-how-i-worked-and-the-problems-i-solved)) and the [architecture sheets](docs/architecture.html) (open in a browser).
 
 ## The three example requests
 
