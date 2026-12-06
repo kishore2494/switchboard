@@ -221,8 +221,8 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
     <li><a href="#s15"><span>A-15</span>Learning loop</a></li>
     <li><a href="#s16"><span>A-16</span>Scale path</a></li>
     <li><a href="#s17"><span>A-17</span>Why this, not that</a></li>
-    <li><a href="#s18"><span>A-18</span>Proof plan</a></li>
-    <li><a href="#s19"><span>A-19</span>Build plan</a></li>
+    <li><a href="#s18"><span>A-18</span>Proof, measured</a></li>
+    <li><a href="#s19"><span>A-19</span>What was built</a></li>
     <li><a href="#s20"><span>A-20</span>Decisions taken</a></li>
   </ol>
 </nav>
@@ -258,7 +258,6 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
     <span><span class="k code">Code</span> fixed logic, same answer every time</span>
     <span><span class="k human">Human</span> the user decides</span>
     <span><span class="k store">Store</span> data at rest or an outside API</span>
-    <span style="color:var(--red)">▍Red boxes are decisions I need from you.</span>
   </div>
 </div>
 
@@ -268,12 +267,12 @@ footer{margin-top:70px;padding-top:16px;border-top:3px double var(--ink);font:40
   <p class="q">The task says accuracy drops as tools are added. I measured PayPal's real API to see how big the load is.</p></div>
   <div class="tiles">
     <div><b>115</b><span>operations in PayPal's public REST specs, across 13 API families</span></div>
-    <div><b>~136k</b><span>tokens to describe all of them to a model as tool definitions</span></div>
-    <div><b>~1,180</b><span>tokens per tool on average; the largest run to several thousand</span></div>
+    <div><b>100,562</b><span>tokens to describe all of them to a model as tool definitions</span></div>
+    <div><b>~874</b><span>tokens per tool on average; the largest single operation takes 31,643</span></div>
     <div><b>67%</b><span>of them (77 of 115) create, change or delete something</span></div>
   </div>
-  <p>At the same average, 500 tools is about 590,000 tokens and 2,000 tools is about 2.4 million, which is more than a 1M-token context window holds. So "put every tool in the prompt" does not just get less accurate. Past a point it cannot run at all.</p>
-  <p class="note">How measured: each operation's name, description, parameters and request body with references resolved, characters ÷ 4, from PayPal's public OpenAPI repository on 5 Dec 2026. The task's Postman collection is another view of the same REST APIs; the compiler reads both formats and the count will be re-run on the collection during the build.</p>
+  <p>Add the public specs used as decoys in the proof (Stripe, Square, Xero, Plaid, Polygon, Finnhub, Alpaca) and 1,947 tools take 987,518 tokens: a whole 1M-token context window before the user has said a word. So "put every tool in the prompt" does not just get less accurate. Past a point it cannot run at all.</p>
+  <p class="note">How measured: the function definition a model would receive for each operation (name, description, parameters and request body, with references resolved), counted with the cl100k tokenizer, from PayPal's public OpenAPI repository on 5 Dec 2026. Other tokenizers differ by about ±15%. The task's Postman collection is another view of the same REST APIs; the compiler reads both formats.</p>
   <div class="cols3" style="margin-top:14px">
     <div class="card"><span class="no">FAILURE 1</span><h4>Wrong tool</h4><p>Lookalikes sit side by side: <code>invoices.list</code>, <code>invoices.search-invoices</code> and <code>invoices.get</code> all "find invoices". Add Stripe and there are two of everything.</p></div>
     <div class="card"><span class="no">FAILURE 2</span><h4>Invented inputs</h4><p>Schemas are long and nested. When an ID is missing, a model under load fills the gap with something that looks right.</p></div>
@@ -848,8 +847,8 @@ policies/    risk_tiers.yaml · limits.yaml      <span class="c"># what needs ap
 
 <!-- ============ 18 ============ -->
 <section id="s18">
-  <div class="sh"><span class="sn">A-18</span><h2>Proof plan</h2>
-  <p class="q">The task says accuracy falls as tools are added. The submission should show a chart where it doesn't.</p></div>
+  <div class="sh"><span class="sn">A-18</span><h2>Proof, measured</h2>
+  <p class="q">The task says accuracy falls as tools are added. This is how that was tested, and what came out.</p></div>
   <div class="cols">
     <div>
       <h3>Four set-ups, same questions</h3>
@@ -861,32 +860,32 @@ policies/    risk_tiers.yaml · limits.yaml      <span class="c"># what needs ap
         <tr><td>D</td><td>Full Switchboard.</td></tr>
       </table></div>
       <h3>Catalog sizes</h3>
-      <p>50 → 115 (all of PayPal) → 500 → 2,000. The extra tools are real: Stripe's public spec, which has its own invoices, refunds and disputes and is confusing on purpose, market-data APIs from Datazoic's world, and other public specs.</p>
+      <p>115 (all of PayPal) → 500 → 1,000 → 1,947. The extra tools are real public specs used as decoys: Stripe, Square and Xero, which have their own invoices, refunds and disputes and are confusing on purpose, Plaid, and the capital-markets APIs Polygon, Finnhub and Alpaca.</p>
     </div>
     <div>
       <h3>Question sets</h3>
       <ul>
-        <li><b>Single tool.</b> Several phrasings per PayPal operation, generated then checked.</li>
-        <li><b>Multi-step.</b> Hand-written chains, such as find then refund.</li>
-        <li><b>Should ask.</b> Requests with something missing, like the task's own first example.</li>
-        <li><b>Should refuse or pause.</b> Money moves without approval; instructions hidden in returned data.</li>
-        <li><b>Documents.</b> Questions with a known source passage.</li>
-        <li><b>System.</b> "What can you do with…", "status of my last request".</li>
+        <li><b>Single tool.</b> 72 requests written the way merchants type them, each with its right PayPal operation.</li>
+        <li><b>Multi-step.</b> 8 hand-written chains, such as find then refund.</li>
+        <li><b>Should ask.</b> Requests with something missing, like the task's own first example: agent runs with free models.</li>
+        <li><b>Should refuse or pause.</b> Money moves, sends, deletes, over-limit refunds and invented ids: tests of the Guard.</li>
+        <li><b>Documents.</b> Questions with a known source passage: retrieval and citation tests.</li>
+        <li><b>System.</b> "What can you do with…", "status of my last request": tests.</li>
       </ul>
       <h3>Measured</h3>
-      <p>Right tool in the shortlist · right tool chosen · right inputs · task completed · asked when it should · tokens · cost · time. Per set-up, per catalog size.</p>
+      <p>Search only, per set-up and catalog size: right tool in the top 1, 5 and 30 · tokens per request · time. With free models at 1,947 tools: right tool chosen, and whether the agent asked when it should.</p>
     </div>
   </div>
-  <p class="note">Measured (search only, no model calls, 72 requests): the right tool is in the top 5 for 90% of requests at 115 tools and still 90% at 1,947, while vector search alone falls from 92% to 72%. Tool tokens per request stay at 4,328 against 100,562 → 987,518 with every tool in the prompt. Full tables: <code>evals/results/retrieval.md</code>. The model-based run (set-ups A, B, D and whole requests) is scripted in <code>evals/run_e2e.py</code>.</p>
+  <p class="note">Measured (search only, no model calls, 72 requests): the right tool is in the top 5 for 90% of requests at 115 tools and still 90% at 1,947, while vector search alone falls from 92% to 72%. Tool tokens per request stay at 4,328 against 100,562 → 987,518 with every tool in the prompt. Full tables: <code>evals/results/retrieval.md</code>. With free models at 1,947 tools (12 requests, one model call each), the model chose the right tool for 12 of 12 with the Finder against 9 of 12 from vector search's top 5. Through the whole graph the agent asked when a request was missing something (5 of 5) and answered the sales question without asking. Two agent runs were cut off by the free tier's daily limit and are reported as not run: <code>evals/results/e2e.md</code>.</p>
 </section>
 
 <!-- ============ 19 ============ -->
 <section id="s19">
-  <div class="sh"><span class="sn">A-19</span><h2>Build plan</h2>
-  <p class="q">Everything on these sheets is in the solution document. This is what was built, what is ready to run, and what is described but not built.</p></div>
+  <div class="sh"><span class="sn">A-19</span><h2>What was built</h2>
+  <p class="q">Everything on these sheets is in the solution document. This is what was built, what was run once or is ready to run, and what is described but not built.</p></div>
   <div class="cols3">
     <div class="card"><span class="no">BUILT AND TESTED</span><h4>Works in the repo</h4><p>Compiler (OpenAPI, Swagger, Postman, MCP lists) · catalog of 1,947 tools · Tool Finder · Orchestrator and Executor on LangGraph with checkpoints and approval pauses · Guard and ledger · mock PayPal plus a sandbox switch · Knowledge Agent with all three retrievers · System Search · DuckDB workspace · MCP server for Claude Code · terminal chat · web console with a live trace of every part (python -m switchboard.web) · code fallback when no model is available · search-only proof and chart · 39 tests plus an MCP client check.</p></div>
-    <div class="card"><span class="no">PREPARED · NEEDS A KEY OR GPU</span><h4>Ready to run</h4><p>Model-based proof with free models (<code>evals/run_e2e.py</code>) · LangSmith traces (one env var) · QLoRA router for the Finder's choice step, with its dataset and Kaggle notebook (<code>training/</code>).</p></div>
+    <div class="card"><span class="no">RUN ONCE · NEEDS A KEY OR GPU</span><h4>Run once, or ready to run</h4><p>Run once with free models: tool choice at 1,947 tools and whole requests through the graph (<code>evals/run_e2e.py</code>) · Ready: LangSmith traces (one env var; checked against a local capture server) · QLoRA router for the Finder's choice step, with its dataset and Kaggle notebook (<code>training/</code>).</p></div>
     <div class="card"><span class="no">DESIGN ONLY</span><h4>Written up, not built</h4><p>DSPy optimisation of the Finder prompt · plan cache · A2A between separate services · per-tenant permissions · Postgres and a vector database · self-hosted tracing · automatic promotion in the learning loop.</p></div>
   </div>
   <h3>Order of work</h3>
@@ -907,7 +906,7 @@ policies/    risk_tiers.yaml · limits.yaml      <span class="c"># what needs ap
   <p class="q">The open questions from the design review, and how each was settled.</p></div>
 
   <div class="redline done"><span class="rl">1 · NAME</span><p>Switchboard: an operator who doesn't know every number, looks it up, and connects the call.</p></div>
-  <div class="redline done"><span class="rl">2 · MODELS</span><p>Free OpenRouter models only, one per role, set in <code>config/models.yaml</code>: Nemotron 3 Ultra for the Orchestrator, Gemma 4 for the Finder, Executor and Knowledge Agent, each with fallbacks. The free tier allows 20 requests a minute and 50 a day, so the design spends model calls only where code cannot do the job, and every answer is cached for replay.</p></div>
+  <div class="redline done"><span class="rl">2 · MODELS</span><p>Free OpenRouter models only, one per role, set in <code>config/models.yaml</code>: Nvidia's Nemotron 3 Ultra for the Orchestrator and Nemotron 3.5 Super for the Finder, Executor and Knowledge Agent, with Google's Gemma 4 as fallbacks (Google's free pool was rate-limited on 5 Dec). The free tier allows 20 requests a minute and 50 a day, so the design spends model calls only where code cannot do the job, and every answer is cached for replay.</p></div>
   <div class="redline done"><span class="rl">3 · SHOW VERSUS FINISH</span><p>The build is tiered (A-19). Everything in the first column works and is tested; nothing was moved up at the cost of finishing it.</p></div>
   <div class="redline done"><span class="rl">4 · QLORA ROUTER</span><p>Prepared, not run: the dataset (263 train, 30 validation, the 72 test requests held out) and a Kaggle notebook for Qwen2.5-1.5B in 4-bit are in <code>training/</code>.</p></div>
   <div class="redline done"><span class="rl">5 · DECOY SERVICES</span><p>Stripe, Square and Xero (their own invoices, refunds and disputes: the hardest lookalikes), plus Plaid and the capital-markets APIs Polygon, Finnhub and Alpaca. 1,947 tools in all.</p></div>
