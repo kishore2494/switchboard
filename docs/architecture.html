@@ -1028,20 +1028,22 @@ function show(i){
   history.replaceState(null,"","?present#"+slides[cur].id);
   window.scrollTo({top:0,behavior:"instant"});
 }
-function present(i){document.body.classList.add("present");show(i);}
+function present(i,anchor){document.body.classList.add("present");show(i);if(anchor)anchor.scrollIntoView({behavior:"instant"});}
 function leave(){
   const id=slides[cur].id;document.body.classList.remove("present");
   history.replaceState(null,"",location.pathname+"#"+id);
   document.getElementById(id).scrollIntoView({behavior:"instant"});
 }
-function here(){const on=document.querySelector("nav a.on");const id=on?on.getAttribute("href").slice(1):location.hash.slice(1);
-  return Math.max(0,slides.findIndex(el=>el.id===id));}
-document.getElementById("present").addEventListener("click",()=>present(here()));
+// the sheet holding an id (A-03b "core" is a heading inside A-03), and the heading itself when it is not a sheet
+function here(){const on=document.querySelector("nav a.on");const id=location.hash.slice(1)||(on?on.getAttribute("href").slice(1):"");
+  const el=id?document.getElementById(id):null;if(!el)return [0,null];
+  const i=slides.findIndex(sl=>sl===el||sl.contains(el));return [Math.max(0,i),slides.includes(el)?null:el];}
+document.getElementById("present").addEventListener("click",()=>present(...here()));
 document.querySelectorAll(".pbar [data-go]").forEach(b=>b.addEventListener("click",()=>show(cur+Number(b.dataset.go))));
 document.addEventListener("keydown",e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const on=document.body.classList.contains("present");
-  if(!on){if(e.key==="p"||e.key==="P"){e.preventDefault();present(here());}return;}
+  if(!on){if(e.key==="p"||e.key==="P"){e.preventDefault();present(...here());}return;}
   if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();show(cur+1);}
   else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(cur-1);}
   else if(e.key==="Home"){e.preventDefault();show(0);}
@@ -1049,7 +1051,8 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="Escape"){if(!document.fullscreenElement)leave();}
   else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
 });
-if(new URLSearchParams(location.search).has("present"))present(here());
+// at load the browser scrolls to the #fragment after this script runs, so the position is set again once loading ends
+if(new URLSearchParams(location.search).has("present")){const [i,a]=here();present(i,a);addEventListener("load",()=>requestAnimationFrame(()=>present(i,a)));}
 </script>
 </body>
 </html>
