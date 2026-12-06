@@ -132,7 +132,7 @@ class ToolFinder:
             result = self._choose_rule(goal, known, tools, workflows)
         result.shortlist, result.skills, result.trace = tools, skills, trace | result.trace
         result.missing = list(dict.fromkeys(result.missing + self._cover(result, known)))
-        emit("finder", "plan", f"plan of {len(result.steps)} step(s) by the {result.chooser} chooser",
+        emit("finder", "plan", f"Picked {len(result.steps)} tool{'s' if len(result.steps) != 1 else ''}: {', '.join(self.cat.short(s['tool']) for s in result.steps) or 'none'}",
              goal=goal, known=known, stages={"0 scope": "tools this user may use", "1 recall": f"{len(tools)} tools kept of {len(self.cat.cards):,}",
                                              "2 expand": "producers of needed ids added", "3 choose": result.chooser, "4 cover": result.missing or "every input has a source"},
              shortlist=[{"id": t, "risk": self.cat.by_id[t]["risk"], "does": self.cat.by_id[t]["does"][:90]} for t in tools[:30] if t in self.cat.by_id],

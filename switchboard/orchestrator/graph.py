@@ -54,7 +54,7 @@ def _observe(state: SBState, action: str, text: str) -> list[dict]:
     return (state.get("scratch") or [])[-7:] + [{"action": action, "observation": text[:700]}]
 
 
-FALLBACK_NOTE = "\n\n(Code fallback: the model was unavailable, so code chose each step and wrote this answer. The Guard ran as usual.)"
+FALLBACK_NOTE = "\n\n(The language model was unavailable, so code chose each step and wrote this answer. The Guard checked every step as usual.)"
 
 
 def fallback_route(goal: str) -> str:
@@ -138,14 +138,14 @@ class OrchestratorGraph:
         if used > self.max_steps:
             return {"next": {"name": "answer", "args": {"text": self._progress_summary(state, "I stopped at the step limit.")}}, "steps_used": used}
         context = self._context(state)
-        emit("orchestrator", "context", f"step {used}: what the Orchestrator sees ({len(context):,} characters, no tool schemas)",
+        emit("orchestrator", "context", f"Step {used}: the Orchestrator's input ({len(context):,} characters, no tool schemas)",
              context=context, abilities=[t["function"]["name"] for t in ABILITY_TOOLS] + ["answer"])
         msgs = [{"role": "system", "content": self.system_prompt}, {"role": "user", "content": context}]
         try:
             out = self.llm.chat("orchestrator", msgs, tools=ABILITY_TOOLS + [ANSWER_TOOL])
         except LLMUnavailable as exc:
             nxt = self._fallback(state)
-            emit("orchestrator", "decision", f"code fallback chose: {nxt['name']}", ability=nxt["name"], args=nxt["args"],
+            emit("orchestrator", "decision", f"Code chose the next step: {nxt['name']}", ability=nxt["name"], args=nxt["args"],
                  by="code fallback", why=f"the model is unavailable: {exc}")
             return {"next": nxt, "steps_used": used, "mode": "code fallback"}
         if out["tool_calls"]:
@@ -159,7 +159,7 @@ class OrchestratorGraph:
                 nxt = {"name": "answer", "args": {"text": re.sub(r"<think>.*?</think>", "", out["content"] or "", flags=re.S).strip()}}
         if nxt["name"] not in {t["function"]["name"] for t in ABILITY_TOOLS} | {"answer"}:
             nxt = {"name": "answer", "args": {"text": str(nxt["args"].get("text") or out["content"] or "")}}
-        emit("orchestrator", "decision", f"the model chose: {nxt['name']}", ability=nxt["name"], args=nxt["args"], by="model",
+        emit("orchestrator", "decision", f"The model chose the next step: {nxt['name']}", ability=nxt["name"], args=nxt["args"], by="model",
              model=out.get("model"), thinking=(out.get("content") or "")[:1500])
         return {"next": nxt, "steps_used": used, "mode": "model"}
 
@@ -236,7 +236,14 @@ class OrchestratorGraph:
         if stopped:
             i, status = stopped
             last = next((x["observation"] for x in reversed(state.get("scratch") or []) if x["action"].startswith(f"execute {i}")), "")
-            out.append(f"Stopped at step {i} ({self.finder.cat.short(state['plan'][i]['tool'])}): {status}. {last}".strip())
+            tool = self.finder.cat.short(state["plan"][i]["tool"])
+            why = "; ".join(re.findall(r"'([^']+)'", last.split(":", 1)[1])) if ":" in last else ""
+            if status == "blocked":
+                out.append(f"I did not run {tool}: the Guard blocked it. {why or last}.")
+            elif status == "declined":
+                out.append(f"I did not run {tool}, because it was declined. Nothing was sent.")
+            else:
+                out.append(f"Stopped at {tool} ({status}). {why or last}".strip())
         return (" ".join(out) or "Nothing was executed.") + FALLBACK_NOTE
 
     def find(self, state: SBState) -> dict:
@@ -365,7 +372,7 @@ class OrchestratorGraph:
                 upd = fn(state)
             except Exception as exc:
                 if type(exc).__name__ == "GraphInterrupt":
-                    emit("graph", "pause", f"{name}: paused, waiting for the user (state checkpointed)", node=name)
+                    emit("graph", "pause", f"Paused at {name}, waiting for you (state saved)", node=name)
                 raise
             emit("graph", "node_end", name, ms=round((time.perf_counter() - t0) * 1000, 1), updated=sorted(upd or {}),
                  observation=((upd or {}).get("scratch") or [{}])[-1].get("observation") if (upd or {}).get("scratch") else None)

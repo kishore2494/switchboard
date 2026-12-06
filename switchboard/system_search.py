@@ -30,7 +30,7 @@ class SystemSearch:
     @traceable(name="System Search", run_type="chain")
     def search(self, query: str, user_id: str = "demo-user", thread_id: str | None = None) -> dict:
         out = self._search(query, user_id, thread_id)
-        emit("system", "search", f"system search: {out.get('kind', 'answer')}", query=query, result=out)
+        emit("system", "search", {"capabilities": "Listed the matching tools from the catalog", "status": "Read the latest request from the audit log", "history": "Read the day's requests from the audit log", "failures": "Read failed and blocked calls from the audit log"}.get(out.get("kind"), "System search answered"), query=query, result=out)
         return out
 
     def _search(self, query: str, user_id: str = "demo-user", thread_id: str | None = None) -> dict:
