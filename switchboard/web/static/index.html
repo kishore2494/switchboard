@@ -8,6 +8,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/app.css">
+<script>
+  // before first paint, so the page never flashes the wrong theme
+  (function () {
+    var pick = localStorage.getItem("sb-theme") || "system";
+    var dark = pick === "dark" || (pick === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
 </head>
 <body>
 <header class="top">
@@ -21,6 +29,7 @@
     <a href="/docs/architecture.html" target="_blank" rel="noopener">Architecture ↗</a>
   </nav>
   <div class="status" id="pills"></div>
+  <label class="theme">Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 </header>
 
 <main>

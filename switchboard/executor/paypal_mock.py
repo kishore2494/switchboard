@@ -195,7 +195,7 @@ class MockPayPal:
         if not detail.get("currency_code"):
             raise PayPalError(400, "INVALID_REQUEST", "detail.currency_code is required", [{"field": "/detail/currency_code", "issue": "MISSING_REQUIRED_PARAMETER"}])
         total = sum(float(i.get("unit_amount", {}).get("value", 0)) * float(i.get("quantity", 1)) for i in b.get("items", []))
-        rng = random.Random(json.dumps(b, sort_keys=True))
+        rng = random.Random(json.dumps(b, sort_keys=True) + f"#{len(self.data['invoices'])}")   # two identical drafts still get two ids
         iid = "INV2-" + "-".join(_id(rng, 4) for _ in range(4))
         inv = {"id": iid, "status": "DRAFT", "detail": {**detail, "invoice_number": str(1100 + len(self.data["invoices"]))},
                "invoicer": {"email_address": self.data["account"]["merchant_email"]},

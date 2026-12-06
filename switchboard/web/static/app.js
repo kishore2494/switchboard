@@ -72,7 +72,7 @@ async function loadInfo(refresh) {
     : `<span class="ok">Models: <b>available</b></span>`;
   const quota = f ? `<span title="Free-model requests today; resets 00:00 UTC (05:30 IST)">Free requests left today: <b>${f.remaining} of ${f.limit}</b></span>` : "";
   $("#pills").innerHTML = models + quota +
-    `<span class="${i.langsmith.on ? "ok" : ""}" title="${esc(i.langsmith.why_off || "")}">LangSmith: <b>${i.langsmith.on ? "on" : "not connected"}</b></span>` +
+    `<span class="opt3 ${i.langsmith.on ? "ok" : ""}" title="${esc(i.langsmith.why_off || "")}">LangSmith: <b>${i.langsmith.on ? "on" : "not connected"}</b></span>` +
     `<span class="opt2">PayPal: <b>${i.paypal_mode === "mock" ? "mock" : esc(i.paypal_mode)}</b></span><span class="opt">Tools: <b>${fmt(i.catalog.total)}</b></span><span class="opt">Date: <b>${esc(nice(i.today))}</b></span>`;
   $("#modehint").textContent = down ? "Code runs every step today" : "";
 }
@@ -90,7 +90,7 @@ function drawGraph() {
   }
   e += `<path class="gedge" d="M78,105 H92" marker-end="url(#ga)"/><path class="gedge" d="M170,105 H184" marker-end="url(#ga)"/>`;
   const nodes = GN.map(([n, x, y, w]) => `<g class="gnode" id="gn-${n}"><rect x="${x}" y="${y}" width="${w}" height="26" rx="4"/><text x="${x + w / 2}" y="${y + 17}" text-anchor="middle">${n}</text><text class="cnt" x="${x + w - 4}" y="${y - 2}" text-anchor="end"></text></g>`).join("");
-  $("#graphmap").innerHTML = `<svg viewBox="0 0 750 140"><defs><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5afa3"/></marker></defs>${e}${nodes}<text x="750" y="137" text-anchor="end" class="gcap">LangGraph: every step returns to orchestrate; the state is saved after each one</text></svg>`;
+  $("#graphmap").innerHTML = `<svg viewBox="0 0 750 140"><defs><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--edge)"/></marker></defs>${e}${nodes}<text x="750" y="137" text-anchor="end" class="gcap">LangGraph: every step returns to orchestrate; the state is saved after each one</text></svg>`;
 }
 function markNode(n, cls) {
   const g = $("#gn-" + n); if (!g) return;
@@ -332,7 +332,8 @@ async function loadMock() {
   const nov = m.transactions.filter(t => t.date.startsWith("2026-11"));
   const money = n => Number(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const label = k => k.replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
-  const disputes = m.disputes.map(d => ({...d, buyer: d.buyer && typeof d.buyer === "object" ? `${d.buyer.name} (${d.buyer.email})` : d.buyer}));
+  const person = v => { try { const o = typeof v === "string" ? JSON.parse(v) : v; return o && o.name ? `${o.name} (${o.email})` : (o && o.email) || ""; } catch { return v; } };
+  const disputes = m.disputes.map(d => ({...d, buyer: person(d.buyer)}));
   $("#mockbody").innerHTML = `<div class="grid2">${m.balances.map(b => `<div class="tile"><small>Balance (${esc(b.currency)})</small><b>${money(b.total_balance.value)} ${esc(b.currency)}</b><small>Available ${money(b.available_balance.value)}</small></div>`).join("")}` +
     `<div class="tile"><small>Transactions</small><b>${m.transactions.length}</b><small>${nov.length} in November 2026</small></div><div class="tile"><small>Invoices</small><b>${m.invoices.length}</b></div><div class="tile"><small>Disputes</small><b>${m.disputes.length}</b><small>${m.disputes.filter(d => d.status !== "RESOLVED").length} open</small></div></div>` +
     `<h3>Account</h3>${kv(Object.fromEntries(Object.entries(m.account).map(([k, v]) => [label(k), v])))}<h3>Disputes</h3>${table(["id", "status", "state", "reason", "amount", "currency", "created", "buyer"], disputes)}` +
@@ -371,5 +372,17 @@ async function demoFromURL() {
   const want = (qp.get("expand") || "").split(",").filter(Boolean);
   $$(".ev").forEach(el => { if (want.includes(el.dataset.a) && !el.classList.contains("node")) $(".h", el).click(); });
 }
+// theme: system (default), light or dark; remembered in this browser
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme() {
+  const pick = localStorage.getItem("sb-theme") || "system";
+  document.documentElement.dataset.theme = pick === "dark" || (pick === "system" && darkQuery.matches) ? "dark" : "light";
+  $("#theme").value = pick;
+}
+$("#theme").onchange = e => { localStorage.setItem("sb-theme", e.target.value); applyTheme(); };
+darkQuery.addEventListener("change", applyTheme);
+applyTheme();
+const themeFromURL = new URLSearchParams(location.search).get("theme");
+if (themeFromURL) document.documentElement.dataset.theme = themeFromURL;
 drawGraph(); resetStats(); drawStats(); drawFilters(); loadInfo().then(demoFromURL);
 loadInfo().then(() => { if (S.info.model_down || !S.info.key_set || S.info.quota?.free_model_daily_requests?.remaining === 0) { S.mode = "code"; $$("#mode button").forEach(x => x.classList.toggle("on", x.dataset.mode === "code")); } });
